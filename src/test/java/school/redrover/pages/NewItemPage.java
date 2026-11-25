@@ -2,6 +2,7 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -43,6 +44,16 @@ public class NewItemPage extends BasePage {
         return new FreestyleConfigurationPage(getDriver());
     }
 
+    public MultibranchPipelineConfigurationPage selectMultibranchePipelineAndClickOk() {
+        getDriver().findElement(By.xpath("//label//span[text()='Multibranch Pipeline']")).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+
+        // waiting for the new page
+        getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
+
+        return new MultibranchPipelineConfigurationPage(getDriver());
+    }
+
     public OrganizationFolderConfigurationPage selectOrganizationFolderAndClickOk() {
         WebDriver driver = getDriver();
         JavascriptExecutor jse = (JavascriptExecutor) driver;
@@ -56,7 +67,39 @@ public class NewItemPage extends BasePage {
         return new OrganizationFolderConfigurationPage(getDriver());
     }
 
+    public FolderConfigurationPage selectFolderAndOpenConfiguration() {
+        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+
+        getWait5().until(ExpectedConditions.urlContains("/configure"));
+
+        return new FolderConfigurationPage(getDriver());
+    }
+
     public String getErrorMessageText() {
         return getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='error']"))).getText();
+    }
+
+    public NewItemPage inputFolderName(String folderName) {
+        getDriver().findElement(By.id("name")).sendKeys(folderName);
+        return this;
+    }
+
+    public NewItemPage clearItemName() {
+        getDriver().findElement(By.id("name")).sendKeys(Keys.CONTROL + "a", Keys.DELETE);
+        return this;
+    }
+
+    public NewItemPage selectFolder() {
+        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
+        return this;
+    }
+
+    public CopiedProjectConfigurationPage selectCopyFromAndInputNameAndClickOK(String projectName){
+        getDriver().findElement(By.xpath("//*[@id='duplicate-job']/div[2]")).click();
+        getDriver().findElement(By.id("from")).sendKeys(projectName);
+        getDriver().findElement(By.id("ok-button")).click();
+
+        return new CopiedProjectConfigurationPage(getDriver());
     }
 }

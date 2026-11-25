@@ -1,17 +1,15 @@
 package school.redrover;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
+import school.redrover.pages.FolderConfigurationPage;
+import school.redrover.pages.HomePage;
 
 import javax.swing.*;
-import java.time.Duration;
 
 public class FolderTest extends BaseTest {
 
@@ -20,22 +18,16 @@ public class FolderTest extends BaseTest {
 
     @Test
     public void createFolder() {
+        String folderName = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(FOLDER_NAME)
+                .selectFolderAndOpenConfiguration()
+                .setDisplayName(FOLDER_NAME)
+                .clickSaveButton()
+                .gotoHomePage()
+                .getFirstProjectName();
 
-        getDriver().findElement(By.cssSelector("a.task-link")).click();
-        getDriver().findElement(By.id("name")).sendKeys(FOLDER_NAME);
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
-
-        getWait5().until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/configure/?$"));
-        getDriver().findElement(By.name("_.displayNameOrNull")).sendKeys(FOLDER_NAME);
-        getDriver().findElement(By.name("Submit")).click();
-
-        getWait5().until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/?$"));
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a.app-jenkins-logo"))).click();
-
-        Assert.assertTrue(
-                getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.linkText(FOLDER_NAME))).isDisplayed()
-        );
+        Assert.assertEquals(folderName, FOLDER_NAME);
     }
 
     @Test
@@ -77,99 +69,79 @@ public class FolderTest extends BaseTest {
 
         Assert.assertTrue(actualDescriptionElement.isDisplayed(), "Описание не отобразилось на странице!");
     }
-    @Ignore
-    @Test
+
+    @Test(dependsOnMethods = "createFolder")
     public void testApplyChanges() {
-        createFolder();
+        FolderConfigurationPage configPage = new HomePage(getDriver())
+                .openFolder(FOLDER_NAME)
+                .openConfigure()
+                .openHealthMetricsSection()
+                .clickAddMetricButton()
+                .selectChildItemWithWorstHealth()
+                .clickRecursiveCheckbox()
+                .clickApplyButton();
 
-        getDriver().findElement(By.cssSelector("a[href$='" + FOLDER_NAME + "/']")).click();
-        getWait5().until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/?$"));
-        getDriver().findElement(By.cssSelector("a[href$='configure']")).click();
-        getWait5().until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/configure/?$"));
-
-        getDriver().findElement(By.cssSelector("button.advanced-button")).click();
-        getDriver().findElement(By.cssSelector("button.jenkins-button.hetero-list-add")).click();
-
-        getWait5().until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[normalize-space()='Child item with worst health']")
-        )).click();
-        getDriver().findElement(By.cssSelector("label.attach-previous")).click();
-        getDriver().findElement(By.cssSelector("button.jenkins-button.apply-button")).click();
-
-        Assert.assertTrue(
-                getWait5().until(ExpectedConditions.urlMatches(
-                        ".*/job/" + FOLDER_NAME + "/configure/?$")),
-                "User should remain on the folder configuration page"
-        );
-        Assert.assertFalse(
-                getDriver().findElement(By.cssSelector("input[name='_.recursive']")).isSelected(),
-                "Recursive checkbox should not be selected"
-        );
+        Assert.assertTrue(configPage.isConfigurationPageOpened(),
+                "User should remain on the folder configuration page");
+        Assert.assertFalse(configPage.isRecursiveCheckboxSelected(),
+                "Recursive checkbox should not be selected");
     }
 
     @Test
-    public void testCreateNestedFolder () {
+    public void testCreateNestedFolder() {
         final String childFolder = "childFolder";
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        boolean isChildFolderDisplayed = new HomePage(getDriver())
+                .clickNewItem()
+                .inputFolderName(FOLDER_NAME)
+                .selectFolderAndOpenConfiguration()
+                .clickSaveButton()
+                .clickNewItemFolder()
+                .inputFolderName(childFolder)
+                .selectFolderAndOpenConfiguration()
+                .clickSaveButton()
+                .goToParentFolder(FOLDER_NAME)
+                .isItemDisplayed(childFolder);
 
-        createFolder();
-
-        wait.until(ExpectedConditions.elementToBeClickable(By.linkText(FOLDER_NAME))).click();
-        wait.until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/?$"));
-        getDriver().findElement(By.cssSelector("a[href$='/job/" + FOLDER_NAME + "/newJob']")).click();
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("name"))).sendKeys(childFolder);
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
-        getDriver().findElement(By.id("ok-button")).click();
-
-        wait.until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/job/" + childFolder + "/configure"));
-        wait.until(ExpectedConditions.elementToBeClickable(By.name("Submit"))).click();
-        wait.until(ExpectedConditions.urlMatches(".*/job/" + FOLDER_NAME + "/job/" + childFolder + "/?$"));
-        getDriver().findElement(By.cssSelector("a[href$='/job/" + FOLDER_NAME + "/']")).click();
-
-        Assert.assertTrue(wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText(childFolder))).isDisplayed(),"childFolder should be listed inside " + FOLDER_NAME);
+        Assert.assertTrue(isChildFolderDisplayed, "childFolder should be listed inside " + FOLDER_NAME);
     }
 
     @Test
     public void testCreateFolder(){
-        getDriver().findElement(By.cssSelector("a.task-link")).click();
-        getDriver().findElement(By.id("name")).sendKeys("Test_Folder");
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
-        getDriver().findElement(By.id("ok-button")).click();
+        String folderName = new HomePage(getDriver())
+                .clickNewItem()
+                .inputFolderName("Test_Folder")
+                .selectFolderAndOpenConfiguration()
+                .gotoHomePage()
+                .getFirstProjectName();
 
-        WebElement folderElement = getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("a[href^='/job/']")));
-
-        Assert.assertEquals(folderElement.getText(), "Test_Folder");
+        Assert.assertEquals(folderName, "Test_Folder");
     }
 
     @Test
     public void testErrorMessageAfterClearingNameField() {
-        getDriver().findElement(By.cssSelector("a.task-link")).click();
-        getWait10().until(ExpectedConditions.elementToBeClickable(By.id("name")));
-        getDriver().findElement(By.id("name")).sendKeys("abc");
-        getDriver().findElement(By.id("name")).sendKeys(Keys.CONTROL + "a", Keys.DELETE);
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
+        String errorMessage = new HomePage(getDriver())
+                .clickNewItem()
+                .inputFolderName("abc")
+                .clearItemName()
+                .selectFolder()
+                .getErrorMessageText();
 
-        WebElement error = getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.className("error")));
-        Assert.assertEquals(error.getText(),"This field cannot be empty, please enter a valid name");
+        Assert.assertEquals(errorMessage, "This field cannot be empty, please enter a valid name");
     }
 
     @Test
     public void testCreateFolderWithoutOptionalFields() {
-        getDriver().findElement(By.cssSelector("a.task-link")).click();
-        getWait10().until(ExpectedConditions.elementToBeClickable(By.id("name")));
-        getDriver().findElement(By.id("name")).sendKeys("PlainFolder");
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
-        getDriver().findElement(By.id("ok-button")).click();
+        String folderHeading = new HomePage(getDriver())
+                .clickNewItem()
+                .inputFolderName("PlainFolder")
+                .selectFolderAndOpenConfiguration()
+                .clickSaveButton()
+                .getMainHeading();
 
-        getWait10().until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("h1"),"Configuration"));
-        getDriver().findElement(By.name("Submit")).click();
-
-        getWait10().until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("h1"), "PlainFolder"));
-        Assert.assertEquals(getDriver().findElement(By.tagName("h1")).getText(), "PlainFolder");
+        Assert.assertEquals(folderHeading, "PlainFolder");
     }
 
-    @Test(dependsOnMethods = "createFolder")
+    @Test(dependsOnMethods = {"createFolder", "testApplyChanges"})
     public void testRenameFolder() {
         getDriver().findElement(By.id("root-action-SearchAction")).click();
         getDriver().findElement(By.id("command-bar")).sendKeys(FOLDER_NAME);
@@ -190,12 +162,11 @@ public class FolderTest extends BaseTest {
 
     @Test(dependsOnMethods = "testCreateFolder")
     public void testOpenConfiguration() {
-        getDriver().findElement(By.cssSelector("a[href='job/Test_Folder/']")).click();
-        getDriver().findElement(By.cssSelector("a[href='/job/Test_Folder/configure']")).click();
+        FolderConfigurationPage folderName = new HomePage(getDriver())
+                .openFolder("Test_Folder")
+                .openConfigure();
 
-        String health = getDriver().findElement(By.id("48-65-61-6c-74-68-20-6d-65-74-72-69-63-73")).getText();
-
-        Assert.assertEquals(health, "Health metrics");
+        Assert.assertEquals(folderName.getHealth(), "Health metrics");
     }
 
 }

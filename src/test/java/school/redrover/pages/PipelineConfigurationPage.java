@@ -58,6 +58,9 @@ public class PipelineConfigurationPage extends BasePage {
     public StatusPage clickSaveButton() {
         getDriver().findElement(saveButton).click();
 
+        //Wait until the Status Page is loaded
+        getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.id("description-link")));
+
         return new StatusPage(getDriver());
     }
 
@@ -118,8 +121,10 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public PipelineConfigurationPage setDisplayName(String displayName) {
-        getWait2().until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("input[checkurl$='checkDisplayNameOrNull']"))).sendKeys(displayName, Keys.TAB);
+        WebElement displayNameField = getWait2().until(ExpectedConditions.visibilityOfElementLocated(
+                By.cssSelector("input[checkurl$='checkDisplayNameOrNull']")));
+        displayNameField.clear();
+        displayNameField.sendKeys(displayName, Keys.TAB);
 
         return this;
     }

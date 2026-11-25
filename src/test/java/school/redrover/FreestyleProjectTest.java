@@ -1,5 +1,6 @@
 package school.redrover;
 import org.openqa.selenium.JavascriptExecutor;
+import org.testng.annotations.Ignore;
 import school.redrover.common.BaseTest;
 import org.openqa.selenium.By;
 import org.testng.Assert;
@@ -8,6 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.FreestyleConfigurationPage;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.StatusPage;
 
 public class FreestyleProjectTest extends BaseTest {
     private static final String ITEM_NAME = "test";
@@ -67,7 +69,7 @@ public class FreestyleProjectTest extends BaseTest {
     }
 
     @Test
-    public void testBuildPeriodicallyWarning(){
+    public void testBuildPeriodicallyWarning() {
         FreestyleConfigurationPage configPage = new HomePage(getDriver())
                 .clickNewItem()
                 .inputProjectName(ITEM_NAME)
@@ -101,5 +103,42 @@ public class FreestyleProjectTest extends BaseTest {
                         By.xpath("//*[normalize-space()='Aggregate downstream test results']")
                 )).isDisplayed()
         );
+    }
+
+    @Test(dependsOnMethods = "testCreate")
+    public void testDisableProject() {
+
+        final String disableText = "This project is currently disabled";
+        StatusPage statusPage = new HomePage(getDriver())
+                .goToProject(ITEM_NAME)
+                .openFreestyleConfigurationPage()
+                .clickEnableAndDisableButton()
+                .clickSaveButton();
+        String actualText = statusPage.getWarningText();
+
+        Assert.assertTrue(actualText.contains(disableText));
+    }
+
+    @Test(dependsOnMethods = "testDisableProject")
+    public void testEnableProject() {
+        StatusPage statusPage = new HomePage(getDriver())
+                .goToProject(ITEM_NAME)
+                .openFreestyleConfigurationPage()
+                .clickEnableAndDisableButton()
+                .clickSaveButton();
+
+        Assert.assertTrue(statusPage.isWarningGone());
+    }
+
+    @Test(dependsOnMethods = "testCreate")
+    public void testNewItemCopyFrom() {
+        String projectName = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName("Copied")
+                .selectCopyFromAndInputNameAndClickOK(ITEM_NAME)
+                .saveCopiedProject()
+                .goToHomePage()
+                .getCopiedProjectName();
+        Assert.assertEquals(projectName, "Copied");
     }
 }
