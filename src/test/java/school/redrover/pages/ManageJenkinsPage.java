@@ -18,4 +18,8 @@ public class ManageJenkinsPage extends BasePage {
         getDriver().findElement(By.cssSelector("a[href='securityRealm/']")).click();
         return new UsersPage(getDriver());
     }
+    public NodesPage openNodes() {
+        getDriver().findElement(By.xpath("//a[.//dt[normalize-space()='Nodes']]")).click();
+        return new NodesPage(getDriver());
+    }
 }
