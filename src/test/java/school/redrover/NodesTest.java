@@ -41,8 +41,7 @@ public class NodesTest extends BaseTest {
         Assert.assertFalse(hasEmptyNodeInfo, "Some node information is empty");
     }
 
-    @Test
-            //(dependsOnMethods = "testOpenManageNodesPage")
+    @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testCreate() {
         List<String> manageNodeText = new HomePage(getDriver())
                 .openManageJenkinsAction()
