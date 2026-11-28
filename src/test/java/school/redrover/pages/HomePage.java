@@ -147,4 +147,9 @@ public class HomePage extends BasePage {
         )).getText();
     }
 
+    public NewItemPage clickCreateJobButton() {
+        getDriver().findElement(By.cssSelector("a[href='newJob']")).click();
+        return new NewItemPage(getDriver());
+    }
+
 }
