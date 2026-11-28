@@ -56,8 +56,8 @@ public class SecurityPage extends BasePage {
     public WebElement getAuthorizationCheckbox() {
         return getWait10()
                 .until(ExpectedConditions.visibilityOfElementLocated(
-                        //By.cssSelector("input[name='_.allowAnonymousRead']")));
-                        By.name("_.allowAnonymousRead")));
+                        By.cssSelector("input[name='_.allowAnonymousRead']")));
+
     }
 
     public SecurityPage authorizationCheckboxChecked() {

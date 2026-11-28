@@ -62,20 +62,24 @@ public class ManageSecurityTest extends BaseTest {
 
     @Test
     public void testEnableAllowAnonymousReadAccess() {
-        SecurityPage securityPage = new ManageJenkinsPage(getDriver())
-                .openManage()
-                .openSecurity()
-                .authorizationCheckboxChecked()
-                .clickSaveButton();
+        try {
+            SecurityPage securityPage = new ManageJenkinsPage(getDriver())
+                    .openManage()
+                    .openSecurity()
+                    .authorizationCheckboxChecked()
+                    .clickSaveButton();
 
-        Assert.assertTrue(
-                securityPage.getAuthorizationCheckbox().isSelected()
-        );
+            Assert.assertTrue(
+                    securityPage.getAuthorizationCheckbox().isSelected()
+            );
 
-        SecurityPage securityPageNew = new ManageJenkinsPage(getDriver())
-                .openSecurity()
-                .authorizationCheckboxUnchecked()
-                .clickSaveButton();
+        } finally {
+            SecurityPage securityPageNew = new ManageJenkinsPage(getDriver())
+                    .openSecurity()
+                    .authorizationCheckboxUnchecked()
+                    .clickSaveButton();
+        }
+
     }
 
 }
