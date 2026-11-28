@@ -1,9 +1,6 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class NewItemPage extends BasePage {
@@ -101,5 +98,15 @@ public class NewItemPage extends BasePage {
         getDriver().findElement(By.id("ok-button")).click();
 
         return new CopiedProjectConfigurationPage(getDriver());
+    }
+
+    public NewItemPage enterNameAndSelectProjectType() {
+        getDriver().findElement(By.id("name")).sendKeys("TestJava");
+        getDriver().findElement(By.cssSelector(".jenkins-choice-list__item__icon")).click();
+        return this;
+    }
+
+    public boolean isOkButtonEnabled() {
+        return getDriver().findElement(By.id("ok-button")).isEnabled();
     }
 }
