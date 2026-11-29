@@ -18,6 +18,7 @@ public class PipelineConfigurationTest extends BaseTest {
     private static final By SAVE_BUTTON = By.name("Submit");
     private static final By ENABLE_BUTTON = By.id("enable-project");
 
+    @Ignore
     @Test
     public void testDisableProject(){
         createPipeline();

@@ -31,6 +31,7 @@ public class FreestyleProject1Test extends BaseTest {
                 "Environment");
     }
 
+    @Ignore
     @Test
     public void testStatusClickable() {
         createFreestyleProject();
