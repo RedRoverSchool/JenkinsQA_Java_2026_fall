@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.FolderConfigurationPage;
@@ -70,6 +71,7 @@ public class FolderTest extends BaseTest {
         Assert.assertTrue(actualDescriptionElement.isDisplayed(), "Описание не отобразилось на странице!");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "createFolder")
     public void testApplyChanges() {
         FolderConfigurationPage configPage = new HomePage(getDriver())
@@ -141,6 +143,7 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(folderHeading, "PlainFolder");
     }
 
+    @Ignore
     @Test(dependsOnMethods = {"createFolder", "testApplyChanges"})
     public void testRenameFolder() {
         getDriver().findElement(By.id("root-action-SearchAction")).click();

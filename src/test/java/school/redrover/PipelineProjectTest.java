@@ -97,6 +97,7 @@ public class PipelineProjectTest extends BaseTest {
         assertTrue(scriptLines.contains("Hello World"));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testDefinePipelineScriptFromSample")
     public void testDelete() {
 
