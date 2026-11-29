@@ -147,6 +147,11 @@ public class HomePage extends BasePage {
         )).getText();
     }
 
+    public NewItemPage clickCreateJobButton() {
+        getDriver().findElement(By.cssSelector("a[href='newJob']")).click();
+        return new NewItemPage(getDriver());
+    }
+
     public OrganizationFolderPage openFirstOrganizationFolder() {
         getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).click();
         return new OrganizationFolderPage(getDriver());
