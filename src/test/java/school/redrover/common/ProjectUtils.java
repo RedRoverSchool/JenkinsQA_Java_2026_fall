@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Properties;
 
 public final class ProjectUtils {
@@ -96,7 +97,7 @@ public final class ProjectUtils {
     }
 
     public static void log(String message, Object... args) {
-        System.out.println(message.formatted(args));
+        System.out.println(Instant.now().toString() + ": " + message.formatted(args));
     }
 
     public static void takeScreenshot(WebDriver driver, String className, String methodName) {
