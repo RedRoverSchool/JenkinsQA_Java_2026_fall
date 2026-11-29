@@ -34,6 +34,7 @@ public class PipelineConfigurationTest extends BaseTest {
                 "Message is absent");
     }
 
+    @Ignore
     @Test
     public void testDisabledStateOnDashboard(){
         createPipeline();

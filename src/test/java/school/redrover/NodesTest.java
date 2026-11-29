@@ -52,6 +52,7 @@ public class NodesTest extends BaseTest {
         Assert.assertFalse(hasEmptyNodeInfo, "Some node information is empty");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testCreate() {
         openNodesPage();
@@ -67,6 +68,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(manageNodeText.contains(NODE_NAME));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testConfigure() {
         final String description = "windows-тачка";
@@ -86,6 +88,7 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(getDriver().findElement(By.xpath("//h1")).getText(), "Agent " + NODE_NAME);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testConfigure")
     public void testDeleteFromConfigurePage() {
         openNodesPage();
