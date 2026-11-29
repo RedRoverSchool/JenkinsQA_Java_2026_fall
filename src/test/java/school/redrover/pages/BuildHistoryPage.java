@@ -3,17 +3,26 @@ package school.redrover.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 import java.util.List;
 
 public class BuildHistoryPage extends BasePage {
-    private final By consoleLink = By.cssSelector("a.jenkins-button[href$='/console']");
-    private final By consoleOutput = By.id("out");
-    private final By consoleTextLink = By.cssSelector("#main-panel > div > div.jenkins-app-bar__controls > a:nth-child(4)");
-    private final By downloadConsoleLink = By.cssSelector("#main-panel > div > div.jenkins-app-bar__controls > a:nth-child(1)");
-    private final By copyConsoleButton = By.cssSelector("#main-panel > div > div.jenkins-app-bar__controls > span > button");
+
+    @FindBy(css = "a.jenkins-button[href$='/console']")
+    private WebElement consoleLink;
+    @FindBy(id = "out")
+    private WebElement consoleOutput;
+    @FindBy(css = "#main-panel > div > div.jenkins-app-bar__controls > a:nth-child(4)")
+    private WebElement consoleTextLink;
+    @FindBy(css = "#main-panel > div > div.jenkins-app-bar__controls > a:nth-child(1)")
+    private WebElement downloadConsoleLink;
+    @FindBy(css = "#main-panel > div > div.jenkins-app-bar__controls > span > button")
+    private WebElement copyConsoleButton;
+    @FindBy(css = "a.jenkins-table__link > span")
+    private List<WebElement> buildLinks;
 
     public BuildHistoryPage(WebDriver driver) {
         super(driver);
@@ -41,7 +50,6 @@ public class BuildHistoryPage extends BasePage {
     }
 
     public BuildHistoryPage waitForBuildsToComplete() {
-        By buildLinks = By.cssSelector("a.jenkins-table__link > span");
         By completedBuildIcons = By.cssSelector(
                 "svg[aria-label='success'], svg[aria-label='failure']"
         );
@@ -51,7 +59,7 @@ public class BuildHistoryPage extends BasePage {
                 .until(driver -> {
                     driver.navigate().refresh();
 
-                    int totalBuilds = driver.findElements(buildLinks).size();
+                    int totalBuilds = buildLinks.size();
                     int completedBuilds = driver.findElements(completedBuildIcons).size();
 
                     return totalBuilds > 0 && totalBuilds == completedBuilds;
@@ -85,17 +93,17 @@ public class BuildHistoryPage extends BasePage {
     }
 
     public BuildHistoryPage openConsole() {
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(consoleLink)).click();
+        getWait10().until(ExpectedConditions.visibilityOf(consoleLink)).click();
 
         return this;
     }
 
     public boolean isConsoleOutputIsDisplayed() {
-        return getWait2().until(ExpectedConditions.visibilityOfElementLocated(consoleOutput)).isDisplayed();
+        return getWait2().until(ExpectedConditions.visibilityOf(consoleOutput)).isDisplayed();
     }
 
     public String getConsoleOutput() {
-        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(consoleOutput)).getText();
+        return getWait5().until(ExpectedConditions.visibilityOf(consoleOutput)).getText();
     }
 
     public BuildHistoryPage clickConsoleTextLink() {
@@ -117,8 +125,7 @@ public class BuildHistoryPage extends BasePage {
     }
 
     public boolean isCopyButtonCopied() {
-        return getWait5().until(driver ->
-                getDriver().findElement(copyConsoleButton)
+        return getWait5().until(driver -> copyConsoleButton
                         .getAttribute("class")
                         .contains("jenkins-copy-button--copied"));
     }

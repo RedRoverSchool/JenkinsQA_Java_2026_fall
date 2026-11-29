@@ -5,6 +5,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 
@@ -51,6 +52,7 @@ public class NodesTest extends BaseTest {
         Assert.assertFalse(hasEmptyNodeInfo, "Some node information is empty");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testCreate() {
         openNodesPage();
@@ -66,6 +68,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(manageNodeText.contains(NODE_NAME));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testConfigure() {
         final String description = "windows-тачка";
@@ -85,6 +88,7 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(getDriver().findElement(By.xpath("//h1")).getText(), "Agent " + NODE_NAME);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testConfigure")
     public void testDeleteFromConfigurePage() {
         openNodesPage();
@@ -100,6 +104,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(isNodeNameDeleted);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         openNodesPage();

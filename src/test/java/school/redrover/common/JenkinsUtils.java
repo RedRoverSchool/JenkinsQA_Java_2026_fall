@@ -308,6 +308,7 @@ public final class JenkinsUtils {
         wait.until(ExpectedConditions.presenceOfElementLocated(By.name("j_username"))).sendKeys(userName);
         wait.until(ExpectedConditions.presenceOfElementLocated(By.name("j_password"))).sendKeys(password);
         driver.findElement(By.name("Submit")).click();
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("jenkins-head-icon")));
     }
 
     public static void login(WebDriver driver) {
@@ -316,6 +317,8 @@ public final class JenkinsUtils {
 
     public static void logout(WebDriver driver) {
         driver.get(ProjectUtils.getUrl() + "logout");
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(By.name("j_username")));
     }
 }
 

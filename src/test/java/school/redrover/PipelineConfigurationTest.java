@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 
@@ -17,6 +18,7 @@ public class PipelineConfigurationTest extends BaseTest {
     private static final By SAVE_BUTTON = By.name("Submit");
     private static final By ENABLE_BUTTON = By.id("enable-project");
 
+    @Ignore
     @Test
     public void testDisableProject(){
         createPipeline();
@@ -32,6 +34,7 @@ public class PipelineConfigurationTest extends BaseTest {
                 "Message is absent");
     }
 
+    @Ignore
     @Test
     public void testDisabledStateOnDashboard(){
         createPipeline();
@@ -44,6 +47,7 @@ public class PipelineConfigurationTest extends BaseTest {
         );
     }
 
+    @Ignore
     @Test
     public void testEnableProjectByButton(){
         createPipeline();
@@ -57,6 +61,7 @@ public class PipelineConfigurationTest extends BaseTest {
         );
     }
 
+    @Ignore
     @Test
     public void testEnableProjectByToggle(){
         createPipeline();

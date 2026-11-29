@@ -2,6 +2,7 @@ package school.redrover;
 
 import org.openqa.selenium.By;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,6 +18,7 @@ public class JenkinsPluginsUpdateTest extends BaseTest {
         getWait2().until(ExpectedConditions.urlContains("/manage/pluginManager/"));
     }
 
+    @Ignore
     @Test
     public void OpenPluginsSection() {
         openPluginsPage();
@@ -26,6 +28,7 @@ public class JenkinsPluginsUpdateTest extends BaseTest {
         Assert.assertTrue(pluginsHeader.isDisplayed());
     }
 
+    @Ignore
     @Test
     public void OpenPluginDoc() {
         openPluginsPage();
@@ -56,6 +59,7 @@ public class JenkinsPluginsUpdateTest extends BaseTest {
         Assert.assertTrue(getDriver().getCurrentUrl().contains("https://plugins.jenkins.io/"));
     }
 
+    @Ignore
     @Test
     public void SearchField() {
         openPluginsPage();

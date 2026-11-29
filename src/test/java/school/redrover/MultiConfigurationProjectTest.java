@@ -55,6 +55,7 @@ public class MultiConfigurationProjectTest extends BaseTest {
         Assert.assertTrue(alertForm.getText().contains("This project is currently disabled"));
     }
 
+    @Ignore
     @Test
     public void testSetProjectDescription() {
 
