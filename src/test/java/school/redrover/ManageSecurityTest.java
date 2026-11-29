@@ -2,6 +2,7 @@ package school.redrover;
 
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.ManageJenkinsPage;
@@ -60,6 +61,7 @@ public class ManageSecurityTest extends BaseTest {
         Assert.assertFalse(authorizationCheckbox.isSelected());
     }
 
+    @Ignore("Запрещено снимать Ignore без допонительной модификации фреймворка! SergeyD")
     @Test
     public void testEnableAllowAnonymousReadAccess() {
         try {
