@@ -147,4 +147,8 @@ public class HomePage extends BasePage {
         )).getText();
     }
 
+    public OrganizationFolderPage openFirstOrganizationFolder() {
+        getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).click();
+        return new OrganizationFolderPage(getDriver());
+    }
 }
