@@ -99,14 +99,25 @@ public class NewItemPage extends BasePage {
 
         return new CopiedProjectConfigurationPage(getDriver());
     }
+  
     public FolderConfigurationPage selectFolderAndClickOk() {
+      
         WebElement folder = getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder"));
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block: 'center'});", folder);
         folder.click();
         getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
-
         getWait5().until(ExpectedConditions.urlContains("/configure"));
 
         return new FolderConfigurationPage(getDriver());
+    }
+
+    public NewItemPage enterNameAndSelectProjectType() {
+        getDriver().findElement(By.id("name")).sendKeys("TestJava");
+        getDriver().findElement(By.cssSelector(".jenkins-choice-list__item__icon")).click();
+        return this;
+    }
+
+    public boolean isOkButtonEnabled() {
+        return getDriver().findElement(By.id("ok-button")).isEnabled();
     }
 }

@@ -1,11 +1,14 @@
 package school.redrover;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.DescriptionDialog;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.NewItemPage;
 
 public class DashboardTest extends BaseTest {
 
@@ -150,5 +153,14 @@ public class DashboardTest extends BaseTest {
         softAssert.assertEquals(dialog.getSaveButton().getText(), expectedSaveButtonText,
             "Название кнопки отличается от " + expectedSaveButtonText);
         softAssert.assertAll();
+    }
+
+    @Test
+    public void testCreateJobButton() {
+        NewItemPage newItemPage = new HomePage(getDriver())
+                .clickCreateJobButton()
+                .enterNameAndSelectProjectType();
+
+        Assert.assertTrue(newItemPage.isOkButtonEnabled());
     }
 }
