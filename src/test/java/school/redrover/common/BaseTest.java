@@ -88,6 +88,7 @@ public abstract class BaseTest {
                 getWeb();
             }
         } catch (Exception e) {
+            ProjectUtils.log(e.toString());
             closeDriver(true);
             throw e;
         } finally {
@@ -97,7 +98,6 @@ public abstract class BaseTest {
 
     @AfterMethod
     protected void afterMethod(Method method, ITestResult testResult) {
-
         if (testResult.getStatus() == ITestResult.FAILURE && ProjectUtils.isRunCI()) {
             ProjectUtils.log("Taking screenshot for " + testResult.getName());
             ProjectUtils.takeScreenshot(getDriver(), testResult.getTestClass().getRealClass().getSimpleName(), testResult.getName());
