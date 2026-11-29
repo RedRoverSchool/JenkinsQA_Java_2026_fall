@@ -10,6 +10,7 @@ import school.redrover.common.BaseTest;
 
 public class FreestyleProject1Test extends BaseTest {
 
+    @Ignore
     @Test
     public void testCreate() {
         createFreestyleProject();

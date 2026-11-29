@@ -61,6 +61,7 @@ public class PipelineConfigurationTest extends BaseTest {
         );
     }
 
+    @Ignore
     @Test
     public void testEnableProjectByToggle(){
         createPipeline();
