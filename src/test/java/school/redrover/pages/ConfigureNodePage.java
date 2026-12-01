@@ -40,7 +40,7 @@ public class ConfigureNodePage extends BasePage {
         return this;
     }
 
-    public ConfigureNodePage deleteNode(String name) {
+    public ConfigureNodePage deleteNode() {
         getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-id='ok']"))).click();
         return this;
     }

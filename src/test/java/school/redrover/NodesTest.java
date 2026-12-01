@@ -90,7 +90,7 @@ public class NodesTest extends BaseTest {
                 .clickTheCreatedNode(NODE_NAME)
                 .openConfigure()
                 .clickDeleteOnLeftSideMenu()
-                .deleteNode(NODE_NAME)
+                .deleteNode()
                 .navigateBackToNodesPageWhenTheRowIsInvisible(NODE_NAME)
                 .isNodeNameDeleted(NODE_NAME);
 
