@@ -5,7 +5,7 @@ import org.testng.Assert;
 import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-import school.redrover.pages.ManageJenkinsPage;
+import school.redrover.pages.HomePage;
 import school.redrover.pages.SecurityPage;
 
 import java.util.List;
@@ -14,8 +14,8 @@ import java.util.List;
 public class ManageSecurityTest extends BaseTest {
 
     @Test
-    public void testOpen() {
-        String titleText = new ManageJenkinsPage(getDriver())
+    public void testOpen() throws InterruptedException {
+        String titleText = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
                 .getTitleText();
@@ -24,8 +24,8 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testDisable() {
-        boolean isCheckboxDisplayed = new ManageJenkinsPage(getDriver())
+    public void testDisable() throws InterruptedException {
+        boolean isCheckboxDisplayed = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
                 .checkDisableRememberMe()
@@ -38,8 +38,8 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testSecurityRealmDefaultValueAndAvailableOptions() {
-        SecurityPage securityPage = new ManageJenkinsPage(getDriver())
+    public void testSecurityRealmDefaultValueAndAvailableOptions() throws InterruptedException {
+        SecurityPage securityPage = new HomePage(getDriver())
                 .openManage()
                 .openSecurity();
 
@@ -52,40 +52,26 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testByDefaultAllowAnonymousReadAccessIsUnchecked() {
-        WebElement authorizationCheckbox = new ManageJenkinsPage(getDriver())
+    public void testByDefaultAllowAnonymousReadAccessIsUnchecked() throws InterruptedException {
+        WebElement authorizationCheckbox = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
                 .getAuthorizationCheckbox();
 
         Assert.assertFalse(authorizationCheckbox.isSelected());
     }
-
-    @Ignore("Запрещено снимать Ignore без допонительной модификации фреймворка! SergeyD")
+    @Ignore // игнорируем до разрешения Сергея, тест ломает все тесты.
     @Test
-    public void testEnableAllowAnonymousReadAccess() {
-        try {
-            new ManageJenkinsPage(getDriver())
-                    .openManage()
-                    .openSecurity()
-                    .authorizationCheckboxChecked()
-                    .clickSaveButton();
+    public void testEnableAllowAnonymousReadAccess() throws InterruptedException {
+        WebElement authorizationCheckbox = new HomePage(getDriver())
+                .openManage()
+                .openSecurity()
+                .checkAuthorizationCheckbox()
+                .clickSave()
+                .openSecurity()
+                .getAuthorizationCheckbox();
 
-            SecurityPage securityPage = new ManageJenkinsPage(getDriver())
-                    .openSecurity();
-
-            Assert.assertTrue(
-                    securityPage.getAuthorizationCheckbox().isSelected()
-            );
-
-        } finally {
-            new ManageJenkinsPage(getDriver())
-                    .openManage()
-                    .openSecurity()
-                    .authorizationCheckboxUnchecked()
-                    .clickSaveButton();
-        }
-
+        Assert.assertTrue(authorizationCheckbox.isSelected());
     }
 
 }

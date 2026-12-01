@@ -3,7 +3,7 @@ package school.redrover;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-import school.redrover.pages.ManageJenkinsPage;
+import school.redrover.pages.HomePage;
 import school.redrover.pages.UserProfilePage;
 import school.redrover.pages.UsersPage;
 
@@ -16,7 +16,7 @@ public class ManageUsersTest extends BaseTest {
 
     @Test
     public void testCreate() {
-        UsersPage usersPage = new ManageJenkinsPage(getDriver())
+        UsersPage usersPage = new HomePage(getDriver())
                 .openManage()
                 .openUsers()
                 .clickCreateUser()
@@ -34,7 +34,7 @@ public class ManageUsersTest extends BaseTest {
     @Test
     public void testView() {
         testCreate();
-        UserProfilePage userProfilePage = new ManageJenkinsPage(getDriver())
+        UserProfilePage userProfilePage = new HomePage(getDriver())
                 .openManage()
                 .openUsers()
                 .openUser(USERNAME);
@@ -64,7 +64,8 @@ public class ManageUsersTest extends BaseTest {
         String dialogText = userProfilePage.getConfirmation();
         boolean isFullNameDisplayed = dialogText.contains(FULL_NAME);
 
-        UsersPage updatedUsersPage = userProfilePage.confirmDelete()
+        UsersPage updatedUsersPage = userProfilePage
+                .confirmDelete()
                 .openManage()
                 .openUsers();
 

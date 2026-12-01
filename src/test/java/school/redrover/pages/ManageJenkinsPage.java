@@ -36,22 +36,19 @@ public class ManageJenkinsPage extends BasePage {
     //----Methods----
     //----------------
 
-    public ManageJenkinsPage openManage() {
-        getDriver().findElement(By.cssSelector("a[href='/manage']")).click();
-        return this;
-    }
 
     public UsersPage openUsers() {
         getDriver().findElement(By.cssSelector("a[href='securityRealm/']")).click();
         return new UsersPage(getDriver());
     }
 
-    public SecurityPage openSecurity() {
+    public SecurityPage openSecurity() throws InterruptedException {
         WebElement securitySettings = getDriver().findElement(By.cssSelector("a[href='configureSecurity']"));
         new Actions(getDriver())
                 .scrollToElement(securitySettings)
                 .perform();
         securitySettings.click();
+        Thread.sleep(7_000);
         return new SecurityPage(getDriver());
     }
 

@@ -60,13 +60,13 @@ public class HomePage extends BasePage {
         return this;
     }
 
-    public HomePage clickSceduleABuild(String projectName){
+    public HomePage clickSceduleABuild(String projectName) {
         getWait2().until(ExpectedConditions.elementToBeClickable((By.xpath("//a[@title='Schedule a Build for " + projectName + "']")))).click();
 
         return this;
     }
 
-    public BuildHistoryPage clickBuildsHistory(){
+    public BuildHistoryPage clickBuildsHistory() {
         getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/view/all/builds']"))).click();
 
         return new BuildHistoryPage(getDriver());
@@ -94,7 +94,7 @@ public class HomePage extends BasePage {
         return new DescriptionDialog(getDriver()).waitUntilOpened();
     }
 
-    public AppearancePage clickAppearanceButton(){
+    public AppearancePage clickAppearanceButton() {
         WebElement userButton = getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("root-action-UserAction")));
 
         Actions actions = new Actions(getDriver());
@@ -105,7 +105,7 @@ public class HomePage extends BasePage {
         return new AppearancePage(getDriver());
     }
 
-    public HomePage clickThemeButton(){
+    public HomePage clickThemeButton() {
         WebElement userIcon = getDriver().findElement(By.className("jenkins-avatar"));
         new Actions(getDriver()).moveToElement(userIcon).perform();
 
@@ -113,13 +113,13 @@ public class HomePage extends BasePage {
         return this;
     }
 
-    public HomePage clickDarkThemeOnHomePage(){
+    public HomePage clickDarkThemeOnHomePage() {
         getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//*[normalize-space(text())='Dark']"))).click();
 
         return this;
     }
 
-    public boolean isDarkThemeEnabled(){
+    public boolean isDarkThemeEnabled() {
         return !getDriver().findElements(By.cssSelector("html[data-theme='dark']")).isEmpty();
     }
 
@@ -155,5 +155,10 @@ public class HomePage extends BasePage {
     public OrganizationFolderPage openFirstOrganizationFolder() {
         getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).click();
         return new OrganizationFolderPage(getDriver());
+    }
+
+    public ManageJenkinsPage openManage() {
+        getDriver().findElement(By.cssSelector("a[href='/manage']")).click();
+        return new ManageJenkinsPage(getDriver());
     }
 }

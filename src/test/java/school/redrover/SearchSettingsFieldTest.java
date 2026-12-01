@@ -8,7 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-import school.redrover.pages.ManageJenkinsPage;
+import school.redrover.pages.HomePage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class SearchSettingsFieldTest extends BaseTest {
 
     @Test(priority = 1)
     public void testVisibilityAndClickability() {
-        new ManageJenkinsPage(getDriver())
+        new HomePage(getDriver())
                 .openManage();
 
         Assert.assertTrue(isElementClickable(SEARCH_SETTINGS_FIELD));
@@ -56,7 +56,7 @@ public class SearchSettingsFieldTest extends BaseTest {
 
     @Test(dataProvider = "positiveSearchScenarios", priority = 2)
     public void testValidInput(String searchText, List<String> expectedSuggestions) {
-        new ManageJenkinsPage(getDriver())
+        new HomePage(getDriver())
                 .openManage()
                 .clickSearchSettings()
                 .searchForSettings(searchText);
@@ -73,7 +73,7 @@ public class SearchSettingsFieldTest extends BaseTest {
 
     @Test(dataProvider = "negativeSearchScenarios", priority = 3)
     public void testInvalidInput(String searchText) {
-        new ManageJenkinsPage(getDriver())
+        new HomePage(getDriver())
                 .openManage()
                 .clickSearchSettings()
                 .searchForSettings(searchText);
