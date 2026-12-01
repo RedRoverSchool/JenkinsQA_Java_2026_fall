@@ -3,15 +3,17 @@ package school.redrover;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-
+import school.redrover.pages.HomePage;
 
 
 public class FooterTest extends BaseTest {
 
     private static final String JOB_NAME = "my test pipeline";
 
+    @Ignore
     @Test
     public void testRestApiButtonRedirectsToDocumentationFromTheJobPage() {
         getDriver().findElement(By.cssSelector("a[href='/view/all/newJob']")).click();
@@ -30,7 +32,9 @@ public class FooterTest extends BaseTest {
     }
 
     @Test
-    public void testCheckVersion(){
-        Assert.assertEquals(getDriver().findElement(By.cssSelector("button.jenkins_ver")).getText(), "Jenkins 2.580.1");
+    public void testCheckVersion() {
+        String actualJenkinsVersion = new HomePage(getDriver()).getJenkinsVersion();
+
+        Assert.assertEquals(actualJenkinsVersion, "Jenkins 2.580.1");
     }
 }

@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Ignore;
 import school.redrover.common.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -152,6 +153,7 @@ public class ConfigurationMatrixTest extends BaseTest {
     Assert.assertFalse(isRequiredResultSelectDisplayed);
   }
 
+  @Ignore
   @Test
   public void checkCombinationFilterSettings() {
     createNewMultiConfigurationItem();

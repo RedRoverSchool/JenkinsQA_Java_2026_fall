@@ -40,11 +40,12 @@ public abstract class BaseTest {
     }
 
     private void getWeb() {
-        ProjectUtils.log("Get web page");
+        ProjectUtils.log("Get home page");
         ProjectUtils.get(getDriver());
     }
 
     private void stopDriver(boolean quitDriver) {
+        ProjectUtils.log("Logout");
         JenkinsUtils.logout(getDriver());
         closeDriver(quitDriver);
     }
@@ -60,7 +61,7 @@ public abstract class BaseTest {
             wait5 = null;
             wait10 = null;
 
-            ProjectUtils.log("Browser closed");
+            ProjectUtils.log("Browser closed (%b)".formatted(quitDriver));
         }
     }
 
@@ -78,7 +79,7 @@ public abstract class BaseTest {
     protected void beforeMethod(Method method) {
         ProjectUtils.log("Run %s.%s", this.getClass().getName(), method.getName());
         try {
-            if (!methodsOrder.isGroupStarted(method) || methodsOrder.isGroupFinished(method)) {
+            if (!methodsOrder.isGroupStarted(method) || getDriver() == null) {
                 clearData();
                 startDriver();
                 getWeb();
@@ -87,6 +88,7 @@ public abstract class BaseTest {
                 getWeb();
             }
         } catch (Exception e) {
+            ProjectUtils.log(e.toString());
             closeDriver(true);
             throw e;
         } finally {
@@ -96,12 +98,11 @@ public abstract class BaseTest {
 
     @AfterMethod
     protected void afterMethod(Method method, ITestResult testResult) {
-
         if (testResult.getStatus() == ITestResult.FAILURE && ProjectUtils.isRunCI()) {
             ProjectUtils.log("Taking screenshot for " + testResult.getName());
             ProjectUtils.takeScreenshot(getDriver(), testResult.getTestClass().getRealClass().getSimpleName(), testResult.getName());
         }
-        if (methodsOrder.isGroupFinished(method)) {
+        if (methodsOrder.isGroupFinished(method) && !testResult.getMethod().hasMoreInvocation()) {
             stopDriver(ProjectUtils.isRunCI() || testResult.isSuccess() || ProjectUtils.closeIfError());
         }
 

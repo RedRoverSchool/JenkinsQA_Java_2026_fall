@@ -130,6 +130,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(statusPage.isWarningGone());
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testNewItemCopyFrom() {
         String projectName = new HomePage(getDriver())

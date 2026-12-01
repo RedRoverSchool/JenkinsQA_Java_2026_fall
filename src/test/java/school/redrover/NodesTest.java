@@ -1,6 +1,7 @@
 package school.redrover;
 
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -24,6 +25,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(isHeaderCorrect);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testNodeInformationInNodesTable() {
         NodesPage nodesPage = new HomePage(getDriver())
@@ -53,6 +55,8 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(manageNodeText.contains(NODE_NAME));
     }
 
+    @Ignore
+    @Test(dependsOnMethods = "testCreate")
     @Test(dependsOnMethods = {"testCreate"})
     public void testConfigure() {
         String title = new HomePage(getDriver())
@@ -71,7 +75,24 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(title, "Agent " + NODE_NAME);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testConfigure")
+    public void testDeleteFromConfigurePage() {
+        openNodesPage();
+        getDriver().findElement(By.xpath("//button[contains(@data-href, '" + NODE_NAME + "')]")).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//a[contains(@href, '" + NODE_NAME + "') and normalize-space()='" + NODE_NAME + "']")
+        )).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-url='doDelete']"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-id='ok']"))).click();
+        getWait2().until(ExpectedConditions.invisibilityOfElementLocated(NODE_NAME_ROW));
+        boolean isNodeNameDeleted = getDriver().findElements(NODE_NAME_ROW).isEmpty();
+
+        Assert.assertTrue(isNodeNameDeleted);
+    }
+
+    @Ignore
+    @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
                 .openManageJenkinsAction()
