@@ -53,33 +53,12 @@ public class NodesPage extends BasePage {
         getDriver().findElement(By.xpath("//button[contains(@data-href, '" + name + "')]")).click();
         return this;
     }
-    public NodesPage clickTheNode(String name) {
-        getWait2().until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//a[contains(@href, '" + name + "') and normalize-space()='" + name + "']")
-        )).click();
-        return this;
-    }
 
     public ConfigureNodePage openConfigure(String name) {
         getDriver().findElement(By.cssSelector("a.jenkins-dropdown__item[href$='configure']")).click();
         return new ConfigureNodePage(getDriver());
     }
 
-    public NodesPage clickDeleteOnMenu() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-url='doDelete']"))).click();
-        return this;
-    }
-
-    public NodesPage deleteNode(String name) {
-        getDriver().findElement(By.xpath("//button[contains(@data-href, '" + name + "')]")).click();
-        getWait2().until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//a[contains(@href, '" + name + "') and normalize-space()='" + name + "']")
-        )).click();
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-url='doDelete']"))).click();
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-id='ok']"))).click();
-        getWait2().until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//table[@id='computers']//tr[contains(@id, '" + name + "')]")));
-        return this;
-    }
     public boolean isNodeNameDeleted(String name) {
         return getDriver().findElements(By.xpath("//table[@id='computers']//tr[contains(@id, '" + name + "')]")).isEmpty();
     }

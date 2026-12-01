@@ -25,7 +25,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(isHeaderCorrect);
     }
 
-    @Ignore
+    //@Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testNodeInformationInNodesTable() {
         NodesPage nodesPage = new HomePage(getDriver())
@@ -55,7 +55,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(manageNodeText.contains(NODE_NAME));
     }
 
-    @Ignore
+    //@Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testConfigure() {
         String title = new HomePage(getDriver())
@@ -74,8 +74,8 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(title, "Agent " + NODE_NAME);
     }
 
-    @Ignore
-    @Test(dependsOnMethods = "testOpenManageNodesPage")
+    //@Ignore
+    @Test(dependsOnMethods = "testConfigure")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
                 .openManageJenkinsAction()
@@ -86,15 +86,17 @@ public class NodesTest extends BaseTest {
             Assert.assertNotEquals(text, "Delete Agent");
         }
     }
-    @Ignore
+    //@Ignore
     @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
-    public void testDeleteFromNodesPage() {
+    public void testDeleteFromConfigurePage() {
         boolean nodeNameDeleted = new HomePage(getDriver())
                 .openManageJenkinsAction()
                 .openNodes()
-                //.clickTheCreatedNode(NODE_NAME)
-                //.clickDeleteOnMenu()
+                .clickTheCreatedNode(NODE_NAME)
+                .openConfigure(NODE_NAME)
+                .clickDeleteOnLeftSideMenu()
                 .deleteNode(NODE_NAME)
+                .navigateBackToNodesPageWhenTheRowIsInvisible(NODE_NAME)
                 .isNodeNameDeleted(NODE_NAME);
 
         Assert.assertTrue(nodeNameDeleted);

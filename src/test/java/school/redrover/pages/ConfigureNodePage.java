@@ -2,6 +2,7 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 public class ConfigureNodePage extends BasePage {
@@ -32,5 +33,20 @@ public class ConfigureNodePage extends BasePage {
     public AgentPage clickSaveButton() {
         getDriver().findElement(By.xpath("//button[@value='Save']")).click();
         return new AgentPage(getDriver());
+    }
+
+    public ConfigureNodePage clickDeleteOnLeftSideMenu() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-url='doDelete']"))).click();
+        return this;
+    }
+
+    public ConfigureNodePage deleteNode(String name) {
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@data-id='ok']"))).click();
+        return this;
+    }
+
+    public NodesPage navigateBackToNodesPageWhenTheRowIsInvisible(String name) {
+        getWait2().until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//table[@id='computers']//tr[contains(@id, '" + name + "')]")));
+        return new NodesPage(getDriver());
     }
 }
