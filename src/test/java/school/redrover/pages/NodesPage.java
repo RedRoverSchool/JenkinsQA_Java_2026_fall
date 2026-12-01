@@ -54,7 +54,7 @@ public class NodesPage extends BasePage {
         return this;
     }
 
-    public ConfigureNodePage openConfigure(String name) {
+    public ConfigureNodePage openConfigure() {
         getDriver().findElement(By.cssSelector("a.jenkins-dropdown__item[href$='configure']")).click();
         return new ConfigureNodePage(getDriver());
     }
