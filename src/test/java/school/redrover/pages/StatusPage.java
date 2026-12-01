@@ -26,7 +26,7 @@ public class StatusPage extends BasePage {
     }
 
     public HomePage goToHomePage(){
-        getDriver().findElement(By.id("jenkins-head-icon")).click();
+        getWait10().until(ExpectedConditions.elementToBeClickable(By.id("jenkins-head-icon"))).click();
 
         return new HomePage(getDriver());
     }
