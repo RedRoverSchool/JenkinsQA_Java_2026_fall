@@ -36,6 +36,9 @@ public class NewItemPage extends BasePage {
     @FindBy(id = "from")
     private  WebElement copyNewItemFromField;
 
+    @FindBy(id = "side-panel")
+    private WebElement sidePanel;
+
     public NewItemPage(WebDriver driver) {
         super(driver);
     }
@@ -57,7 +60,7 @@ public class NewItemPage extends BasePage {
         getWait2().until(ExpectedConditions.elementToBeClickable(okButton)).click();
 
         // waiting for the new page
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOf(sidePanel));
 
         return new PipelineConfigurationPage(getDriver());
     }
@@ -90,7 +93,7 @@ public class NewItemPage extends BasePage {
         getWait2().until(ExpectedConditions.elementToBeClickable(okButton)).click();
 
         // waiting for the new page
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOf(sidePanel));
 
         return new OrganizationFolderConfigurationPage(getDriver());
     }
