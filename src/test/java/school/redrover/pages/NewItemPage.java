@@ -1,39 +1,70 @@
 package school.redrover.pages;
 
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class NewItemPage extends BasePage {
+
+    @FindBy(id = "name")
+    private WebElement nameField;
+
+    @FindBy(xpath = "//label//span[text()='Pipeline']")
+    private WebElement pipelineItem;
+
+    @FindBy(id = "ok-button")
+    private WebElement okButton;
+
+    @FindBy(className = "hudson_model_FreeStyleProject")
+    private WebElement freeStyleItem;
+
+    @FindBy(xpath = "//label//span[text()='Multibranch Pipeline']")
+    private WebElement multibranchPipelineItem;
+
+    @FindBy(className = "com_cloudbees_hudson_plugins_folder_Folder")
+    private WebElement folderItem;
+
+    @FindBy(className = "jenkins_branch_OrganizationFolder")
+    private WebElement organizationFolderItem;
+
+    @FindBy(xpath = "//div[@class='error']")
+    private WebElement errorMessageText;
+
+    @FindBy(xpath = "//*[@id='duplicate-job']/div[2]")
+    private WebElement duplicateExistingItem;
+
+    @FindBy(id = "from")
+    private  WebElement copyNewItemFromField;
 
     public NewItemPage(WebDriver driver) {
         super(driver);
     }
 
     public NewItemPage inputProjectName(String projectName) {
-        getDriver().findElement(By.id("name")).sendKeys(projectName);
+        nameField.sendKeys(projectName);
 
         return this;
     }
 
     public NewItemPage selectPipeline() {
-        getDriver().findElement(By.xpath("//label//span[text()='Pipeline']")).click();
+        pipelineItem.click();
 
         return this;
     }
 
     public PipelineConfigurationPage selectPipelineAndClickOk() {
-        getDriver().findElement(By.xpath("//label//span[text()='Pipeline']")).click();
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+        pipelineItem.click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(okButton)).click();
 
         // waiting for the new page
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
 
         return new PipelineConfigurationPage(getDriver());
     }
 
     public FreestyleConfigurationPage selectFreestyleAndClickOK() {
-        getDriver().findElement(By.className("hudson_model_FreeStyleProject")).click();
-        getDriver().findElement(By.id("ok-button")).click();
+        freeStyleItem.click();
+        okButton.click();
 
         //waiting for the new page
         getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.className("jenkins-app-bar")));
@@ -42,11 +73,11 @@ public class NewItemPage extends BasePage {
     }
 
     public MultibranchPipelineConfigurationPage selectMultibranchePipelineAndClickOk() {
-        getDriver().findElement(By.xpath("//label//span[text()='Multibranch Pipeline']")).click();
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+        multibranchPipelineItem.click();
+        okButton.click();
 
         // waiting for the new page
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
 
         return new MultibranchPipelineConfigurationPage(getDriver());
     }
@@ -55,18 +86,18 @@ public class NewItemPage extends BasePage {
         WebDriver driver = getDriver();
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollBy(0, 1000)", "");
-        getDriver().findElement(By.className("jenkins_branch_OrganizationFolder")).click();
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+        organizationFolderItem.click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(okButton)).click();
 
         // waiting for the new page
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
 
         return new OrganizationFolderConfigurationPage(getDriver());
     }
 
     public FolderConfigurationPage selectFolderAndOpenConfiguration() {
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.id("ok-button"))).click();
+        folderItem.click();
+        okButton.click();
 
         getWait5().until(ExpectedConditions.urlContains("/configure"));
 
@@ -74,28 +105,28 @@ public class NewItemPage extends BasePage {
     }
 
     public String getErrorMessageText() {
-        return getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='error']"))).getText();
+        return getWait2().until(ExpectedConditions.visibilityOf(errorMessageText)).getText();
     }
 
     public NewItemPage inputFolderName(String folderName) {
-        getDriver().findElement(By.id("name")).sendKeys(folderName);
+        nameField.sendKeys(folderName);
         return this;
     }
 
     public NewItemPage clearItemName() {
-        getDriver().findElement(By.id("name")).sendKeys(Keys.CONTROL + "a", Keys.DELETE);
+        nameField.sendKeys(Keys.CONTROL + "a", Keys.DELETE);
         return this;
     }
 
     public NewItemPage selectFolder() {
-        getDriver().findElement(By.className("com_cloudbees_hudson_plugins_folder_Folder")).click();
+        folderItem.click();
         return this;
     }
 
     public CopiedProjectConfigurationPage selectCopyFromAndInputNameAndClickOK(String projectName){
-        getDriver().findElement(By.xpath("//*[@id='duplicate-job']/div[2]")).click();
-        getDriver().findElement(By.id("from")).sendKeys(projectName);
-        getDriver().findElement(By.id("ok-button")).click();
+        duplicateExistingItem.click();
+        copyNewItemFromField.sendKeys(projectName);
+        okButton.click();
 
         return new CopiedProjectConfigurationPage(getDriver());
     }
@@ -112,12 +143,12 @@ public class NewItemPage extends BasePage {
     }
 
     public NewItemPage enterNameAndSelectProjectType() {
-        getDriver().findElement(By.id("name")).sendKeys("TestJava");
+        nameField.sendKeys("TestJava");
         getDriver().findElement(By.cssSelector(".jenkins-choice-list__item__icon")).click();
         return this;
     }
 
     public boolean isOkButtonEnabled() {
-        return getDriver().findElement(By.id("ok-button")).isEnabled();
+        return okButton.isEnabled();
     }
 }

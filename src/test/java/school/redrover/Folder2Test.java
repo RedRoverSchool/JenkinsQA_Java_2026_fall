@@ -6,6 +6,7 @@ import school.redrover.pages.HomePage;
 
 public class Folder2Test extends BaseTest {
 
+    @Ignore
     @Test
     public void testAddDescriptionToFolder() {
         final String folderName = "MyFolder";

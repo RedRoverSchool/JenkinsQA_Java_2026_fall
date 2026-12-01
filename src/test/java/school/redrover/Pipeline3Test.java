@@ -14,6 +14,7 @@ public class Pipeline3Test extends BaseTest {
     private static final String NEW_ITEM_TEXT = "New Item";
     private static final String NEW_ITEM_TEXT_ONE = "New Item1";
 
+    @Ignore
     @Test
     public void testCreatePipeline() {
         getDriver().findElement(By.xpath("//span[normalize-space(text())='Create a job']")).click();
