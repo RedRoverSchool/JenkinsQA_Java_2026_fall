@@ -4,10 +4,15 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.NodesPage;
+
 import java.util.List;
 
 public class NodesTest extends BaseTest {
     private final static String NODE_NAME = "TestAgent";
+    private final static String DESCRIPTION = "windows-тачка";
+    private final static String REMOTE_ROOT_DIRECTORY = "c:\\jenkins";
+    private final static String LABEL_STRING = "windows";
 
     @Test
     public void testOpenManageNodesPage() {
@@ -16,32 +21,27 @@ public class NodesTest extends BaseTest {
                 .openNodes()
                 .getNodesTitle();
 
-        Assert.assertTrue(isHeaderCorrect, "Manage Nodes page is not opened");
-    }
-
-    @Test
-    public void testNodeInformationInNodesTable() {
-       List <String> headers = new HomePage(getDriver())
-                .openManageJenkinsAction()
-                .openNodes()
-                .getNodesHeaders();
-        String nodeStatus = new HomePage(getDriver())
-               .openManageJenkinsAction()
-               .openNodes()
-               .getNodeStatus();
-        boolean hasEmptyNodeInfo = new HomePage(getDriver())
-                .openManageJenkinsAction()
-                .openNodes()
-                .isNodeInfoEmpty();
-
-        Assert.assertTrue(headers.containsAll(List.of("Name", "Architecture", "Free Disk Space", "Response Time")),
-                "Nodes table headers: " + headers);
-        Assert.assertTrue(nodeStatus.contains("online") || nodeStatus.contains("offline"),
-                "Unexpected node status: " + nodeStatus);
-        Assert.assertFalse(hasEmptyNodeInfo, "Some node information is empty");
+        Assert.assertTrue(isHeaderCorrect);
     }
 
     @Test(dependsOnMethods = "testOpenManageNodesPage")
+    public void testNodeInformationInNodesTable() {
+        NodesPage nodesPage = new HomePage(getDriver())
+                .openManageJenkinsAction()
+                .openNodes();
+        List <String> headers = nodesPage
+                .getNodesHeaders();
+        String nodeStatus = nodesPage
+               .getNodeStatus();
+        boolean hasEmptyNodeInfo = nodesPage
+                .isNodeInfoEmpty();
+
+        Assert.assertTrue(headers.containsAll(List.of("Name", "Architecture", "Free Disk Space", "Response Time")));
+        Assert.assertTrue(nodeStatus.contains("online") || nodeStatus.contains("offline"));
+        Assert.assertFalse(hasEmptyNodeInfo);
+    }
+
+    @Test(dependsOnMethods = "testNodeInformationInNodesTable")
     public void testCreate() {
         List<String> manageNodeText = new HomePage(getDriver())
                 .openManageJenkinsAction()
@@ -55,16 +55,14 @@ public class NodesTest extends BaseTest {
 
     @Test(dependsOnMethods = {"testCreate"})
     public void testConfigure() {
-        final String description = "windows-тачка";
-        final String remoteRootDirectory = "c:\\jenkins";
-        final String labelString = "windows";
         String title = new HomePage(getDriver())
                 .openManageJenkinsAction()
                 .openNodes()
+                .clickTheCreatedNode(NODE_NAME)
                 .openConfigure(NODE_NAME)
-                .setNodeDescription(description)
-                .setRemoteRootDescription(remoteRootDirectory)
-                .setLabelString(labelString)
+                .setNodeDescription(DESCRIPTION)
+                .setRemoteRootDescription(REMOTE_ROOT_DIRECTORY)
+                .setLabelString(LABEL_STRING)
                 .setUsage()
                 .setLaunchMethod()
                 .clickSaveButton()
@@ -74,24 +72,26 @@ public class NodesTest extends BaseTest {
     }
 
     @Test(dependsOnMethods = "testConfigure")
-    public void testDeleteFromConfigurePage() {
-        boolean nodeNameDeleted = new HomePage(getDriver())
-                .openManageJenkinsAction()
-                .openNodes()
-                .deleteNode(NODE_NAME)
-                .isNodeNameDeleted(NODE_NAME);
-
-        Assert.assertTrue(nodeNameDeleted);
-    }
-
-    @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
                 .openManageJenkinsAction()
                 .openNodes()
+                .clickBuiltInNode()
                 .getListOfMenuBuiltIn();
         for (String text : list) {
             Assert.assertNotEquals(text, "Delete Agent");
         }
+    }
+    @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
+    public void testDeleteFromNodesPage() {
+        boolean nodeNameDeleted = new HomePage(getDriver())
+                .openManageJenkinsAction()
+                .openNodes()
+                //.clickTheCreatedNode(NODE_NAME)
+                //.clickDeleteOnMenu()
+                .deleteNode(NODE_NAME)
+                .isNodeNameDeleted(NODE_NAME);
+
+        Assert.assertTrue(nodeNameDeleted);
     }
 }

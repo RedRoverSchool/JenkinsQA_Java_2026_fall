@@ -5,7 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class NodesPage extends BasePage {
@@ -15,6 +14,7 @@ public class NodesPage extends BasePage {
     public boolean getNodesTitle() {
         return getDriver().findElement(By.tagName("h1")).getText().contains("Nodes");
     }
+
     public List<String> getNodesHeaders() {
         return getWait2().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(
                         By.xpath("//table[@id='computers']/thead//th")))
@@ -49,11 +49,25 @@ public class NodesPage extends BasePage {
                 .map(String::trim)
                 .toList();
     }
+    public NodesPage clickTheCreatedNode(String name) {
+        getDriver().findElement(By.xpath("//button[contains(@data-href, '" + name + "')]")).click();
+        return this;
+    }
+    public NodesPage clickTheNode(String name) {
+        getWait2().until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//a[contains(@href, '" + name + "') and normalize-space()='" + name + "']")
+        )).click();
+        return this;
+    }
 
     public ConfigureNodePage openConfigure(String name) {
-        getDriver().findElement(By.xpath("//button[contains(@data-href, '" + name + "')]")).click();
         getDriver().findElement(By.cssSelector("a.jenkins-dropdown__item[href$='configure']")).click();
         return new ConfigureNodePage(getDriver());
+    }
+
+    public NodesPage clickDeleteOnMenu() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@data-url='doDelete']"))).click();
+        return this;
     }
 
     public NodesPage deleteNode(String name) {
@@ -69,14 +83,14 @@ public class NodesPage extends BasePage {
     public boolean isNodeNameDeleted(String name) {
         return getDriver().findElements(By.xpath("//table[@id='computers']//tr[contains(@id, '" + name + "')]")).isEmpty();
     }
-    public List<String> getListOfMenuBuiltIn() {
-        getDriver().findElement(By.cssSelector("a[href$='(built-in)/']"));
+    public NodesPage clickBuiltInNode() {
         getDriver().findElement(By.cssSelector("button.jenkins-menu-dropdown-chevron")).click();
-        List<WebElement> dropdownItems = getDriver().findElements(By.cssSelector("a.jenkins-dropdown__item"));
-        List<String> list = new ArrayList<>();
-        for (WebElement element : dropdownItems) {
-            list.add(element.getText().trim());
-        }
-        return list;
+        return this;
+    }
+    public List<String> getListOfMenuBuiltIn() {
+        return getDriver().findElements(By.cssSelector("a.jenkins-dropdown__item")).stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .toList();
     }
 }
