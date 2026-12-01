@@ -1,7 +1,6 @@
 package school.redrover;
 
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -25,7 +24,6 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(isHeaderCorrect);
     }
 
-    //@Ignore
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testNodeInformationInNodesTable() {
         NodesPage nodesPage = new HomePage(getDriver())
@@ -55,7 +53,6 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(manageNodeText.contains(NODE_NAME));
     }
 
-    //@Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testConfigure() {
         String title = new HomePage(getDriver())
@@ -74,7 +71,6 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(title, "Agent " + NODE_NAME);
     }
 
-    //@Ignore
     @Test(dependsOnMethods = "testConfigure")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
@@ -82,11 +78,10 @@ public class NodesTest extends BaseTest {
                 .openNodes()
                 .clickBuiltInNode()
                 .getListOfMenuBuiltIn();
-        for (String text : list) {
-            Assert.assertNotEquals(text, "Delete Agent");
-        }
+
+        Assert.assertTrue(list.stream().noneMatch(text -> text.equals("Delete Agent")));
     }
-    //@Ignore
+
     @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
     public void testDeleteFromConfigurePage() {
         boolean nodeNameDeleted = new HomePage(getDriver())
