@@ -41,6 +41,10 @@ public class ManageJenkinsPage extends BasePage {
         getDriver().findElement(By.cssSelector("a[href='securityRealm/']")).click();
         return new UsersPage(getDriver());
     }
+    public NodesPage openNodes() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//dt[normalize-space()='Nodes']]"))).click();
+        return new NodesPage(getDriver());
+    }
 
     public SecurityPage openSecurity() throws InterruptedException {
         WebElement securitySettings = getDriver().findElement(By.cssSelector("a[href='configureSecurity']"));
