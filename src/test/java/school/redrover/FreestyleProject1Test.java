@@ -7,52 +7,45 @@ import org.testng.Assert;
 import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
+import school.redrover.pages.HomePage;
+import school.redrover.pages.FreestyleConfigurationPage;
+
+import java.util.UUID;
 
 public class FreestyleProject1Test extends BaseTest {
 
-    @Ignore
+    private final String projectName = "test";
+
     @Test
     public void testCreate() {
-        createFreestyleProject();
-        getDriver().findElement(By.id("47-65-6e-65-72-61-6c"));
-        getWait2().until(ExpectedConditions.elementToBeClickable((By.xpath("//a[@class='app-jenkins-logo']")))).click();
+        String actualName = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(projectName)
+                .selectFreestyleAndClickOK()
+                .clickSaveButton()
+                .goToHomePage()
+                .getFirstProjectName();
 
         Assert.assertEquals(
-                getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).getText(),
-                "test");
+                actualName,
+                projectName,
+                "Имя проекта не совпадает");
     }
 
-    @Ignore
-    @Test
+    @Test(dependsOnMethods = "testCreate")
     public void testEnvironmentAvailable() {
-        createFreestyleProject();
+        new HomePage(getDriver())
+                .openJobsDropDownMenu()
+                .clickConfigureInDropDownMenu();
+
+        String actualName = new FreestyleConfigurationPage(getDriver())
+                .environmentSectionGetText();
 
         Assert.assertEquals(
-                getDriver().findElement(By.xpath("(//*[@class='task-link-text'])[4]")).getText(),
+                actualName,
                 "Environment");
     }
 
-    @Ignore
-    @Test
-    public void testStatusClickable() {
-        createFreestyleProject();
-        getDriver().findElement(By.id("47-65-6e-65-72-61-6c"));
-        getWait2().until(ExpectedConditions.elementToBeClickable((By.xpath("//a[@class='app-jenkins-logo']")))).click();
 
-        WebElement link = getDriver().findElement(By.xpath("//a[.//span[text()='test']]"));
-        String url = link.getAttribute("href");
-        getDriver().get(url);
 
-        Assert.assertEquals(
-                getDriver().findElement(By.cssSelector(".task-link.task-link-no-confirm.task-link--active")).getText(),
-                "Status");
-    }
-
-    public void createFreestyleProject() {
-        getDriver().findElement(By.className("content-block__link")).click();
-        getDriver().findElement(By.id("name")).sendKeys("test");
-        getDriver().findElement(By.className("hudson_model_FreeStyleProject")).click();
-        getDriver().findElement(By.id("ok-button")).click();
-
-    }
 }

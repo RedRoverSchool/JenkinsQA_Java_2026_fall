@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class FreestyleConfigurationPage extends BasePage {
@@ -18,12 +19,15 @@ public class FreestyleConfigurationPage extends BasePage {
     private final By scheduleWarningMessage = By.className("warning");
     private final By previewPoint = By.className("textarea-show-preview");
 
+    @FindBy(xpath = "(//*[@class='task-link-text'])[4]")
+    private WebElement environmentSection;
+
     public FreestyleConfigurationPage(WebDriver driver) {
         super(driver);
     }
 
     public StatusPage clickSaveButton() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+        getWait10().until(ExpectedConditions.elementToBeClickable(saveButton)).click();
 
         return new StatusPage(getDriver());
     }
@@ -99,6 +103,10 @@ public class FreestyleConfigurationPage extends BasePage {
                 By.cssSelector("label[for='enable-disable-project']")
         )).click();
         return this;
+    }
+
+    public String environmentSectionGetText() {
+        return getWait2().until(ExpectedConditions.visibilityOf(environmentSection)).getText();
     }
 }
 
