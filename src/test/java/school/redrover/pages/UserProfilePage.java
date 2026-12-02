@@ -47,9 +47,9 @@ public class UserProfilePage extends BasePage {
         return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.className("jenkins-dialog__contents"))).getText();
     }
 
-    public ManageJenkinsPage confirmDelete() {
+    public HomePage confirmDelete() {
         getDriver().findElement(By.cssSelector("button[data-id='ok']")).click();
         getWait5().until(ExpectedConditions.invisibilityOfElementLocated(By.className("jenkins-dialog__contents")));
-        return new ManageJenkinsPage(getDriver());
+        return new HomePage(getDriver());
     }
 }

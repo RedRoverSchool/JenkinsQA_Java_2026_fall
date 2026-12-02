@@ -50,6 +50,7 @@ public class SecurityPage extends BasePage {
         WebElement saveButton = getDriver().findElement(By.cssSelector(".jenkins-submit-button"));
         saveButton.click();
         getWait10().until(ExpectedConditions.stalenessOf(saveButton));
+
         return new ManageJenkinsPage(getDriver());
     }
 
@@ -60,26 +61,22 @@ public class SecurityPage extends BasePage {
 
     }
 
-    public SecurityPage authorizationCheckboxChecked() {
+    public SecurityPage checkAuthorizationCheckbox() {
         WebElement authorizationCheckbox = this.getAuthorizationCheckbox();
         if (!authorizationCheckbox.isSelected()) {
             authorizationCheckbox.sendKeys(Keys.SPACE);
         }
+
         return this;
     }
 
-    public SecurityPage authorizationCheckboxUnchecked() {
+    public SecurityPage uncheckAuthorizationCheckbox() {
         WebElement authorizationCheckbox = this.getAuthorizationCheckbox();
         if (authorizationCheckbox.isSelected()) {
             //authorizationCheckbox.clear();
             authorizationCheckbox.sendKeys(Keys.SPACE);
         }
         return this;
-    }
-
-    public SecurityPage clickSaveButton() {
-        getDriver().findElement(By.cssSelector(".jenkins-submit-button")).click();
-        return new SecurityPage(getDriver());
     }
 
 }
