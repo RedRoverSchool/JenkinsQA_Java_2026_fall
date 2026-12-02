@@ -5,12 +5,27 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
 
+    @FindBy(className = "jenkins_ver")
+    private WebElement jenkinsVersion;
+
+    @FindBy(id = "description-content")
+    private WebElement dashboardDescriptionText;
+
+    @FindBy(id = "description-link")
+    private WebElement dashboardDescriptionButton;
+
+    @FindBy(css = "a[href='newJob']")
+    private WebElement createJobButton;
+
     public HomePage(WebDriver driver) {
         super(driver);
+        PageFactory.initElements(driver, this);
     }
 
     public NewItemPage clickNewItem() {
@@ -77,20 +92,19 @@ public class HomePage extends BasePage {
     }
 
     public String getJenkinsVersion() {
-        return getDriver().findElement(By.className("jenkins_ver")).getText();
+        return jenkinsVersion.getText();
     }
 
     public String getDashboardDescriptionText() {
-        return getDriver().findElement(By.id("description-content")).getText();
+        return dashboardDescriptionText.getText();
     }
 
     public String getDashboardDescriptionButtonText() {
-        return getDriver().findElement(By.id("description-link")).getText();
+        return dashboardDescriptionButton.getText();
     }
 
     public DescriptionDialog openDescriptionDialog() {
-        getDriver().findElement(By.id("description-link")).click();
-
+        dashboardDescriptionButton.click();
         return new DescriptionDialog(getDriver()).waitUntilOpened();
     }
 
@@ -152,7 +166,7 @@ public class HomePage extends BasePage {
     }
 
     public NewItemPage clickCreateJobButton() {
-        getDriver().findElement(By.cssSelector("a[href='newJob']")).click();
+        createJobButton.click();
         return new NewItemPage(getDriver());
     }
 
