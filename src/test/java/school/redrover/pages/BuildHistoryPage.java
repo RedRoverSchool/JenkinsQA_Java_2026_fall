@@ -34,11 +34,19 @@ public class BuildHistoryPage extends BasePage {
     }
 
     public DeleteBuildPage deleteBuild() {
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(
+//        getWait10().until(ExpectedConditions.presenceOfElementLocated(
+//                By.className("jenkins-dropdown")));
+//        getWait10().until(ExpectedConditions.elementToBeClickable(
+//                By.cssSelector("a.jenkins-dropdown__item[href*='confirmDelete']")
+//        )).click();
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(
                 By.className("jenkins-dropdown")));
-        getWait10().until(ExpectedConditions.elementToBeClickable(
-                By.cssSelector("a.jenkins-dropdown__item[href*='confirmDelete']")
-        )).click();
+
+// Ищем кликабельный элемент по тексту (может быть кнопкой или ссылкой)
+        WebElement deleteItem = getWait10().until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//*[contains(@class, 'jenkins-dropdown__item') and contains(., 'Delete')]")
+        ));
+        deleteItem.click();
 
         return new DeleteBuildPage(getDriver());
     }
