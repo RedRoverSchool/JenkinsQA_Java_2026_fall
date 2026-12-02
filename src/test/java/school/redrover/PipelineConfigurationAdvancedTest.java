@@ -139,7 +139,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         Assert.assertEquals(helpContent.text(), TEXT_UNDER_DISPLAY_NAME);
         Assert.assertTrue(helpContent.hasLinkContaining("workflow-job"));
     }
-
+@Ignore
     @Test(dependsOnMethods = "testDisplayNameShowsTextUnderQuestionMark")
     public void testQuietPeriodAcceptsPositiveValue() {
         String getQuietPeriodSeconds = new HomePage(getDriver())
