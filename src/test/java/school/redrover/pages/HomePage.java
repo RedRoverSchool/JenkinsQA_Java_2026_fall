@@ -5,9 +5,13 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
+
+    @FindBy(css = "a[href='/manage']")
+    WebElement manageJenkins;
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -133,8 +137,10 @@ public class HomePage extends BasePage {
 
         return new StatusPage(getDriver());
     }
+
     public ManageJenkinsPage openManageJenkinsAction() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='/manage']"))).click();
+        getWait2().until(ExpectedConditions.visibilityOf(manageJenkins));
+        manageJenkins.click();
         return new ManageJenkinsPage(getDriver());
     }
 

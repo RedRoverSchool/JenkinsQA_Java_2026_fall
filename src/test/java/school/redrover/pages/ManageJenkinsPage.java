@@ -32,6 +32,9 @@ public class ManageJenkinsPage extends BasePage {
     @FindBy(xpath = "//*[@data-url = '/administrativeMonitor/jenkins.security.UpdateSiteWarningsMonitor/disable']")
     private WebElement dismissWarningsAlertButton;
 
+    @FindBy(xpath = "//a[.//dt[normalize-space()='Nodes']]")
+    private WebElement nodes;
+
     //----------------
     //----Methods----
     //----------------
@@ -41,8 +44,10 @@ public class ManageJenkinsPage extends BasePage {
         getDriver().findElement(By.cssSelector("a[href='securityRealm/']")).click();
         return new UsersPage(getDriver());
     }
+
     public NodesPage openNodes() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//dt[normalize-space()='Nodes']]"))).click();
+        getWait2().until(ExpectedConditions.visibilityOf(nodes));
+        nodes.click();
         return new NodesPage(getDriver());
     }
 
