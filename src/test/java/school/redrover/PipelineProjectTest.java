@@ -110,6 +110,22 @@ public class PipelineProjectTest extends BaseTest {
         assertEquals(titleText, "Welcome to Jenkins!");
     }
 
+    @Test
+    public void testSavePipelineDescription() {
+        final String pipelineName = "MyPipeline";
+        final String description = "My pipeline description";
+
+        String actualDescription = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(pipelineName)
+                .selectPipelineAndClickOk()
+                .addDescription(description)
+                .clickSaveButton()
+                .getDescriptionText();
+
+        Assert.assertEquals(actualDescription, description);
+    }
+
     @DataProvider(name = "unsupportedCharacters")
     public Object[][] unsupportedCharacters() {
         List<String> unsupportedCharacters = Arrays.asList("!", "@", "#", "$", "%", "^", "&", "*", ";", ":", "|", "\\", "/", "?", "<", ">", "[");
