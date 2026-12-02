@@ -162,3 +162,4 @@ public class DashboardTest extends BaseTest {
         Assert.assertTrue(newItemPage.isOkButtonEnabled());
     }
 }
+
