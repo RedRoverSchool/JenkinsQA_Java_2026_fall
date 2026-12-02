@@ -31,7 +31,7 @@ public class ConfigureNodePage extends BasePage {
         return this;
     }
     public AgentPage clickSaveButton() {
-        getDriver().findElement(By.xpath("//button[@value='Save']")).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@value='Save']"))).click();
         return new AgentPage(getDriver());
     }
 

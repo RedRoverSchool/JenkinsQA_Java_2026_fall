@@ -46,7 +46,7 @@ public class ManageJenkinsPage extends BasePage {
         return new UsersPage(getDriver());
     }
     public NodesPage openNodes() {
-        getDriver().findElement(By.xpath("//a[.//dt[normalize-space()='Nodes']]")).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//dt[normalize-space()='Nodes']]"))).click();
         return new NodesPage(getDriver());
     }
 
