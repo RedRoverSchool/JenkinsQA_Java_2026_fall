@@ -22,6 +22,7 @@ public class FreestyleProjectTest extends BaseTest {
                 .clickNewItem()
                 .inputProjectName(ITEM_NAME)
                 .selectFreestyleAndClickOK()
+                .clickSaveButton()
                 .gotoHomePage()
                 .getFirstProjectName();
 
@@ -145,5 +146,19 @@ public class FreestyleProjectTest extends BaseTest {
                 .goToHomePage()
                 .getCopiedProjectName();
         Assert.assertEquals(projectName, "Copied");
+    }
+
+    @Test(dependsOnMethods = "testCreate")
+    public void testEnvironmentAvailable() {
+        new HomePage(getDriver())
+                .openJobsDropDownMenu()
+                .clickConfigureInDropDownMenu();
+
+        String actualName = new FreestyleConfigurationPage(getDriver())
+                .environmentSectionGetText();
+
+        Assert.assertEquals(
+                actualName,
+                "Environment");
     }
 }
