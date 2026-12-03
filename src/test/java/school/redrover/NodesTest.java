@@ -17,7 +17,7 @@ public class NodesTest extends BaseTest {
     @Test
     public void testOpenManageNodesPage() {
         boolean isHeaderCorrect = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes()
                 .getNodesTitle();
 
@@ -27,7 +27,7 @@ public class NodesTest extends BaseTest {
     @Test(dependsOnMethods = "testOpenManageNodesPage")
     public void testNodeInformationInNodesTable() {
         NodesPage nodesPage = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes();
         List <String> headers = nodesPage
                 .getNodesHeaders();
@@ -44,7 +44,7 @@ public class NodesTest extends BaseTest {
     @Test(dependsOnMethods = "testNodeInformationInNodesTable")
     public void testCreate() {
         List<String> manageNodeText = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes()
                 .openNewNode()
                 .fillInTheNameField(NODE_NAME)
@@ -59,7 +59,7 @@ public class NodesTest extends BaseTest {
     @Test(dependsOnMethods = "testCreate")
     public void testConfigure() {
         String title = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes()
                 .clickTheCreatedNode(NODE_NAME)
                 .openConfigure()
@@ -77,7 +77,7 @@ public class NodesTest extends BaseTest {
     @Test(dependsOnMethods = "testConfigure")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes()
                 .clickBuiltInNode()
                 .getListOfMenuBuiltIn();
@@ -88,7 +88,7 @@ public class NodesTest extends BaseTest {
     @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
     public void testDeleteFromConfigurePage() {
         boolean nodeNameDeleted = new HomePage(getDriver())
-                .openManageJenkinsAction()
+                .openManage()
                 .openNodes()
                 .clickTheCreatedNode(NODE_NAME)
                 .openConfigure()

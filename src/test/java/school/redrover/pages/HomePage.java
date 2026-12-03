@@ -5,57 +5,119 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
+    @FindBy(xpath = "//a[.//span[text()='New Item']]")
+    private WebElement newItemButton;
+
+    @FindBy(css = ".jenkins-table__link > span:first-child")
+    private WebElement firstProjectInJobTable;
+
+    @FindBy(className = "jenkins-avatar")
+    private WebElement userAvatar;
+
+    @FindBy(css = "a[href='/logout']")
+    private WebElement logoutButton;
+
+    @FindBy(id = "j_username")
+    private WebElement usernameField;
+
+    @FindBy(xpath = "//button[@class='jenkins-menu-dropdown-chevron']")
+    private WebElement jobDropDownMenu;
+
+    @FindBy(partialLinkText = "Rename")
+    private WebElement renameJobButton;
+
+    @FindBy(xpath = "//a[contains(@href, 'configure')]")
+    private WebElement configureJobButton;
+
+    @FindBy(xpath = "//button[contains(normalize-space(.), 'Delete')]")
+    private WebElement deleteJobButton;
+
+    @FindBy(xpath = "//dialog[@class='jenkins-dialog']")
+    private WebElement dialogWindow;
+
+    @FindBy(xpath = "//button[@data-id='ok']")
+    private WebElement okButton;
+
+    @FindBy(xpath = "//a[@href='/view/all/builds']")
+    private WebElement buildHistoryButton;
+
+    @FindBy(id = "description-link")
+    private WebElement addDescriptionButton;
+
+    @FindBy(css = "a.jenkins-dropdown__item[href*='/appearance']")
+    private WebElement appearanceButton;
+
+    @FindBy(xpath = "//h1")
+    private WebElement title;
+
+    @FindBy(css = "jenkins_ver")
+    private WebElement jenkinsVersionButton;
+
+    @FindBy(id = "description-content")
+    private WebElement descriptionContent;
+
+    @FindBy(css = ".tm-account-theme-picker-select")
+    private WebElement themePickerButton;
+
+    @FindBy(xpath = "//*[normalize-space(text())='Dark']")
+    private WebElement darkThemeButton;
+
+    @FindBy(css = "a[href='/manage']")
+    private WebElement manageButton;
+
+    @FindBy(css = "a[href='newJob']")
+    private  WebElement createJobButton;
 
     public HomePage(WebDriver driver) {
         super(driver);
     }
 
     public NewItemPage clickNewItem() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//span[text()='New Item']]"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(newItemButton)).click();
 
         return new NewItemPage(getDriver());
     }
 
     public String getFirstProjectName() {
-        return getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).getText();
+        return firstProjectInJobTable.getText();
     }
 
     public LoginPage clickSignOut() {
-        WebElement userMenuButton = getDriver().findElement(By.id("root-action-UserAction"));
         Actions actions = new Actions(getDriver());
-        actions.moveToElement(userMenuButton).perform();
+        actions.moveToElement(userAvatar).perform();
 
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='/logout']"))).click();
-        getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.id("j_username")));
+        getWait5().until(ExpectedConditions.elementToBeClickable(logoutButton)).click();
+        getWait5().until(ExpectedConditions.visibilityOf(usernameField));
 
         return new LoginPage(getDriver());
     }
 
     public HomePage openJobsDropDownMenu() {
-        getDriver().findElement(By.xpath("//button[@class='jenkins-menu-dropdown-chevron']")).click();
+        jobDropDownMenu.click();
 
         return this;
     }
 
     public RenamePage clickRenameInDropDownMenu() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.partialLinkText("Rename"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(renameJobButton)).click();
 
         return new RenamePage(getDriver());
     }
 
     public PipelineConfigurationPage clickConfigureInDropDownMenu() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@href, 'configure')]"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(configureJobButton)).click();
 
         return new PipelineConfigurationPage(getDriver());
     }
 
     public HomePage deleteJobFromDropDownMenu() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(normalize-space(.), 'Delete')]"))).click();
-        getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//dialog[@class='jenkins-dialog']")));
-        getDriver().findElement(By.xpath("//button[@data-id='ok']")).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(deleteJobButton)).click();
+        getWait2().until(ExpectedConditions.visibilityOf(dialogWindow));
+        okButton.click();
 
         return this;
     }
@@ -67,54 +129,53 @@ public class HomePage extends BasePage {
     }
 
     public BuildHistoryPage clickBuildsHistory() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/view/all/builds']"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(buildHistoryButton)).click();
 
         return new BuildHistoryPage(getDriver());
     }
 
     public String getTitle() {
-        return getDriver().findElement(By.xpath("//h1")).getText();
+        return title.getText();
     }
 
     public String getJenkinsVersion() {
-        return getDriver().findElement(By.className("jenkins_ver")).getText();
+        return jenkinsVersionButton.getText();
     }
 
     public String getDashboardDescriptionText() {
-        return getDriver().findElement(By.id("description-content")).getText();
+        return descriptionContent.getText();
     }
 
     public String getDashboardDescriptionButtonText() {
-        return getDriver().findElement(By.id("description-link")).getText();
+        return addDescriptionButton.getText();
     }
 
     public DescriptionDialog openDescriptionDialog() {
-        getDriver().findElement(By.id("description-link")).click();
+        addDescriptionButton.click();
 
         return new DescriptionDialog(getDriver()).waitUntilOpened();
     }
 
     public AppearancePage clickAppearanceButton() {
-        WebElement userButton = getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("root-action-UserAction")));
+        getWait10().until(ExpectedConditions.visibilityOf(userAvatar));
 
         Actions actions = new Actions(getDriver());
-        actions.moveToElement(userButton).perform();
+        actions.moveToElement(userAvatar).perform();
 
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a.jenkins-dropdown__item[href*='/appearance']"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(appearanceButton)).click();
 
         return new AppearancePage(getDriver());
     }
 
     public HomePage clickThemeButton() {
-        WebElement userIcon = getDriver().findElement(By.className("jenkins-avatar"));
-        new Actions(getDriver()).moveToElement(userIcon).perform();
+        new Actions(getDriver()).moveToElement(userAvatar).perform();
 
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector(".tm-account-theme-picker-select"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(themePickerButton)).click();
         return this;
     }
 
     public HomePage clickDarkThemeOnHomePage() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//*[normalize-space(text())='Dark']"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(darkThemeButton)).click();
 
         return this;
     }
@@ -133,10 +194,6 @@ public class HomePage extends BasePage {
 
         return new StatusPage(getDriver());
     }
-    public ManageJenkinsPage openManageJenkinsAction() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='/manage']"))).click();
-        return new ManageJenkinsPage(getDriver());
-    }
 
     public FolderPage openFolder(String folderName) {
         WebElement folderLink = getDriver().findElement(By.cssSelector("a[href='job/" + folderName + "/']"));
@@ -152,17 +209,17 @@ public class HomePage extends BasePage {
     }
 
     public NewItemPage clickCreateJobButton() {
-        getDriver().findElement(By.cssSelector("a[href='newJob']")).click();
+        createJobButton.click();
         return new NewItemPage(getDriver());
     }
 
     public OrganizationFolderPage openFirstOrganizationFolder() {
-        getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).click();
+        firstProjectInJobTable.click();
         return new OrganizationFolderPage(getDriver());
     }
 
     public ManageJenkinsPage openManage() {
-        getDriver().findElement(By.cssSelector("a[href='/manage']")).click();
+        manageButton.click();
         return new ManageJenkinsPage(getDriver());
     }
 }
