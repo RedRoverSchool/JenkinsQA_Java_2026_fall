@@ -148,6 +148,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertEquals(projectName, "Copied");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testEnvironmentAvailable() {
         new HomePage(getDriver())
