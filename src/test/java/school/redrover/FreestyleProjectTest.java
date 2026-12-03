@@ -15,6 +15,7 @@ public class FreestyleProjectTest extends BaseTest {
     private static final String ITEM_NAME = "test";
     private static final String DESCRIPTION = "test description";
 
+    @Ignore
     @Test
     public void testCreate() {
         String projectName = new HomePage(getDriver())

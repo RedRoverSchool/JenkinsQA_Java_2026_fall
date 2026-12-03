@@ -54,7 +54,7 @@ public class HomePage extends BasePage {
     @FindBy(xpath = "//h1")
     private WebElement title;
 
-    @FindBy(css = "jenkins_ver")
+    @FindBy(className = "jenkins_ver")
     private WebElement jenkinsVersionButton;
 
     @FindBy(id = "description-content")

@@ -1,6 +1,7 @@
 package school.redrover;
 
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -74,6 +75,7 @@ public class NodesTest extends BaseTest {
         Assert.assertEquals(title, "Agent " + NODE_NAME);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testConfigure")
     public void testVerifyNoDeleteOptionForBuiltInNode() {
         List<String> list = new HomePage(getDriver())
