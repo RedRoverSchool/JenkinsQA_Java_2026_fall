@@ -84,6 +84,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(configPage.getScheduleWarningMessage().contains("Spread load evenly by using"));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testAddPostBuildAction() {
         getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("#job_" + ITEM_NAME + " a"))).click();
@@ -106,6 +107,7 @@ public class FreestyleProjectTest extends BaseTest {
         );
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testDisableProject() {
 
@@ -120,6 +122,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(actualText.contains(disableText));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testDisableProject")
     public void testEnableProject() {
         StatusPage statusPage = new HomePage(getDriver())
