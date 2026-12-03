@@ -38,10 +38,9 @@ public class BuildHistoryPage extends BasePage {
         getWait10().until(ExpectedConditions.visibilityOfElementLocated(
                 By.className("jenkins-dropdown")));
 
-        WebElement deleteItem = getWait10().until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//*[contains(@class, 'jenkins-dropdown__item') and contains(., 'Delete')]")
-        ));
-        deleteItem.click();
+        getWait10().until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("a.jenkins-dropdown__item[href*='confirmDelete']")
+        )).click();
 
         return new DeleteBuildPage(getDriver());
     }
