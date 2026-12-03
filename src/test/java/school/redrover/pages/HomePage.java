@@ -133,6 +133,10 @@ public class HomePage extends BasePage {
 
         return new StatusPage(getDriver());
     }
+    public ManageJenkinsPage openManageJenkinsAction() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector("a[href='/manage']"))).click();
+        return new ManageJenkinsPage(getDriver());
+    }
 
     public FolderPage openFolder(String folderName) {
         WebElement folderLink = getDriver().findElement(By.cssSelector("a[href='job/" + folderName + "/']"));

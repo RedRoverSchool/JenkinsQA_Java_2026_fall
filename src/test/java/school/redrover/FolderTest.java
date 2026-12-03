@@ -143,6 +143,21 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(folderHeading, "PlainFolder");
     }
 
+    @Test
+    public void testAddDescriptionToFolder() {
+        final String folderName = "MyFolder";
+        final String description = "My folder description";
+
+        String actualDescription = new HomePage(getDriver())
+                .clickNewItem()
+                .inputFolderName(folderName)
+                .selectFolderAndClickOk()
+                .addDescription(description)
+                .clickSaveButton()
+                .getDescription();
+        Assert.assertEquals(actualDescription, description);
+    }
+
     @Ignore
     @Test(dependsOnMethods = {"createFolder", "testApplyChanges"})
     public void testRenameFolder() {
