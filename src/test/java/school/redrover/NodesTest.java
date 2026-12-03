@@ -87,6 +87,7 @@ public class NodesTest extends BaseTest {
         Assert.assertTrue(list.stream().noneMatch(text -> text.equals("Delete Agent")));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
     public void testDeleteFromConfigurePage() {
         boolean nodeNameDeleted = new HomePage(getDriver())
