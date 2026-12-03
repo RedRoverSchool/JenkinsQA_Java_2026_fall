@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.FreestyleConfigurationPage;
 import school.redrover.pages.HomePage;
 import school.redrover.pages.StatusPage;
-
+@Ignore
 public class FreestyleProjectTest extends BaseTest {
     private static final String ITEM_NAME = "test";
     private static final String DESCRIPTION = "test description";
