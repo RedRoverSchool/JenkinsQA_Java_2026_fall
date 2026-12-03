@@ -1,6 +1,7 @@
 package school.redrover.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -38,10 +39,11 @@ public class BuildHistoryPage extends BasePage {
         getWait10().until(ExpectedConditions.visibilityOfElementLocated(
                 By.className("jenkins-dropdown")));
 
-        getWait10().until(ExpectedConditions.elementToBeClickable(
+        WebElement deleteItem = getWait10().until(ExpectedConditions.elementToBeClickable(
                 By.cssSelector("a.jenkins-dropdown__item[href*='confirmDelete']")
-        )).click();
+        ));
 
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", deleteItem);
         return new DeleteBuildPage(getDriver());
     }
 
