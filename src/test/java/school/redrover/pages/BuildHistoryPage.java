@@ -24,6 +24,10 @@ public class BuildHistoryPage extends BasePage {
     private WebElement copyConsoleButton;
     @FindBy(css = "a.jenkins-table__link > span")
     private List<WebElement> buildLinks;
+    @FindBy(className = "jenkins-dropdown")
+    private WebElement dropDownOfBuild;
+    @FindBy(css = "a.jenkins-dropdown__item[href*='confirmDelete']")
+    private WebElement deleteBuild;
 
     public BuildHistoryPage(WebDriver driver) {
         super(driver);
@@ -36,12 +40,9 @@ public class BuildHistoryPage extends BasePage {
 
     public DeleteBuildPage deleteBuild() {
 
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(
-                By.className("jenkins-dropdown")));
+        getWait10().until(ExpectedConditions.visibilityOf(dropDownOfBuild));
 
-        WebElement deleteItem = getWait10().until(ExpectedConditions.elementToBeClickable(
-                By.cssSelector("a.jenkins-dropdown__item[href*='confirmDelete']")
-        ));
+        WebElement deleteItem = getWait10().until(ExpectedConditions.elementToBeClickable(deleteBuild));
 
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", deleteItem);
         return new DeleteBuildPage(getDriver());
