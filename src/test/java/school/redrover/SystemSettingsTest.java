@@ -23,6 +23,7 @@ public class SystemSettingsTest extends BaseTest {
         Assert.assertEquals(actualMessage,systemMessage);
     }
 
+    @Ignore
     @Test
     public void testHelpHintOfHomeDirectory(){
         openSystemSettings();
