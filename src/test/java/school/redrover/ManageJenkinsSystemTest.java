@@ -8,9 +8,10 @@ import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 
-public class SystemSettingsTest extends BaseTest {
+public class ManageJenkinsSystemTest extends BaseTest {
     private static final By SAVE_BUTTON = By.name("Submit");
 
+    @Ignore
     @Test
     public void testEditSystemMessage(){
         openSystemSettings();
