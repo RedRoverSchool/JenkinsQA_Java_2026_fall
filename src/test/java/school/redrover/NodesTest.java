@@ -9,10 +9,15 @@ import school.redrover.pages.NodesPage;
 import java.util.List;
 
 public class NodesTest extends BaseTest {
-    private final static String NODE_NAME = "TestAgent";
-    private final static String DESCRIPTION = "windows-тачка";
-    private final static String REMOTE_ROOT_DIRECTORY = "c:\\jenkins";
-    private final static String LABEL_STRING = "windows";
+    private static final String NODE_NAME = "TestAgent";
+    private static final String DESCRIPTION = "windows-тачка";
+    private static final String REMOTE_ROOT_DIRECTORY = "c:\\jenkins";
+    private static final String LABEL_STRING = "windows";
+    private static final String USAGE = "Use this node as much as possible";
+    private static final String LAUNCH_METHOD = "Launch agent by connecting it to the controller";
+    private static final String ONLINE = "online";
+    private static final String OFFLINE = "offline";
+    private static final String DELETE_AGENT = "Delete Agent";
 
     @Test
     public void testOpenManageNodesPage() {
@@ -37,7 +42,7 @@ public class NodesTest extends BaseTest {
                 .isNodeInfoEmpty();
 
         Assert.assertTrue(headers.containsAll(List.of("Name", "Architecture", "Free Disk Space", "Response Time")));
-        Assert.assertTrue(nodeStatus.contains("online") || nodeStatus.contains("offline"));
+        Assert.assertTrue(nodeStatus.contains(ONLINE) || nodeStatus.contains(OFFLINE));
         Assert.assertFalse(hasEmptyNodeInfo);
     }
 
@@ -66,8 +71,8 @@ public class NodesTest extends BaseTest {
                 .setNodeDescription(DESCRIPTION)
                 .setRemoteRootDescription(REMOTE_ROOT_DIRECTORY)
                 .setLabelString(LABEL_STRING)
-                .setUsage()
-                .setLaunchMethod()
+                .setUsage(USAGE)
+                .setLaunchMethod(LAUNCH_METHOD)
                 .clickSaveButton()
                 .getAgentTitle();
 
@@ -82,7 +87,7 @@ public class NodesTest extends BaseTest {
                 .clickBuiltInNode()
                 .getListOfMenuBuiltIn();
 
-        Assert.assertTrue(list.stream().noneMatch(text -> text.equals("Delete Agent")));
+        Assert.assertTrue(list.stream().noneMatch(text -> text.equals(DELETE_AGENT)));
     }
 
     @Test(dependsOnMethods = "testVerifyNoDeleteOptionForBuiltInNode")
