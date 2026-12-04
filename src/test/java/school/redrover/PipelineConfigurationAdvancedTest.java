@@ -1,9 +1,7 @@
 package school.redrover;
 
-import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -22,39 +20,38 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     private static final String TEXT_UNDER_DISPLAY_NAME = "If set, the optional display name is shown for the project throughout the Jenkins web GUI. As it is for display purposes only, the display name is not required to be unique amongst projects.\n" +
             "If the display name is not set, the Jenkins web GUI will default to showing the project name.\n" +
             "(from Pipeline: Job)";
-    private static final String DISPLAY_NAME = "Display Name";
-    private static final String QUIET_PERIOD = "Quiet period";
+    private static final String DISPLAY_NAME_QUESTION_MARK_LINK = "workflow-job";
 
     @Test
     public void testQuietPeriodShowsTextUnderQuestionMark() {
-        String helpText = new HomePage(getDriver())
+        String questionMarkContent = new HomePage(getDriver())
                 .clickNewItem()
                 .inputProjectName(PIPELINE_NAME)
                 .selectPipelineAndClickOk()
                 .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
                 .openAdvancedDropdown()
-                .clickOnHelpIcon(QUIET_PERIOD)
-                .getHelpContent(QUIET_PERIOD).text();
+                .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD)
+                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD).text();
 
-        Assert.assertEquals(helpText, TEXT_UNDER_QUESTION_MARK);
+        Assert.assertEquals(questionMarkContent, TEXT_UNDER_QUESTION_MARK);
     }
 
     @DataProvider(name = "Display Name")
     public Object[][] displayName() {
         return new Object[][]{
-                {"Test Display Name"},
-                {"Проект-1"},
-                {"')"},
-                {"' UNION SELECT username,password FROM users -- "},
-                {"<script>alert(1)</script>"},
-                {"<h1>test</h1>"},
-                {"'><script>alert('XSS')</script>"},
-                {"; whoami"},
-                {"..\\/..\\/..\\/..\\/etc\\/passwd"},
-                {"http://127.0.0.1"},
-                {"https://evil.com"},
-                {"${7*7}"},
-                {"<%= 7*7 %>"}
+                {"Test Display Name", "Test Display Name"},
+                {"Проект-1", "Проект-1"},
+                {"')", "')"},
+                {"' UNION SELECT username,password FROM users -- ", "' UNION SELECT username,password FROM users --"},
+                {"<script>alert(1)</script>", "<script>alert(1)</script>"},
+                {"<h1>test</h1>", "<h1>test</h1>"},
+                {"'><script>alert('XSS')</script>", "'><script>alert('XSS')</script>"},
+                {"; whoami", "; whoami"},
+                {"..\\/..\\/..\\/..\\/etc\\/passwd", "..\\/..\\/..\\/..\\/etc\\/passwd"},
+                {"http://127.0.0.1", "http://127.0.0.1"},
+                {"<a href=\"https://example.com\">Link</a>", "<a href=\"https://example.com\">Link</a>"},
+                {"${7*7}", "${7*7}"},
+                {"<%= 7*7 %>", "<%= 7*7 %>"}
         };
     }
 
@@ -62,7 +59,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
             dependsOnMethods = "testQuietPeriodShowsTextUnderQuestionMark",
             dataProvider = "Display Name"
     )
-    public void testDisplayNameSetUp(String displayName) {
+    public void testDisplayNameSetUp(String displayName, String expectedDisplayName) {
         String displayNameOnPage = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
@@ -72,7 +69,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
                 .clickSaveButton()
                 .getMainHeading();
 
-        Assert.assertEquals(displayNameOnPage, displayName.trim());
+        Assert.assertEquals(displayNameOnPage, expectedDisplayName);
     }
 
     @DataProvider(name = "NegativeAndNonIntegerValues")
@@ -102,9 +99,9 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     @DataProvider(name = "InvalidValues")
     public Object[][] invalidValues() {
         return new Object[][]{
-                {"AbCdeEГд"},
-                {"<>!@#$%^&*()"},
-                {"A512@d"}
+                {"AbCdeEГд", ""},
+                {"<>!@#$%^&*()", ""},
+                {"A512@d", "512"}
         };
     }
 
@@ -112,7 +109,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
             dependsOnMethods = "testQuietPeriodRejectsNegativeAndNonIntegerValues",
             dataProvider = "InvalidValues"
     )
-    public void testQuietPeriodLettersAndSymbolsCanNotBeEntered(String invalidValue) {
+    public void testQuietPeriodLettersAndSymbolsCanNotBeEntered(String invalidValue, String inputExpected) {
         String input = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
@@ -121,25 +118,23 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
                 .setQuietPeriod(invalidValue)
                 .getQuietPeriod();
 
-        String inputExpected = invalidValue.replaceAll("[^0-9]", "");
-
         Assert.assertEquals(input, inputExpected);
     }
-@Ignore
+
     @Test(dependsOnMethods = "testQuietPeriodLettersAndSymbolsCanNotBeEntered")
     public void testDisplayNameShowsTextUnderQuestionMark() {
-        PipelineConfigurationPage.HelpContent helpContent = new HomePage(getDriver())
+        PipelineConfigurationPage.QuestionMarkContent questionMarkContent = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
                 .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
                 .openAdvancedDropdown()
-                .clickOnHelpIcon(DISPLAY_NAME)
-                .getHelpContent(DISPLAY_NAME);
+                .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME)
+                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME);
 
-        Assert.assertEquals(helpContent.text(), TEXT_UNDER_DISPLAY_NAME);
-        Assert.assertTrue(helpContent.hasLinkContaining("workflow-job"));
+        Assert.assertEquals(questionMarkContent.text(), TEXT_UNDER_DISPLAY_NAME);
+        Assert.assertTrue(questionMarkContent.hasLinkContaining(DISPLAY_NAME_QUESTION_MARK_LINK));
     }
-@Ignore
+
     @Test(dependsOnMethods = "testDisplayNameShowsTextUnderQuestionMark")
     public void testQuietPeriodAcceptsPositiveValue() {
         String getQuietPeriodSeconds = new HomePage(getDriver())
