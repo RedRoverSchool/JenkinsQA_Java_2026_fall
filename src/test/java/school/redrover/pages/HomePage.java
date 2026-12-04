@@ -135,8 +135,8 @@ public class HomePage extends BasePage {
         return new BuildHistoryPage(getDriver());
     }
 
-    public String getTitle() {
-        return title.getText();
+    public String getStartedTitle() {
+        return getWait5().until(ExpectedConditions.visibilityOf(title)).getText();
     }
 
     public String getJenkinsVersion() {
