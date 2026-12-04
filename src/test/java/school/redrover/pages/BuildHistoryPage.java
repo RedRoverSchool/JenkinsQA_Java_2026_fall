@@ -36,7 +36,7 @@ public class BuildHistoryPage extends BasePage {
     public BuildHistoryPage clickBuildName(String projectName) {
         getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(@data-href, 'job/" + projectName + "/') and contains(@data-href, '/1/')]"))).click();
 
-        getWait10().until(ExpectedConditions.visibilityOf(deleteBuild));
+        getWait10().until(ExpectedConditions.elementToBeClickable(deleteBuild));
         return this;
     }
 

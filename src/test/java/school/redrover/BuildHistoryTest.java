@@ -77,4 +77,29 @@ public class BuildHistoryTest extends BaseTest {
 
         Assert.assertTrue(copyButton, "Кнопка COPY не стала зеленой, значит текст не скопировался");
     }
+
+    public void createFreestyle() {
+        new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(PROJECT_NAME)
+                .selectFreestyleAndClickOK()
+                .clickSaveButton()
+                .gotoHomePage()
+                .getFirstProjectName();
+    }
+
+    @Test
+    public void testDeleteBuild(){
+        createFreestyle();
+        BuildHistoryPage deleteBuild = new HomePage(getDriver())
+                .clickSceduleABuild(PROJECT_NAME)
+                .clickBuildsHistory()
+                .clickBuildName(PROJECT_NAME)
+                .deleteBuild()
+                .clickSubmitButton()
+                .gotoHomePage()
+                .clickBuildsHistory();
+
+        Assert.assertTrue(deleteBuild.buildsIsEmpty(PROJECT_NAME));
+    }
 }
