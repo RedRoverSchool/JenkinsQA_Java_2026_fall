@@ -50,7 +50,7 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public PipelineConfigurationPage clickApplyButton() {
-        getDriver().findElement(applyButton).click();
+        getWait10().until(ExpectedConditions.elementToBeClickable(applyButton)).click();
 
         return this;
     }
@@ -69,6 +69,10 @@ public class PipelineConfigurationPage extends BasePage {
         Select select = new Select(getDriver().findElement(By.id("workflow-editor-samples")));
         select.selectByValue("hello");
 
+        // ACE вставляет скрипт асинхронно — ждём, пока текст появится в редакторе
+        getWait10().until(ExpectedConditions.textToBePresentInElementLocated(
+                By.className("ace_content"), "Hello World"));
+
         return this;
     }
 
@@ -80,7 +84,7 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public String getNotificationText() {
-        return getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='notification-bar']/span"))).getText();
+        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='notification-bar']/span"))).getText();
     }
 
     public PipelineConfigurationPage clickOnLeftSideSection(LeftSideSection leftSideSection) {
