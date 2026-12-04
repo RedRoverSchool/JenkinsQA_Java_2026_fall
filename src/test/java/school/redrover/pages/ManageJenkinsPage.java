@@ -52,13 +52,12 @@ public class ManageJenkinsPage extends BasePage {
         return new NodesPage(getDriver());
     }
 
-    public SecurityPage openSecurity() throws InterruptedException {
+    public SecurityPage openSecurity() {
         WebElement securitySettings = securityMenuOption;
         new Actions(getDriver())
                 .scrollToElement(securitySettings)
                 .perform();
         securitySettings.click();
-        Thread.sleep(7_000);
         return new SecurityPage(getDriver());
     }
 
