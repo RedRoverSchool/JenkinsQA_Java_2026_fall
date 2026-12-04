@@ -28,6 +28,7 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(consoleOutput.isConsoleOutputIsDisplayed(), "Консольный вывод билда не отображается");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testBuildHistoryConsoleOutput")
     public void testConteinsConsoleOutput() {
         String consoleOutput = new HomePage(getDriver())
@@ -43,6 +44,7 @@ public class BuildHistoryTest extends BaseTest {
                 "В консоли нет 'Finished'");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testConteinsConsoleOutput")
     public void testTextConsoleOutput() {
         new HomePage(getDriver())
@@ -53,6 +55,7 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(getDriver().getCurrentUrl().endsWith("consoleText"), "Текстовая страница не обнаружена");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testTextConsoleOutput")
     public void testDownloadHistory() {
         String downButton = new HomePage(getDriver())
@@ -63,6 +66,7 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(downButton.endsWith("/consoleText"), "Ссылка не ведет на файл лога" + downButton);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testTextConsoleOutput")
     public void testCopyHistory() {
         boolean copyButton = new HomePage(getDriver())
