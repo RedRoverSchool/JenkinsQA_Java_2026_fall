@@ -14,7 +14,8 @@ import school.redrover.pages.StatusPage;
 public class FreestyleProjectTest extends BaseTest {
     private static final String ITEM_NAME = "test";
     private static final String DESCRIPTION = "test description";
-@Ignore
+
+    @Ignore
     @Test
     public void testCreate() {
         String projectName = new HomePage(getDriver())
@@ -83,7 +84,8 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(configPage.getScheduleValidationMessage().contains("Would last have run at"));
         Assert.assertTrue(configPage.getScheduleWarningMessage().contains("Spread load evenly by using"));
     }
-@Ignore
+
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testAddPostBuildAction() {
         getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("#job_" + ITEM_NAME + " a"))).click();
@@ -105,7 +107,8 @@ public class FreestyleProjectTest extends BaseTest {
                 )).isDisplayed()
         );
     }
-@Ignore
+
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testDisableProject() {
 
@@ -119,7 +122,8 @@ public class FreestyleProjectTest extends BaseTest {
 
         Assert.assertTrue(actualText.contains(disableText));
     }
-@Ignore
+
+    @Ignore
     @Test(dependsOnMethods = "testDisableProject")
     public void testEnableProject() {
         StatusPage statusPage = new HomePage(getDriver())
@@ -144,6 +148,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertEquals(projectName, "Copied");
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testEnvironmentAvailable() {
         new HomePage(getDriver())

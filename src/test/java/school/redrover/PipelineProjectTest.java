@@ -84,7 +84,6 @@ public class PipelineProjectTest extends BaseTest {
         assertEquals(newTestDescription, DESCRIPTION, "The description does not match");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testSaveDescription")
     public void testDefinePipelineScriptFromSample() {
 
