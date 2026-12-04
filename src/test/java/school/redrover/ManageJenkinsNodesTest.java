@@ -9,7 +9,7 @@ import school.redrover.pages.NodesPage;
 
 import java.util.List;
 
-public class NodesTest extends BaseTest {
+public class ManageJenkinsNodesTest extends BaseTest {
     private final static String NODE_NAME = "TestAgent";
     private final static String DESCRIPTION = "windows-тачка";
     private final static String REMOTE_ROOT_DIRECTORY = "c:\\jenkins";

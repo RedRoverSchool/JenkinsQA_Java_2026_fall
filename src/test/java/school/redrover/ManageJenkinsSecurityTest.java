@@ -11,7 +11,7 @@ import school.redrover.pages.SecurityPage;
 import java.util.List;
 
 
-public class ManageSecurityTest extends BaseTest {
+public class ManageJenkinsSecurityTest extends BaseTest {
 
     @Test
     public void testOpen() throws InterruptedException {
