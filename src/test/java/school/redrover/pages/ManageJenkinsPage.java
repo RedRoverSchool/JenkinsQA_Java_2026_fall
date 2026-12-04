@@ -32,13 +32,19 @@ public class ManageJenkinsPage extends BasePage {
     @FindBy(xpath = "//*[@data-url = '/administrativeMonitor/jenkins.security.UpdateSiteWarningsMonitor/disable']")
     private WebElement dismissWarningsAlertButton;
 
+    @FindBy(css = "a[href='securityRealm/']")
+    private WebElement usersMenuOption;
+
+    @FindBy(css = "a[href='configureSecurity']")
+    private WebElement securityMenuOption;
+
     //----------------
     //----Methods----
     //----------------
 
 
     public UsersPage openUsers() {
-        getDriver().findElement(By.cssSelector("a[href='securityRealm/']")).click();
+        usersMenuOption.click();
         return new UsersPage(getDriver());
     }
     public NodesPage openNodes() {
@@ -47,7 +53,7 @@ public class ManageJenkinsPage extends BasePage {
     }
 
     public SecurityPage openSecurity() throws InterruptedException {
-        WebElement securitySettings = getDriver().findElement(By.cssSelector("a[href='configureSecurity']"));
+        WebElement securitySettings = securityMenuOption;
         new Actions(getDriver())
                 .scrollToElement(securitySettings)
                 .perform();

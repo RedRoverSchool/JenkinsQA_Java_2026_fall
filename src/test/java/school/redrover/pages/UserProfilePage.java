@@ -2,6 +2,8 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class UserProfilePage extends BasePage {
@@ -9,12 +11,23 @@ public class UserProfilePage extends BasePage {
         super(driver);
     }
 
+    @FindBy(css = "#main-panel > div:nth-child(4)")
+    private WebElement userId;
+    @FindBy(xpath = "//h1")
+    private WebElement headingName;
+    @FindBy(css = ".confirmation-link")
+    private WebElement deleteLink;
+    @FindBy(className = "jenkins-dialog__contents")
+    private WebElement confirmationDialog;
+    @FindBy(css = "button[data-id='ok']")
+    private WebElement okButton;
+
     public String getUserIdText() {
-        return getDriver().findElement(By.cssSelector("#main-panel > div:nth-child(4)")).getText();
+        return userId.getText();
     }
 
     public String getFullNameHeading() {
-        return getDriver().findElement(By.xpath("//h1")).getText();
+        return headingName.getText();
     }
 
     public static final String[] USER_MENU_ITEMS = {
@@ -39,17 +52,17 @@ public class UserProfilePage extends BasePage {
     }
 
     public UserProfilePage clickDeleteLink() {
-        getDriver().findElement(By.cssSelector(".confirmation-link")).click();
+        deleteLink.click();
         return this;
     }
 
     public String getConfirmation() {
-        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.className("jenkins-dialog__contents"))).getText();
+        return getWait5().until(ExpectedConditions.visibilityOf(confirmationDialog)).getText();
     }
 
     public HomePage confirmDelete() {
-        getDriver().findElement(By.cssSelector("button[data-id='ok']")).click();
-        getWait5().until(ExpectedConditions.invisibilityOfElementLocated(By.className("jenkins-dialog__contents")));
+        okButton.click();
+        getWait5().until(ExpectedConditions.invisibilityOf(confirmationDialog));
         return new HomePage(getDriver());
     }
 }
