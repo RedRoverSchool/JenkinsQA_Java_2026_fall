@@ -2,7 +2,6 @@ package school.redrover;
 
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -121,7 +120,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
 
         Assert.assertEquals(input, inputExpected);
     }
-@Ignore
+
     @Test(dependsOnMethods = "testQuietPeriodLettersAndSymbolsCanNotBeEntered")
     public void testDisplayNameShowsTextUnderQuestionMark() {
         PipelineConfigurationPage.QuestionMarkContent questionMarkContent = new HomePage(getDriver())
@@ -135,7 +134,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         Assert.assertEquals(questionMarkContent.text(), TEXT_UNDER_DISPLAY_NAME);
         Assert.assertTrue(questionMarkContent.hasLinkContaining(DISPLAY_NAME_QUESTION_MARK_LINK));
     }
-@Ignore
+
     @Test(dependsOnMethods = "testDisplayNameShowsTextUnderQuestionMark")
     public void testQuietPeriodAcceptsPositiveValue() {
         String getQuietPeriodSeconds = new HomePage(getDriver())
