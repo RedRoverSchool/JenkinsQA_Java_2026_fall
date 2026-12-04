@@ -1,10 +1,8 @@
 package school.redrover;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -97,14 +95,13 @@ public class PipelineProjectTest extends BaseTest {
         assertTrue(scriptLines.contains("Hello World"));
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testDefinePipelineScriptFromSample")
     public void testDelete() {
 
         String titleText = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .deleteJobFromDropDownMenu()
-                .getTitle();
+                .getStartedTitle();
 
         assertEquals(titleText, "Welcome to Jenkins!");
     }
@@ -135,16 +132,15 @@ public class PipelineProjectTest extends BaseTest {
         return data;
     }
 
-    @Ignore
     @Test(dataProvider = "unsupportedCharacters")
     public void testCreateWithUnsupportedCharacters(String invalidPipelineName) {
         String expectedErrorMsg = String.format("‘%s’ is an unsafe character", invalidPipelineName);
 
-        getDriver().findElement(By.xpath("//a[.//span[text()='New Item']]")).click();
-        getDriver().findElement(By.id("name")).sendKeys("test" + invalidPipelineName);
-        getDriver().findElement(By.xpath("//span[@class='jenkins-choice-list__item__label' and text()='Pipeline']")).click();
-        String errorElementText = getWait2().until(
-                ExpectedConditions.visibilityOfElementLocated((By.xpath("//div[@class='error']")))).getText();
+        String errorElementText = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName("test" + invalidPipelineName)
+                .selectPipeline()
+                .getErrorMessageText();
 
         assertEquals(errorElementText, expectedErrorMsg);
     }

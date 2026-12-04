@@ -18,7 +18,6 @@ public class BuildHistoryTest extends BaseTest {
     private static final String SUCCESS_PIPELINE = "Success";
     private static final String FAIL_PIPELINE = "Fail";
 
-    @Ignore
     @Test
     public void testBuildHistoryConsoleOutput() {
         BuildHistoryPage consoleOutput = new HomePage(getDriver())
@@ -35,7 +34,6 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(consoleOutput.isConsoleOutputIsDisplayed(), "Консольный вывод билда не отображается");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testBuildHistoryConsoleOutput")
     public void testConteinsConsoleOutput() {
         String consoleOutput = new HomePage(getDriver())
@@ -51,7 +49,6 @@ public class BuildHistoryTest extends BaseTest {
                 "В консоли нет 'Finished'");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testConteinsConsoleOutput")
     public void testTextConsoleOutput() {
         new HomePage(getDriver())
@@ -62,7 +59,6 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(getDriver().getCurrentUrl().endsWith("consoleText"), "Текстовая страница не обнаружена");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testTextConsoleOutput")
     public void testDownloadHistory() {
         String downButton = new HomePage(getDriver())
@@ -73,7 +69,6 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(downButton.endsWith("/consoleText"), "Ссылка не ведет на файл лога" + downButton);
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testTextConsoleOutput")
     public void testCopyHistory() {
         boolean copyButton = new HomePage(getDriver())
@@ -85,9 +80,19 @@ public class BuildHistoryTest extends BaseTest {
         Assert.assertTrue(copyButton, "Кнопка COPY не стала зеленой, значит текст не скопировался");
     }
 
-    @Ignore
+    public void createFreestyle() {
+        new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(PROJECT_NAME)
+                .selectFreestyleAndClickOK()
+                .clickSaveButton()
+                .gotoHomePage()
+                .getFirstProjectName();
+    }
+
     @Test
-    public void testDeleteBuild() {
+    public void testDeleteBuild(){
+        createFreestyle();
         BuildHistoryPage deleteBuild = new HomePage(getDriver())
                 .clickSceduleABuild(PROJECT_NAME)
                 .clickBuildsHistory()
