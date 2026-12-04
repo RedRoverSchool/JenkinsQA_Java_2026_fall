@@ -2,7 +2,6 @@ package school.redrover;
 
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -10,11 +9,10 @@ import school.redrover.pages.SecurityPage;
 
 import java.util.List;
 
-
 public class ManageSecurityTest extends BaseTest {
 
     @Test
-    public void testOpen() throws InterruptedException {
+    public void testOpen() {
         String titleText = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
@@ -24,7 +22,7 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testDisable() throws InterruptedException {
+    public void testDisable() {
         boolean isCheckboxDisplayed = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
@@ -38,7 +36,7 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testSecurityRealmDefaultValueAndAvailableOptions() throws InterruptedException {
+    public void testSecurityRealmDefaultValueAndAvailableOptions() {
         SecurityPage securityPage = new HomePage(getDriver())
                 .openManage()
                 .openSecurity();
@@ -52,7 +50,7 @@ public class ManageSecurityTest extends BaseTest {
     }
 
     @Test
-    public void testByDefaultAllowAnonymousReadAccessIsUnchecked() throws InterruptedException {
+    public void testByDefaultAllowAnonymousReadAccessIsUnchecked() {
         WebElement authorizationCheckbox = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
@@ -60,10 +58,10 @@ public class ManageSecurityTest extends BaseTest {
 
         Assert.assertFalse(authorizationCheckbox.isSelected());
     }
-    @Ignore // игнорируем до разрешения Сергея, тест ломает все тесты.
+
     @Test
-    public void testEnableAllowAnonymousReadAccess() throws InterruptedException {
-        WebElement authorizationCheckbox = new HomePage(getDriver())
+    public void testEnableAllowAnonymousReadAccess() {
+       WebElement authorizationCheckbox = new HomePage(getDriver())
                 .openManage()
                 .openSecurity()
                 .checkAuthorizationCheckbox()
@@ -71,7 +69,7 @@ public class ManageSecurityTest extends BaseTest {
                 .openSecurity()
                 .getAuthorizationCheckbox();
 
-        Assert.assertTrue(authorizationCheckbox.isSelected());
+       Assert.assertTrue(authorizationCheckbox.isSelected());
     }
 
 }
