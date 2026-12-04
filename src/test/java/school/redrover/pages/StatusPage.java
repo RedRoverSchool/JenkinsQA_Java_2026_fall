@@ -83,9 +83,8 @@ public class StatusPage extends BasePage {
     }
 
     public StatusPage clickBuildNow() {
-        getDriver().findElement(
-                By.cssSelector("a[href$='/build?delay=0sec']")
-        ).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("a[href$='/build?delay=0sec']"))).click();
 
         return this;
     }

@@ -73,10 +73,8 @@ public class NewItemPage extends BasePage {
 
     public FreestyleConfigurationPage selectFreestyleAndClickOK() {
         freeStyleItem.click();
-        okButton.click();
-
-        //waiting for the new page
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.className("jenkins-app-bar")));
+        getWait5().until(ExpectedConditions.elementToBeClickable(okButton)).click();
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.name("description")));
 
         return new FreestyleConfigurationPage(getDriver());
     }
