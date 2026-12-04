@@ -5,6 +5,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
@@ -13,14 +14,24 @@ public class HomePage extends BasePage {
         super(driver);
     }
 
+    @FindBy(xpath = "//a[.//span[text()='New Item']]")
+    private WebElement newItem;
+
+    @FindBy(css = ".jenkins-table__link > span:first-child")
+    private WebElement firstProjectName;
+
+    @FindBy(xpath = "//a[@href='/view/all/builds']")
+    private WebElement buildsHistory;
+
     public NewItemPage clickNewItem() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//span[text()='New Item']]"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(newItem));
+        newItem.click();
 
         return new NewItemPage(getDriver());
     }
 
     public String getFirstProjectName() {
-        return getDriver().findElement(By.cssSelector(".jenkins-table__link > span:first-child")).getText();
+        return firstProjectName.getText();
     }
 
     public LoginPage clickSignOut() {
@@ -67,7 +78,8 @@ public class HomePage extends BasePage {
     }
 
     public BuildHistoryPage clickBuildsHistory() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/view/all/builds']"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(buildsHistory));
+        buildsHistory.click();
 
         return new BuildHistoryPage(getDriver());
     }
