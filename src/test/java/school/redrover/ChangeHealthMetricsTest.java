@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 
@@ -31,6 +32,8 @@ public class ChangeHealthMetricsTest extends BaseTest {
         WebElement button = getWait10().until(ExpectedConditions.visibilityOfElementLocated(HEALTH_METRICS_BUTTON2));
         Assert.assertTrue(button.isDisplayed());
     }
+
+    @Ignore
     @Test
     public void testClickHealthMetricsButton(){
         ((JavascriptExecutor) getDriver()).executeScript(

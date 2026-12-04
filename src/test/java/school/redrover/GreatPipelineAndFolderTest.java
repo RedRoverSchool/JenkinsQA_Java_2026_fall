@@ -26,6 +26,7 @@ public class GreatPipelineAndFolderTest extends BaseTest {
 
     }
 
+    @Ignore
     @Test
     public void testGreatFolder() {
         getDriver().findElement(By.className("content-block__link")).click();

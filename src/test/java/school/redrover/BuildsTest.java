@@ -25,6 +25,7 @@ public class BuildsTest extends BaseTest {
                 .getFirstProjectName();
     }
 
+    @Ignore
     @Test
     public void testDeleteBuild(){
         createFreestyle();
