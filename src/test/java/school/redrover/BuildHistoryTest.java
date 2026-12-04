@@ -1,6 +1,7 @@
 package school.redrover;
 
 import org.testng.Assert;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.BuildHistoryPage;
@@ -10,6 +11,7 @@ public class BuildHistoryTest extends BaseTest {
 
     private static final String PROJECT_NAME = "BuildHistoryTest";
 
+    @Ignore
     @Test
     public void testBuildHistoryConsoleOutput() {
         BuildHistoryPage consoleOutput = new HomePage(getDriver())

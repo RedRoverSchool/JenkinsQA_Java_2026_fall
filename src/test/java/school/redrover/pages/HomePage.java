@@ -46,6 +46,7 @@ public class HomePage extends BasePage {
 
     @FindBy(xpath = "//button[@data-id='ok']")
     private WebElement okButton;
+
     @FindBy(xpath = "//a[@href='/view/all/builds']")
     private WebElement buildsHistoryButton;
 
