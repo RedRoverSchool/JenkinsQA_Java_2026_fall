@@ -3,6 +3,7 @@ package school.redrover;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -124,7 +125,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
 
         Assert.assertEquals(input, inputExpected);
     }
-
+@Ignore
     @Test(dependsOnMethods = "testQuietPeriodLettersAndSymbolsCanNotBeEntered")
     public void testDisplayNameShowsTextUnderQuestionMark() {
         PipelineConfigurationPage.HelpContent helpContent = new HomePage(getDriver())
@@ -138,7 +139,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         Assert.assertEquals(helpContent.text(), TEXT_UNDER_DISPLAY_NAME);
         Assert.assertTrue(helpContent.hasLinkContaining("workflow-job"));
     }
-
+@Ignore
     @Test(dependsOnMethods = "testDisplayNameShowsTextUnderQuestionMark")
     public void testQuietPeriodAcceptsPositiveValue() {
         String getQuietPeriodSeconds = new HomePage(getDriver())

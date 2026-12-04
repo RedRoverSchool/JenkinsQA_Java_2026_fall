@@ -9,6 +9,11 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
+
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
+
     @FindBy(xpath = "//a[.//span[text()='New Item']]")
     private WebElement newItemButton;
 
@@ -41,9 +46,8 @@ public class HomePage extends BasePage {
 
     @FindBy(xpath = "//button[@data-id='ok']")
     private WebElement okButton;
-
     @FindBy(xpath = "//a[@href='/view/all/builds']")
-    private WebElement buildHistoryButton;
+    private WebElement buildsHistoryButton;
 
     @FindBy(id = "description-link")
     private WebElement addDescriptionButton;
@@ -71,10 +75,6 @@ public class HomePage extends BasePage {
 
     @FindBy(css = "a[href='newJob']")
     private  WebElement createJobButton;
-
-    public HomePage(WebDriver driver) {
-        super(driver);
-    }
 
     public NewItemPage clickNewItem() {
         getWait2().until(ExpectedConditions.elementToBeClickable(newItemButton)).click();
@@ -129,7 +129,7 @@ public class HomePage extends BasePage {
     }
 
     public BuildHistoryPage clickBuildsHistory() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(buildHistoryButton)).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(buildsHistoryButton)).click();
 
         return new BuildHistoryPage(getDriver());
     }
