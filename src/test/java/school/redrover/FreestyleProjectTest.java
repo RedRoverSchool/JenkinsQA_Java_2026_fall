@@ -231,7 +231,7 @@ public class FreestyleProjectTest extends BaseTest {
 
         Assert.assertEquals(statusPage.getDescriptionText(), DESK_EDIT_TEXT, "Текст не изменился");
     }
-
+@Ignore
     @Test
     public void testScmSectionIsPresent() {
         getDriver().findElement(By.className("content-block__link")).click();

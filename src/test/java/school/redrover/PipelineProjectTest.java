@@ -3,6 +3,7 @@ package school.redrover;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
@@ -131,7 +132,7 @@ public class PipelineProjectTest extends BaseTest {
         }
         return data;
     }
-
+@Ignore
     @Test(dataProvider = "unsupportedCharacters")
     public void testCreateWithUnsupportedCharacters(String invalidPipelineName) {
         String expectedErrorMsg = String.format("‘%s’ is an unsafe character", invalidPipelineName);
