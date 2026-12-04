@@ -1,6 +1,5 @@
 package school.redrover;
 
-import org.openqa.selenium.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
@@ -10,7 +9,7 @@ import school.redrover.pages.StatusPage;
 
 import java.util.List;
 
-public class Pipeline2Test extends BaseTest {
+public class PipelineConfiurationTriggersTest extends BaseTest {
 
     private static final String PIPELINE_NAME = "Pipeline_test";
     private static final List<String> TRIGGER_NAMES = List.of(
