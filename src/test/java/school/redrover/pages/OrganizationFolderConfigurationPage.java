@@ -26,7 +26,7 @@ public class OrganizationFolderConfigurationPage extends BasePage{
         descriptionField.sendKeys(description);
 
         getWait10().until(ExpectedConditions.textToBePresentInElementValue(descriptionField, description));
-        
+
         return this;
     }
 
