@@ -13,35 +13,20 @@ public class ManageJenkinsPage extends BasePage {
         super(driver);
     }
 
-    //----------------
-    //----Locators----
-    //----------------
-
     @FindBy(xpath = "//div[@class = 'jenkins-app-bar ']//*[@class = 'jenkins-input jenkins-search__input']")
     private WebElement searchSettingsField;
-
     @FindBy(xpath = "//*[@class = 'app-adminmonitor jenkins-alert jenkins-alert-danger ']")
     private WebElement warningsAlert;
-
     @FindBy(xpath = "//div[@class = 'app-adminmonitor-controls']//a[text() = 'View']")
     private WebElement viewButton;
-
     @FindBy(xpath = "//div[@class = 'app-adminmonitor-controls']//a[text() = 'Plugin manager']")
     private WebElement pluginManagerButton;
-
     @FindBy(xpath = "//*[@data-url = '/administrativeMonitor/jenkins.security.UpdateSiteWarningsMonitor/disable']")
     private WebElement dismissWarningsAlertButton;
-
     @FindBy(css = "a[href='securityRealm/']")
     private WebElement usersMenuOption;
-
     @FindBy(css = "a[href='configureSecurity']")
     private WebElement securityMenuOption;
-
-    //----------------
-    //----Methods----
-    //----------------
-
 
     public UsersPage openUsers() {
         usersMenuOption.click();
@@ -52,13 +37,12 @@ public class ManageJenkinsPage extends BasePage {
         return new NodesPage(getDriver());
     }
 
-    public SecurityPage openSecurity() throws InterruptedException {
+    public SecurityPage openSecurity() {
         WebElement securitySettings = securityMenuOption;
         new Actions(getDriver())
                 .scrollToElement(securitySettings)
                 .perform();
         securitySettings.click();
-        Thread.sleep(7_000);
         return new SecurityPage(getDriver());
     }
 

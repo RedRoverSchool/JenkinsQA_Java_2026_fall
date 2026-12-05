@@ -16,66 +16,46 @@ public class HomePage extends BasePage {
 
     @FindBy(xpath = "//a[.//span[text()='New Item']]")
     private WebElement newItemButton;
-
     @FindBy(css = ".jenkins-table__link > span:first-child")
     private WebElement firstProjectInJobTable;
-
     @FindBy(className = "jenkins-avatar")
     private WebElement userAvatar;
-
     @FindBy(css = "a[href='/logout']")
     private WebElement logoutButton;
-
     @FindBy(id = "j_username")
     private WebElement usernameField;
-
     @FindBy(xpath = "//button[@class='jenkins-menu-dropdown-chevron']")
     private WebElement jobDropDownMenu;
-
     @FindBy(partialLinkText = "Rename")
     private WebElement renameJobButton;
-
     @FindBy(xpath = "//a[contains(@href, 'configure')]")
     private WebElement configureJobButton;
-
     @FindBy(xpath = "//button[contains(normalize-space(.), 'Delete')]")
     private WebElement deleteJobButton;
-
     @FindBy(xpath = "//dialog[@class='jenkins-dialog']")
     private WebElement dialogWindow;
-
     @FindBy(xpath = "//button[@data-id='ok']")
     private WebElement okButton;
-
     @FindBy(xpath = "//a[@href='/view/all/builds']")
     private WebElement buildsHistoryButton;
-
     @FindBy(id = "description-link")
     private WebElement addDescriptionButton;
-
     @FindBy(css = "a.jenkins-dropdown__item[href*='/appearance']")
     private WebElement appearanceButton;
-
     @FindBy(xpath = "//h1")
     private WebElement title;
-
     @FindBy(className = "jenkins_ver")
     private WebElement jenkinsVersionButton;
-
     @FindBy(id = "description-content")
     private WebElement descriptionContent;
-
     @FindBy(css = ".tm-account-theme-picker-select")
     private WebElement themePickerButton;
-
     @FindBy(xpath = "//*[normalize-space(text())='Dark']")
     private WebElement darkThemeButton;
-
     @FindBy(css = "a[href='/manage']")
     private WebElement manageButton;
-
     @FindBy(css = "a[href='newJob']")
-    private  WebElement createJobButton;
+    private WebElement createJobButton;
 
     public NewItemPage clickNewItem() {
         getWait2().until(ExpectedConditions.elementToBeClickable(newItemButton)).click();
