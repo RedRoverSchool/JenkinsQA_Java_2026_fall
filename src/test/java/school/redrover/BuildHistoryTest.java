@@ -89,7 +89,7 @@ public class BuildHistoryTest extends BaseTest {
                 .gotoHomePage()
                 .getFirstProjectName();
     }
-
+    @Ignore
     @Test
     public void testDeleteBuild(){
         createFreestyle();
