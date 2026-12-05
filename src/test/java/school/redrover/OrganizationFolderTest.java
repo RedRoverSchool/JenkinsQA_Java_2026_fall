@@ -32,7 +32,7 @@ public class OrganizationFolderTest extends BaseTest {
                 .addDisplayName(DISPLAY_NAME)
                 .clickSaveButton();
 
-        Assert.assertEquals(getDriver().findElement(By.cssSelector(".job-index-headline")).getText(), DISPLAY_NAME);
+        Assert.assertEquals(getDriver().findElement(By.xpath("//div[@class='jenkins-app-bar']//h1")).getText(), DISPLAY_NAME);
         Assert.assertEquals(getDriver().findElement(By.id("view-message")).getText(), DESCRIPTION);
     }
 }
