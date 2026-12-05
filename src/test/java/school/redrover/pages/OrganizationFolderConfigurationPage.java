@@ -12,6 +12,9 @@ public class OrganizationFolderConfigurationPage extends BasePage{
         super(driver);
     }
 
+    @FindBy(tagName = "textarea")
+    private WebElement descriptionField;
+
     @FindBy(xpath = "//div[text()='Display Name']/following-sibling::div/input")
     private WebElement displayNameField;
 
@@ -19,14 +22,20 @@ public class OrganizationFolderConfigurationPage extends BasePage{
     private WebElement submitButton;
 
     public OrganizationFolderConfigurationPage addDescription(String description) {
-        getDriver().findElement(By.tagName("textarea")).clear();
-        getDriver().findElement(By.tagName("textarea")).sendKeys(description);
+        descriptionField.clear();
+        descriptionField.sendKeys(description);
+
+        getWait10().until(ExpectedConditions.textToBePresentInElementValue(descriptionField, description));
+        
         return this;
     }
 
     public OrganizationFolderConfigurationPage addDisplayName(String displayName) {
         displayNameField.clear();
         displayNameField.sendKeys(displayName);
+
+        getWait10().until(ExpectedConditions.textToBePresentInElementValue(displayNameField, displayName));
+
         return this;
     }
 
