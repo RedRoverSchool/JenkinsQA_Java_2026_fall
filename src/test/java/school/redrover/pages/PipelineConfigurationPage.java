@@ -5,6 +5,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 import java.util.List;
 
@@ -61,12 +63,6 @@ public class PipelineConfigurationPage extends BasePage {
 
         public String getFeatureName() {
             return this.featureName;
-        }
-    }
-
-    public record QuestionMarkContent(String text, List<String> hrefs) {
-        public boolean hasLinkContaining(String part) {
-            return hrefs.stream().anyMatch(h -> h.contains(part));
         }
     }
 
@@ -159,15 +155,17 @@ public class PipelineConfigurationPage extends BasePage {
         return getWait2().until(ExpectedConditions.visibilityOf(quietPeriodErrorMessage)).getText();
     }
 
-    public QuestionMarkContent getQuestionMarkContent(QuestionMarkIcon featureName) {
+    // todo: refactoring
+    private By questionMarkContent(PipelineConfigurationPage.QuestionMarkIcon featureName) {
+        return By.xpath("//a[@aria-label='Help for feature: %s']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help']"
+                .formatted(featureName.getFeatureName()));
+    }
+
+    public QuestionMarkContentComponent getQuestionMarkContent(QuestionMarkIcon featureName) {
         WebElement help = getWait2().until(
                 ExpectedConditions.visibilityOfElementLocated(questionMarkContent(featureName)));
 
-        List<String> hrefs = help.findElements(By.xpath(".//a[@href]")).stream()
-                .map(a -> a.getAttribute("href"))
-                .toList();
-
-        return new QuestionMarkContent(help.getText(), hrefs);
+        return new QuestionMarkContentComponent(getDriver(), help);
     }
 
     public By getTriggerBlock(String triggerName) {
@@ -216,11 +214,6 @@ public class PipelineConfigurationPage extends BasePage {
 
     private static By questionMarkIcon(QuestionMarkIcon featureName) {
         return By.cssSelector("a[aria-label='Help for feature: %s'] > span"
-                .formatted(featureName.getFeatureName()));
-    }
-
-    private static By questionMarkContent(QuestionMarkIcon featureName) {
-        return By.xpath("//a[@aria-label='Help for feature: %s']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help']"
                 .formatted(featureName.getFeatureName()));
     }
 }

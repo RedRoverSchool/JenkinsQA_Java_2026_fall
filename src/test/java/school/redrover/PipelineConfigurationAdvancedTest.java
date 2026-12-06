@@ -6,6 +6,7 @@ import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
 import school.redrover.pages.PipelineConfigurationPage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 public class PipelineConfigurationAdvancedTest extends BaseTest {
     private static final String PIPELINE_NAME = "Pipeline_testing";
@@ -31,7 +32,8 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
                 .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
                 .openAdvancedDropdown()
                 .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD)
-                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD).text();
+                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD)
+                .getText();
 
         Assert.assertEquals(questionMarkContent, TEXT_UNDER_QUESTION_MARK);
     }
@@ -123,7 +125,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
 
     @Test(dependsOnMethods = "testQuietPeriodLettersAndSymbolsCanNotBeEntered")
     public void testDisplayNameShowsTextUnderQuestionMark() {
-        PipelineConfigurationPage.QuestionMarkContent questionMarkContent = new HomePage(getDriver())
+        QuestionMarkContentComponent questionMarkContent = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
                 .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
@@ -131,7 +133,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
                 .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME)
                 .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME);
 
-        Assert.assertEquals(questionMarkContent.text(), TEXT_UNDER_DISPLAY_NAME);
+        Assert.assertEquals(questionMarkContent.getText(), TEXT_UNDER_DISPLAY_NAME);
         Assert.assertTrue(questionMarkContent.hasLinkContaining(DISPLAY_NAME_QUESTION_MARK_LINK));
     }
 
