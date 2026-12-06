@@ -6,9 +6,7 @@ import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
 import school.redrover.pages.SecurityPage;
-
 import java.util.List;
-
 
 public class ManageJenkinsSecurityTest extends BaseTest {
 
