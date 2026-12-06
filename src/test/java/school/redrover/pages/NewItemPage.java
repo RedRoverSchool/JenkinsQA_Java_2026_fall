@@ -3,6 +3,9 @@ package school.redrover.pages;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class NewItemPage extends BasePage {
 
@@ -44,6 +47,9 @@ public class NewItemPage extends BasePage {
     }
 
     public NewItemPage inputProjectName(String projectName) {
+        new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(nameField));
+
         nameField.sendKeys(projectName);
 
         return this;
@@ -67,10 +73,8 @@ public class NewItemPage extends BasePage {
 
     public FreestyleConfigurationPage selectFreestyleAndClickOK() {
         freeStyleItem.click();
-        okButton.click();
-
-        //waiting for the new page
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.className("jenkins-app-bar")));
+        getWait5().until(ExpectedConditions.elementToBeClickable(okButton)).click();
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.name("description")));
 
         return new FreestyleConfigurationPage(getDriver());
     }

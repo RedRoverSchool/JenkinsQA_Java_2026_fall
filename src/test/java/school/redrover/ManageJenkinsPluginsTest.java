@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.WebElement;
 import java.util.List;
 
-public class JenkinsPluginsUpdateTest extends BaseTest {
+public class ManageJenkinsPluginsTest extends BaseTest {
 
     private void openPluginsPage() {
         getDriver().findElement(By.id("root-action-ManageJenkinsAction")).click();

@@ -2,6 +2,7 @@ package school.redrover.pages;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
@@ -14,6 +15,18 @@ public class PipelineConfigurationPage extends BasePage {
     private final By triggerSection = By.xpath("//section[div[contains(@class, 'jenkins-section__title') " +
             "and normalize-space()='Triggers']]");
 
+    @FindBy(css = ".jenkins-bottom-app-bar__shadow--stuck")
+    private WebElement saveApplyAppBar;
+    @FindBy(css = ".jenkins-section button.advancedButton")
+    private WebElement advancedDropdown;
+    @FindBy(css = "input[name='hasCustomQuietPeriod'] + label")
+    private WebElement quietPeriodCheckBox;
+    @FindBy(css = "input[name='quiet_period']")
+    private WebElement quietPeriodInput;
+    @FindBy(css = "input[checkurl$='checkDisplayNameOrNull']")
+    private WebElement displayNameInput;
+    @FindBy(xpath = "//input[@name='quiet_period']/ancestor::div[contains(@class,'jenkins-form-item')]/descendant::div[@class='error']")
+    private WebElement quietPeriodErrorMessage;
 
     public PipelineConfigurationPage(WebDriver driver) {
         super(driver);
@@ -36,7 +49,22 @@ public class PipelineConfigurationPage extends BasePage {
         }
     }
 
-    public record HelpContent(String text, List<String> hrefs) {
+    public enum QuestionMarkIcon {
+        DISPLAY_NAME("Display Name"),
+        QUIET_PERIOD("Quiet period");
+
+        private final String featureName;
+
+        QuestionMarkIcon(String featureName) {
+            this.featureName = featureName;
+        }
+
+        public String getFeatureName() {
+            return this.featureName;
+        }
+    }
+
+    public record QuestionMarkContent(String text, List<String> hrefs) {
         public boolean hasLinkContaining(String part) {
             return hrefs.stream().anyMatch(h -> h.contains(part));
         }
@@ -50,7 +78,7 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public PipelineConfigurationPage clickApplyButton() {
-        getDriver().findElement(applyButton).click();
+        getWait10().until(ExpectedConditions.elementToBeClickable(applyButton)).click();
 
         return this;
     }
@@ -69,6 +97,10 @@ public class PipelineConfigurationPage extends BasePage {
         Select select = new Select(getDriver().findElement(By.id("workflow-editor-samples")));
         select.selectByValue("hello");
 
+        // ACE вставляет скрипт асинхронно — ждём, пока текст появится в редакторе
+        getWait10().until(ExpectedConditions.textToBePresentInElementLocated(
+                By.className("ace_content"), "Hello World"));
+
         return this;
     }
 
@@ -80,49 +112,43 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public String getNotificationText() {
-        return getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='notification-bar']/span"))).getText();
+        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='notification-bar']/span"))).getText();
     }
 
-    public PipelineConfigurationPage clickOnLeftSideSection(LeftSideSection leftSideSection) {
-        getWait5().until(ExpectedConditions.elementToBeClickable(By.xpath(
-                "//span[contains(text(),'" + leftSideSection.getSectionName() + "')]/ancestor::button"
-        ))).click();
+    public PipelineConfigurationPage clickOnLeftSideSection(LeftSideSection section) {
+        getWait5().until(ExpectedConditions.elementToBeClickable(leftSideSectionButton(section))).click();
 
         return this;
     }
 
     public PipelineConfigurationPage openAdvancedDropdown() {
-        getWait5().until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".jenkins-bottom-app-bar__shadow--stuck")));
-        getDriver().findElement(By.cssSelector(".jenkins-section button.advancedButton")).click();
+        getWait5().until(ExpectedConditions.invisibilityOf(saveApplyAppBar));
+        advancedDropdown.click();
 
         return this;
     }
 
-    public PipelineConfigurationPage clickOnHelpIcon(String featureName) {
-        getWait2().until(ExpectedConditions.elementToBeClickable(
-                By.cssSelector("a[aria-label='Help for feature: " + featureName + "'] > span"
-                ))).click();
+    public PipelineConfigurationPage clickOnQuestionMarkIcon(QuestionMarkIcon featureName) {
+        getWait2().until(ExpectedConditions.elementToBeClickable(questionMarkIcon(featureName))).click();
         return this;
     }
 
     public PipelineConfigurationPage setQuietPeriod(String seconds) {
-        getWait2().until(ExpectedConditions.elementToBeClickable(
-                        By.cssSelector("input[name='hasCustomQuietPeriod'] + label")))
+        getWait2().until(ExpectedConditions.elementToBeClickable(quietPeriodCheckBox))
                 .click();
-        WebElement quietPeriodSeconds = getDriver().findElement(By.cssSelector("input[name='quiet_period']"));
-        quietPeriodSeconds.clear();
-        quietPeriodSeconds.sendKeys(seconds, Keys.TAB);
+
+        quietPeriodInput.clear();
+        quietPeriodInput.sendKeys(seconds, Keys.TAB);
 
         return this;
     }
 
     public String getQuietPeriod() {
-        return getDriver().findElement(By.cssSelector("input[name='quiet_period']")).getDomProperty("value");
+        return quietPeriodInput.getDomProperty("value");
     }
 
     public PipelineConfigurationPage setDisplayName(String displayName) {
-        WebElement displayNameField = getWait2().until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("input[checkurl$='checkDisplayNameOrNull']")));
+        WebElement displayNameField = getWait2().until(ExpectedConditions.visibilityOf(displayNameInput));
         displayNameField.clear();
         displayNameField.sendKeys(displayName, Keys.TAB);
 
@@ -130,25 +156,18 @@ public class PipelineConfigurationPage extends BasePage {
     }
 
     public String getQuietPeriodError() {
-        return getWait2().until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath(
-                        "//input[@name='quiet_period']/ancestor::div[contains(@class,'jenkins-form-item')]/descendant::div[@class='error']"
-                ))).getText();
+        return getWait2().until(ExpectedConditions.visibilityOf(quietPeriodErrorMessage)).getText();
     }
 
-    public HelpContent getHelpContent(String featureName) {
+    public QuestionMarkContent getQuestionMarkContent(QuestionMarkIcon featureName) {
         WebElement help = getWait2().until(
-                ExpectedConditions.visibilityOfElementLocated(By.xpath(
-                        "//a[@aria-label='Help for feature: "
-                                + featureName
-                                + "']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help']"
-                )));
+                ExpectedConditions.visibilityOfElementLocated(questionMarkContent(featureName)));
 
         List<String> hrefs = help.findElements(By.xpath(".//a[@href]")).stream()
                 .map(a -> a.getAttribute("href"))
                 .toList();
 
-        return new HelpContent(help.getText(), hrefs);
+        return new QuestionMarkContent(help.getText(), hrefs);
     }
 
     public By getTriggerBlock(String triggerName) {
@@ -189,4 +208,20 @@ public class PipelineConfigurationPage extends BasePage {
 
         return block.findElement(By.xpath(".//input[@type='checkbox']")).isSelected();
     }
+
+    private static By leftSideSectionButton(LeftSideSection section) {
+        return By.xpath("//span[normalize-space()='%s']/ancestor::button"
+                .formatted(section.getSectionName()));
+    }
+
+    private static By questionMarkIcon(QuestionMarkIcon featureName) {
+        return By.cssSelector("a[aria-label='Help for feature: %s'] > span"
+                .formatted(featureName.getFeatureName()));
+    }
+
+    private static By questionMarkContent(QuestionMarkIcon featureName) {
+        return By.xpath("//a[@aria-label='Help for feature: %s']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help']"
+                .formatted(featureName.getFeatureName()));
+    }
 }
+

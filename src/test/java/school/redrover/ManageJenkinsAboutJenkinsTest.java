@@ -9,7 +9,7 @@ import school.redrover.common.BaseTest;
 
 import java.time.Duration;
 
-public class ManageJenkinsTest extends BaseTest  {
+public class ManageJenkinsAboutJenkinsTest extends BaseTest  {
 
     private static final String HEADER = "Manage Jenkins";
     private static final String HEADER_ABOUT = "Jenkins";

@@ -2,7 +2,13 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class BasePage extends BaseModel {
 
@@ -12,8 +18,13 @@ public class BasePage extends BaseModel {
         PageFactory.initElements(getDriver(), this);
     }
 
+    @FindBy(className = "app-jenkins-logo")
+    private WebElement mainLogo;
+
     public HomePage gotoHomePage() {
-        getDriver().findElement(By.className("app-jenkins-logo")).click();
+        new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(mainLogo));
+                mainLogo.click();
 
         return new HomePage(getDriver());
     }

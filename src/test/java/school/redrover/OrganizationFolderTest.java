@@ -1,10 +1,10 @@
 package school.redrover;
 import org.openqa.selenium.By;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.OrganizationFolderPage;
 
 public class OrganizationFolderTest extends BaseTest {
 
@@ -24,17 +24,16 @@ public class OrganizationFolderTest extends BaseTest {
         Assert.assertEquals(organizationFolderName, ORGANIZATION_FOLDER_NAME);
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testCreateOrganizationFolder")
     public void testEditOrganizationFolder() {
-        new HomePage(getDriver())
+        OrganizationFolderPage organizationFolderPage = new HomePage(getDriver())
                 .openFirstOrganizationFolder()
                 .openConfigure()
                 .addDescription(DESCRIPTION)
                 .addDisplayName(DISPLAY_NAME)
                 .clickSaveButton();
 
-        Assert.assertEquals(getDriver().findElement(By.tagName("h1")).getText(), DISPLAY_NAME);
-        Assert.assertEquals(getDriver().findElement(By.id("view-message")).getText(), DESCRIPTION);
+        Assert.assertEquals(organizationFolderPage.getDisplayNameText(), DISPLAY_NAME);
+        Assert.assertEquals(organizationFolderPage.getDescriptionText(), DESCRIPTION);
     }
 }

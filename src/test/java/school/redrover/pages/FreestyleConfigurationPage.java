@@ -28,6 +28,7 @@ public class FreestyleConfigurationPage extends BasePage {
 
     public StatusPage clickSaveButton() {
         getWait10().until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("description-link")));
 
         return new StatusPage(getDriver());
     }
