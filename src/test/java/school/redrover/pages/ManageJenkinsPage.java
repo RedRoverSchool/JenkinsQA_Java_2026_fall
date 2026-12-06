@@ -27,13 +27,17 @@ public class ManageJenkinsPage extends BasePage {
     private WebElement usersMenuOption;
     @FindBy(css = "a[href='configureSecurity']")
     private WebElement securityMenuOption;
+    @FindBy(xpath = "//a[.//dt[normalize-space()='Nodes']]")
+    private WebElement nodes;
 
     public UsersPage openUsers() {
         usersMenuOption.click();
         return new UsersPage(getDriver());
     }
+
     public NodesPage openNodes() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//dt[normalize-space()='Nodes']]"))).click();
+        getWait2().until(ExpectedConditions.visibilityOf(nodes));
+        nodes.click();
         return new NodesPage(getDriver());
     }
 
