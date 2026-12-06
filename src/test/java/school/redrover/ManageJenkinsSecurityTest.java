@@ -35,6 +35,18 @@ public class ManageJenkinsSecurityTest extends BaseTest {
     }
 
     @Test
+    public void testCheckKeepMeSignedInHelpText() {
+        String helpText = new HomePage(getDriver())
+                .openManage()
+                .openSecurity()
+                .clickQuestionMarkButton()
+                .getQuestionMarkContent()
+                .getText();
+
+        Assert.assertTrue(helpText.contains("Select this option to remove"));
+    }
+
+    @Test
     public void testSecurityRealmDefaultValueAndAvailableOptions() {
         SecurityPage securityPage = new HomePage(getDriver())
                 .openManage()

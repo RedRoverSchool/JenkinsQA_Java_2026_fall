@@ -7,6 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,10 @@ public class SecurityPage extends BasePage {
     private WebElement securityRealmSaveButon;
     @FindBy(css = "input[name='_.allowAnonymousRead']")
     private WebElement anonymousReadAccessCheckbox;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]")
+    private WebElement keepMeSignedInQuestionMark;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')]")
+    private WebElement helpAreaDisplayBlock;
 
     public SecurityPage(WebDriver driver) {
         super(driver);
@@ -78,4 +83,13 @@ public class SecurityPage extends BasePage {
         return this;
     }
 
+    public QuestionMarkContentComponent getQuestionMarkContent() {
+        WebElement questionMarkContentText = getWait2().until(ExpectedConditions.visibilityOf(helpAreaDisplayBlock));
+        return new QuestionMarkContentComponent(getDriver(), questionMarkContentText);
+    }
+
+    public SecurityPage clickQuestionMarkButton() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(keepMeSignedInQuestionMark)).click();
+        return this;
+    }
 }
