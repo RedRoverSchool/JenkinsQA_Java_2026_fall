@@ -1,12 +1,12 @@
-package school.redrover.pages;
+package school.redrover.pages.common;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import school.redrover.pages.HomePage;
 
 import java.time.Duration;
 

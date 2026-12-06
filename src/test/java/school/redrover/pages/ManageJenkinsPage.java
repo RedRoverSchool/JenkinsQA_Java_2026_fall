@@ -1,11 +1,11 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 public class ManageJenkinsPage extends BasePage {
 
@@ -13,42 +13,31 @@ public class ManageJenkinsPage extends BasePage {
         super(driver);
     }
 
-    //----------------
-    //----Locators----
-    //----------------
-
     @FindBy(xpath = "//div[@class = 'jenkins-app-bar ']//*[@class = 'jenkins-input jenkins-search__input']")
     private WebElement searchSettingsField;
-
     @FindBy(xpath = "//*[@class = 'app-adminmonitor jenkins-alert jenkins-alert-danger ']")
     private WebElement warningsAlert;
-
     @FindBy(xpath = "//div[@class = 'app-adminmonitor-controls']//a[text() = 'View']")
     private WebElement viewButton;
-
     @FindBy(xpath = "//div[@class = 'app-adminmonitor-controls']//a[text() = 'Plugin manager']")
     private WebElement pluginManagerButton;
-
     @FindBy(xpath = "//*[@data-url = '/administrativeMonitor/jenkins.security.UpdateSiteWarningsMonitor/disable']")
     private WebElement dismissWarningsAlertButton;
-
     @FindBy(css = "a[href='securityRealm/']")
     private WebElement usersMenuOption;
-
     @FindBy(css = "a[href='configureSecurity']")
     private WebElement securityMenuOption;
-
-    //----------------
-    //----Methods----
-    //----------------
-
+    @FindBy(xpath = "//a[.//dt[normalize-space()='Nodes']]")
+    private WebElement nodes;
 
     public UsersPage openUsers() {
         usersMenuOption.click();
         return new UsersPage(getDriver());
     }
+
     public NodesPage openNodes() {
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[.//dt[normalize-space()='Nodes']]"))).click();
+        getWait2().until(ExpectedConditions.visibilityOf(nodes));
+        nodes.click();
         return new NodesPage(getDriver());
     }
 

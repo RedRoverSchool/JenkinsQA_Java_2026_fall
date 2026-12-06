@@ -1,8 +1,10 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 public class LoginPage extends BasePage {
 
@@ -10,17 +12,24 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    @FindBy(id = "j_username")
+    private WebElement userName;
+    @FindBy(name = "j_password")
+    private WebElement userPassword;
+    @FindBy(id = "remember_me")
+    private WebElement rememberMeCheckbox;
+
     public String getUsernameValue() {
-        return getDriver().findElement(By.id("j_username")).getAttribute("value");
+        return userName.getAttribute("value");
     }
 
     public String getPasswordValue() {
-        return getDriver().findElement(By.name("j_password")).getAttribute("value");
+        return userPassword.getAttribute("value");
     }
 
     public boolean isRememberMeCheckboxDisplayed() {
         try {
-            return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.id("remember_me"))).isDisplayed();
+            return getWait5().until(ExpectedConditions.visibilityOf(rememberMeCheckbox)).isDisplayed();
         } catch (Exception e) {
             return false;
         }

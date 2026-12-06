@@ -2,28 +2,46 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
-public class OrganizationFolderConfigurationPage extends BasePage{
+public class OrganizationFolderConfigurationPage extends BasePage {
 
     public OrganizationFolderConfigurationPage(WebDriver driver) {
         super(driver);
     }
 
+    @FindBy(tagName = "textarea")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//div[text()='Display Name']/following-sibling::div/input")
+    private WebElement displayNameField;
+
+    @FindBy(xpath = "//button[@name='Submit']")
+    private WebElement submitButton;
+
     public OrganizationFolderConfigurationPage addDescription(String description) {
-        getDriver().findElement(By.tagName("textarea")).clear();
-        getDriver().findElement(By.tagName("textarea")).sendKeys(description);
+        descriptionField.clear();
+        descriptionField.sendKeys(description);
+
+        getWait10().until(ExpectedConditions.textToBePresentInElementValue(descriptionField, description));
+
         return this;
     }
 
     public OrganizationFolderConfigurationPage addDisplayName(String displayName) {
-        getDriver().findElement(By.xpath("//div[text()='Display Name']/following-sibling::div/input")).clear();
-        getDriver().findElement(By.xpath("//div[text()='Display Name']/following-sibling::div/input")).sendKeys(displayName);
+        displayNameField.clear();
+        displayNameField.sendKeys(displayName);
+
+        getWait10().until(ExpectedConditions.textToBePresentInElementValue(displayNameField, displayName));
+
         return this;
     }
 
     public OrganizationFolderPage clickSaveButton() {
-        getDriver().findElement(By.xpath("//button[@name='Submit']")).click();
+        submitButton.click();
 
         getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
 
