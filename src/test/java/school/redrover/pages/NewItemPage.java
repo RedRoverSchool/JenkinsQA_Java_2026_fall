@@ -132,7 +132,10 @@ public class NewItemPage extends BasePage {
     }
 
     public CopiedProjectConfigurationPage selectCopyFromAndInputNameAndClickOK(String projectName){
-        duplicateExistingItem.click();
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", duplicateExistingItem);
+
+        getWait2().until(ExpectedConditions.elementToBeClickable(duplicateExistingItem)).click();
         copyNewItemFromField.sendKeys(projectName);
         okButton.click();
 

@@ -14,6 +14,8 @@ public class FreestyleConfigurationPage extends BasePage {
     private final By saveButton = By.name("Submit");
     private final By applyNotificationText = By.xpath("//*[@id='notification-bar']/span");
     private final By triggerSection = By.xpath("//section[div[contains(@class, 'jenkins-section__title') and contains(text(), 'Triggers')]]");
+    private final By scmSection = By.xpath(
+            "//section[.//div[contains(@class,'jenkins-section__title') and normalize-space()='Source Code Management']]");
     private final By buildPeriodicallyCheckbox = By.name("hudson-triggers-TimerTrigger");
     private final By scheduleTextarea = By.cssSelector("textarea.jenkins-input.validated");
     private final By scheduleValidationMessage = By.xpath("//div[@class='ok' and contains(text(), 'Would last have run at')]");
@@ -22,6 +24,12 @@ public class FreestyleConfigurationPage extends BasePage {
 
     @FindBy(xpath = "(//*[@class='task-link-text'])[4]")
     private WebElement environmentSection;
+
+    private By scmTypeLabel(String scmType) {
+        return By.xpath("//section[.//div[contains(@class,'jenkins-section__title') "
+                + "and normalize-space()='Source Code Management']]"
+                + "//label[normalize-space()='" + scmType + "']");
+    }
 
     public FreestyleConfigurationPage(WebDriver driver) {
         super(driver);
@@ -40,6 +48,13 @@ public class FreestyleConfigurationPage extends BasePage {
         return this;
     }
 
+    public FreestyleConfigurationPage selectScmType(String scmType) {
+        By label = scmTypeLabel(scmType);
+        getWait5().until(ExpectedConditions.elementToBeClickable(label)).click();
+
+        return this;
+    }
+
     public FreestyleConfigurationPage addDescription(String description) {
         getWait2().until(ExpectedConditions.visibilityOfElementLocated(descriptionField)).sendKeys(description);
 
@@ -52,6 +67,10 @@ public class FreestyleConfigurationPage extends BasePage {
 
     public boolean isTriggerSectionDisplayed() {
         return getWait10().until(ExpectedConditions.visibilityOfElementLocated(triggerSection)).isDisplayed();
+    }
+
+    public boolean isScmSectionDisplayed() {
+        return getWait10().until(ExpectedConditions.visibilityOfElementLocated(scmSection)).isDisplayed();
     }
 
     public boolean areTriggerCheckboxesDisplayed(String... checkboxNames) {
@@ -96,11 +115,17 @@ public class FreestyleConfigurationPage extends BasePage {
         return getWait10().until(ExpectedConditions.visibilityOfElementLocated(descriptionField)).isDisplayed();
     }
 
+    public boolean isScmTypeSelected(String scmType) {
+        WebElement label = getWait10().until(ExpectedConditions.visibilityOfElementLocated(scmTypeLabel(scmType)));
+        String labelId = label.getAttribute("for");
+        return getDriver().findElement(By.id(labelId)).isSelected();
+    }
+
     public boolean isPreviewPointDisplayed() {
         return getWait5().until(ExpectedConditions.visibilityOfElementLocated(previewPoint)).isDisplayed();
     }
 
-    public FreestyleConfigurationPage clickEnableAndDisableButton(){
+    public FreestyleConfigurationPage clickEnableAndDisableButton() {
         getWait5().until(ExpectedConditions.elementToBeClickable(
                 By.cssSelector("label[for='enable-disable-project']")
         )).click();
