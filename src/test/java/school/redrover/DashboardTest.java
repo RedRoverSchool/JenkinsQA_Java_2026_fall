@@ -109,7 +109,6 @@ public class DashboardTest extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Ignore
     @Test
     public void testCheckUIElementsDescription() {
 
@@ -164,4 +163,3 @@ public class DashboardTest extends BaseTest {
         Assert.assertTrue(newItemPage.isOkButtonEnabled());
     }
 }
-

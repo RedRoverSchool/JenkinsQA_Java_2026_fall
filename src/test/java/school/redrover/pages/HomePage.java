@@ -8,6 +8,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 public class HomePage extends BasePage {
 
@@ -19,8 +20,6 @@ public class HomePage extends BasePage {
     private WebElement dashboardDescriptionButton;
     @FindBy(css = "a[href='newJob']")
     private WebElement createJobButton;
-
-
     @FindBy(xpath = "//a[.//span[text()='New Item']]")
     private WebElement newItemButton;
     @FindBy(css = ".jenkins-table__link > span:first-child")
@@ -55,7 +54,6 @@ public class HomePage extends BasePage {
     private WebElement darkThemeButton;
     @FindBy(css = "a[href='/manage']")
     private WebElement manageButton;
-
 
     public HomePage(WebDriver driver) {
         super(driver);
