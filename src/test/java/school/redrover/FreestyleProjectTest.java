@@ -1,4 +1,5 @@
 package school.redrover;
+
 import org.openqa.selenium.JavascriptExecutor;
 import org.testng.annotations.Ignore;
 import school.redrover.common.BaseTest;
@@ -19,7 +20,7 @@ public class FreestyleProjectTest extends BaseTest {
     private static final String DESK_ADD_TEXT = "A new text for description";
     private static final String DESK_EDIT_TEXT = "I edited the text";
     private static final String OLD_TEXT = "This is old text";
-@Ignore
+    private static final String PROJECT_SCM_NAME = "MyFreestyleProjectSCM";
 
     @Test
     public void testCreate() {
@@ -89,7 +90,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(configPage.getScheduleValidationMessage().contains("Would last have run at"));
         Assert.assertTrue(configPage.getScheduleWarningMessage().contains("Spread load evenly by using"));
     }
-@Ignore
+
     @Test(dependsOnMethods = "testCreate")
     public void testAddPostBuildAction() {
         getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("#job_" + ITEM_NAME + " a"))).click();
@@ -111,7 +112,7 @@ public class FreestyleProjectTest extends BaseTest {
                 )).isDisplayed()
         );
     }
-@Ignore
+
     @Test(dependsOnMethods = "testCreate")
     public void testDisableProject() {
 
@@ -126,7 +127,6 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(actualText.contains(disableText));
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testDisableProject")
     public void testEnableProject() {
         StatusPage statusPage = new HomePage(getDriver())
@@ -138,7 +138,6 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(statusPage.isWarningGone());
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testNewItemCopyFrom() {
         String projectName = new HomePage(getDriver())
@@ -151,7 +150,6 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertEquals(projectName, "Copied");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testEnvironmentAvailable() {
         new HomePage(getDriver())
@@ -165,6 +163,7 @@ public class FreestyleProjectTest extends BaseTest {
                 actualName,
                 "Environment");
     }
+
     @Test
     public void testFieldDescription() {
         FreestyleConfigurationPage descriptionField = new HomePage(getDriver())
@@ -231,30 +230,25 @@ public class FreestyleProjectTest extends BaseTest {
 
         Assert.assertEquals(statusPage.getDescriptionText(), DESK_EDIT_TEXT, "Текст не изменился");
     }
-@Ignore
+
     @Test
     public void testScmSectionIsPresent() {
-        getDriver().findElement(By.className("content-block__link")).click();
-        getDriver().findElement(By.id("name")).sendKeys("MyFreestyleProjectSCM");
-        getDriver().findElement(By.xpath("//span[text()='Freestyle project']")).click();
-        getDriver().findElement(By.id("ok-button")).click();
+        FreestyleConfigurationPage page = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(PROJECT_SCM_NAME)
+                .selectFreestyleAndClickOK();
 
-        Assert.assertTrue(
-                getDriver().findElement(
-                        By.xpath("//div[contains(text(), 'Source Code Management')]")
-                ).isDisplayed()
-        );
+        Assert.assertTrue(page.isScmSectionDisplayed(), "Секция Source Code Management не отображается");
     }
 
-    @Ignore
     @Test
     public void testUserCanSelectScmType() {
-        getDriver().findElement(By.className("content-block__link")).click();
-        getDriver().findElement(By.id("name")).sendKeys("MyFreestyleProjectSCM");
-        getDriver().findElement(By.xpath("//span[text()='Freestyle project']")).click();
-        getDriver().findElement(By.id("ok-button")).click();
-        getDriver().findElement(By.xpath("//label[text()='Git']")).click();
+        FreestyleConfigurationPage page = new HomePage(getDriver())
+                .clickNewItem()
+                .inputProjectName(PROJECT_SCM_NAME)
+                .selectFreestyleAndClickOK()
+                .selectScmType("Git");
 
-        Assert.assertTrue(getDriver().findElement(By.id("radio-block-1")).isSelected());
+        Assert.assertTrue(page.isScmTypeSelected("Git"));
     }
 }

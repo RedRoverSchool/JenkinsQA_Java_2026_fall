@@ -10,7 +10,7 @@ public class CopiedProjectConfigurationPage extends BasePage {
     public CopiedProjectConfigurationPage(WebDriver driver) {super(driver);}
 
     public StatusPage saveCopiedProject(){
-        getDriver().findElement(By.name("Submit")).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(By.name("Submit"))).click();
         getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.className("page-headline")));
         return new StatusPage(getDriver());
     }
