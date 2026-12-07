@@ -11,10 +11,14 @@ import school.redrover.pages.common.BasePage;
 
 public class HomePage extends BasePage {
 
-    public HomePage(WebDriver driver) {
-        super(driver);
-    }
-
+    @FindBy(className = "jenkins_ver")
+    private WebElement jenkinsVersion;
+    @FindBy(id = "description-content")
+    private WebElement dashboardDescriptionText;
+    @FindBy(id = "description-link")
+    private WebElement dashboardDescriptionButton;
+    @FindBy(css = "a[href='newJob']")
+    private WebElement createJobButton;
     @FindBy(xpath = "//a[.//span[text()='New Item']]")
     private WebElement newItemButton;
     @FindBy(css = ".jenkins-table__link > span:first-child")
@@ -39,24 +43,20 @@ public class HomePage extends BasePage {
     private WebElement okButton;
     @FindBy(xpath = "//a[@href='/view/all/builds']")
     private WebElement buildsHistoryButton;
-    @FindBy(id = "description-link")
-    private WebElement addDescriptionButton;
     @FindBy(css = "a.jenkins-dropdown__item[href*='/appearance']")
     private WebElement appearanceButton;
     @FindBy(xpath = "//h1")
     private WebElement title;
-    @FindBy(className = "jenkins_ver")
-    private WebElement jenkinsVersionButton;
-    @FindBy(id = "description-content")
-    private WebElement descriptionContent;
     @FindBy(css = ".tm-account-theme-picker-select")
     private WebElement themePickerButton;
     @FindBy(xpath = "//*[normalize-space(text())='Dark']")
     private WebElement darkThemeButton;
     @FindBy(css = "a[href='/manage']")
     private WebElement manageButton;
-    @FindBy(css = "a[href='newJob']")
-    private WebElement createJobButton;
+
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
 
     public NewItemPage clickNewItem() {
         getWait2().until(ExpectedConditions.elementToBeClickable(newItemButton)).click();
@@ -121,20 +121,19 @@ public class HomePage extends BasePage {
     }
 
     public String getJenkinsVersion() {
-        return jenkinsVersionButton.getText();
+        return jenkinsVersion.getText();
     }
 
     public String getDashboardDescriptionText() {
-        return descriptionContent.getText();
+        return dashboardDescriptionText.getText();
     }
 
     public String getDashboardDescriptionButtonText() {
-        return addDescriptionButton.getText();
+        return dashboardDescriptionButton.getText();
     }
 
     public DescriptionDialog openDescriptionDialog() {
-        addDescriptionButton.click();
-
+        dashboardDescriptionButton.click();
         return new DescriptionDialog(getDriver()).waitUntilOpened();
     }
 

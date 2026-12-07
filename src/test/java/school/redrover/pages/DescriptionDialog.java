@@ -1,71 +1,83 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import school.redrover.pages.common.BaseModel;
+import school.redrover.pages.common.BasePage;
 
-public class DescriptionDialog extends BaseModel {
+public class DescriptionDialog extends BasePage {
+
+    @FindBy(className = "jenkins-dialog__title")
+    private WebElement title;
+    @FindBy(id = "description-textarea")
+    private WebElement textArea;
+    @FindBy(css = ".textarea-preview-container")
+    private WebElement previewContainer;
+    @FindBy(css = ".textarea-show-preview")
+    private WebElement showPreviewLink;
+    @FindBy(css = ".textarea-hide-preview")
+    private WebElement hidePreviewLink;
+    @FindBy(css = ".textarea-preview")
+    private WebElement previewBlock;
+    @FindBy(css = "button[data-id='cancel']")
+    private WebElement cancelButton;
+    @FindBy(css = "button[data-id='ok']")
+    private WebElement saveButton;
 
     public DescriptionDialog(WebDriver driver) {
         super(driver);
     }
 
     public DescriptionDialog waitUntilOpened() {
-        getWait2().until(
-            ExpectedConditions.visibilityOfElementLocated(
-                By.className("jenkins-dialog__title")));
+        getWait5().until(ExpectedConditions.visibilityOf(title));
         return this;
     }
 
     public String getTitle() {
-        return getDriver().findElement(By.className("jenkins-dialog__title")).getText();
+        return title.getText();
     }
 
     public WebElement getTextArea() {
-        return getDriver().findElement(By.id("description-textarea"));
+        return textArea;
     }
 
     public WebElement getPreviewContainer() {
-        return getDriver().findElement(By.cssSelector(".textarea-preview-container"));
+        return previewContainer;
     }
 
     public WebElement getShowPreviewLink() {
-        return getDriver().findElement(By.cssSelector(".textarea-show-preview"));
+        return showPreviewLink;
     }
 
     public WebElement getHidePreviewLink() {
-        return getDriver().findElement(By.cssSelector(".textarea-hide-preview"));
+        return hidePreviewLink;
     }
 
     public WebElement getPreviewBlock() {
-        return getDriver().findElement(By.cssSelector(".textarea-preview"));
+        return previewBlock;
     }
 
     public WebElement getCancelButton() {
-        return getDriver().findElement(By.cssSelector("button[data-id='cancel']"));
+        return cancelButton;
     }
 
     public WebElement getSaveButton() {
-        return getDriver().findElement(By.cssSelector("button[data-id='ok']"));
+        return saveButton;
     }
 
     public DescriptionDialog clear() {
-        getTextArea().clear();
-
+        textArea.clear();
         return this;
     }
 
     public DescriptionDialog setText(String text) {
-        getTextArea().sendKeys(text);
-
+        textArea.sendKeys(text);
         return this;
     }
 
     public HomePage clickSave() {
-        getSaveButton().click();
-
+        saveButton.click();
         return new HomePage(getDriver());
     }
 }

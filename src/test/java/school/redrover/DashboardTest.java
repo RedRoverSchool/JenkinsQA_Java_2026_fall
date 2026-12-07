@@ -1,9 +1,6 @@
 package school.redrover;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import school.redrover.common.BaseTest;
@@ -111,7 +108,6 @@ public class DashboardTest extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Ignore
     @Test
     public void testCheckUIElementsDescription() {
 
@@ -160,8 +156,8 @@ public class DashboardTest extends BaseTest {
     @Test
     public void testCreateJobButton() {
         NewItemPage newItemPage = new HomePage(getDriver())
-                .clickCreateJobButton()
-                .enterNameAndSelectProjectType();
+            .clickCreateJobButton()
+            .enterNameAndSelectProjectType();
 
         Assert.assertTrue(newItemPage.isOkButtonEnabled());
     }
