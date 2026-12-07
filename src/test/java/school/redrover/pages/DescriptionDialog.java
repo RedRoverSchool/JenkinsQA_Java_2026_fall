@@ -3,43 +3,34 @@ package school.redrover.pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import school.redrover.pages.common.BaseModel;
+import school.redrover.pages.common.BasePage;
 
-public class DescriptionDialog extends BaseModel {
+public class DescriptionDialog extends BasePage {
 
     @FindBy(className = "jenkins-dialog__title")
     private WebElement title;
-
     @FindBy(id = "description-textarea")
     private WebElement textArea;
-
     @FindBy(css = ".textarea-preview-container")
     private WebElement previewContainer;
-
     @FindBy(css = ".textarea-show-preview")
     private WebElement showPreviewLink;
-
     @FindBy(css = ".textarea-hide-preview")
     private WebElement hidePreviewLink;
-
     @FindBy(css = ".textarea-preview")
     private WebElement previewBlock;
-
     @FindBy(css = "button[data-id='cancel']")
     private WebElement cancelButton;
-
     @FindBy(css = "button[data-id='ok']")
     private WebElement saveButton;
 
     public DescriptionDialog(WebDriver driver) {
         super(driver);
-        PageFactory.initElements(driver, this);
     }
 
     public DescriptionDialog waitUntilOpened() {
-        getWait2().until(ExpectedConditions.visibilityOf(title));
+        getWait5().until(ExpectedConditions.visibilityOf(title));
         return this;
     }
 
