@@ -6,7 +6,7 @@ import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
 import school.redrover.pages.LoginPage;
 
-public class SignOutTest extends BaseTest {
+public class ProfileSignOutTest extends BaseTest {
 
     @Test
     public void testSignOutRedirectsToLoginPage() {

@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 public class FreestyleConfigurationPage extends BasePage {
     private final By descriptionField = By.name("description");
@@ -28,6 +29,7 @@ public class FreestyleConfigurationPage extends BasePage {
 
     public StatusPage clickSaveButton() {
         getWait10().until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("description-link")));
 
         return new StatusPage(getDriver());
     }

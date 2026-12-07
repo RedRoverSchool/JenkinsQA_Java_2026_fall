@@ -3,7 +3,10 @@ package school.redrover.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,8 +16,17 @@ public class UsersPage extends BasePage {
         super(driver);
     }
 
+    @FindBy(css = ".jenkins-button--primary")
+    private WebElement createUser;
+    @FindBy(css = "#people tbody tr")
+    private List<WebElement> listOfUsers;
+    @FindBy(css = "#breadcrumbs > li")
+    private WebElement firstBreadcrumb;
+    @FindBy(className = "jenkins-app-bar__subtitle")
+    private WebElement usersCount;
+
     public CreateUserPage clickCreateUser() {
-        getDriver().findElement(By.className("jenkins-button--primary")).click();
+        getWait5().until(ExpectedConditions.visibilityOf(createUser)).click();
         return new CreateUserPage(getDriver());
     }
 
@@ -26,7 +38,7 @@ public class UsersPage extends BasePage {
     }
 
     public List<String> getUserList() {
-        List<WebElement> rows = getDriver().findElements(By.cssSelector("#people tbody tr"));
+        List<WebElement> rows = listOfUsers;
         List<String> userList = new ArrayList<>();
 
         for(WebElement row : rows) {
@@ -37,7 +49,7 @@ public class UsersPage extends BasePage {
     }
 
     public String getFirstBreadcrumbText() {
-        return getDriver().findElement(By.cssSelector("#breadcrumbs > li")).getText();
+        return firstBreadcrumb.getText();
     }
 
     public UserProfilePage openUser(String username) {
@@ -46,10 +58,11 @@ public class UsersPage extends BasePage {
     }
 
     public int getUsersCount() {
-        return Integer.parseInt(getDriver().findElement(By.className("jenkins-app-bar__subtitle")).getText());
+        return Integer.parseInt(usersCount.getText());
     }
 
     public boolean isUserPresent(String username) {
         return !getDriver().findElements(By.cssSelector("#people a[href='user/" + username + "/']")).isEmpty();
     }
+
 }

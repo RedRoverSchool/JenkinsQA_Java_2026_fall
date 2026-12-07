@@ -7,7 +7,7 @@ import school.redrover.pages.HomePage;
 import school.redrover.pages.UserProfilePage;
 import school.redrover.pages.UsersPage;
 
-public class ManageUsersTest extends BaseTest {
+public class ManageJenkinsUsersTest extends BaseTest {
 
     private static final String USERNAME = "jsmith";
     private static final String PASSWORD = "unique#!1IDoF3";

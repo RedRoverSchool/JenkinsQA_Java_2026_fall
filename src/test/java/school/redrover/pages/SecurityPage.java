@@ -1,36 +1,50 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SecurityPage extends BasePage {
 
+    @FindBy(className = "jenkins-app-bar__content")
+    private WebElement titleName;
+    @FindBy(xpath = "//div[contains(text(),'Security Realm')]/..//select")
+    private WebElement securityRealmDropdownMenu;
+    @FindBy(name = "_.disableRememberMe")
+    private WebElement disableRememberMeCheckbox;
+    @FindBy(css = ".jenkins-submit-button")
+    private WebElement securityRealmSaveButon;
+    @FindBy(css = "input[name='_.allowAnonymousRead']")
+    private WebElement anonymousReadAccessCheckbox;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]")
+    private WebElement keepMeSignedInQuestionMark;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')]")
+    private WebElement helpAreaDisplayBlock;
+
     public SecurityPage(WebDriver driver) {
         super(driver);
     }
 
     public String getTitleText() {
-        return getDriver().findElement(By.className("jenkins-app-bar__content")).getText();
+        return titleName.getText();
     }
 
     public String getSelectSecurityRealm() {
-        WebElement realmDropdown = getDriver().findElement(By.xpath("//div[contains(text(),'Security Realm')]/..//select"));
-        Select selectRealm = new Select(realmDropdown);
-        String actualDefault = selectRealm.getFirstSelectedOption().getText();
+        Select selectRealm = new Select(securityRealmDropdownMenu);
 
-        return actualDefault;
+        return selectRealm.getFirstSelectedOption().getText();
     }
 
     public List<String> getSecurityRealmOptions() {
-        WebElement realmDropdown = getDriver().findElement(By.xpath("//div[contains(text(),'Security Realm')]/..//select"));
-        Select selectRealm = new Select(realmDropdown);
+        Select selectRealm = new Select(securityRealmDropdownMenu);
         List<WebElement> optionsRealm = selectRealm.getOptions();
         List<String> actualOptions = new ArrayList<>();
         for (WebElement option : optionsRealm) {
@@ -40,14 +54,14 @@ public class SecurityPage extends BasePage {
     }
 
     public SecurityPage checkDisableRememberMe() {
-        if (!getDriver().findElement(By.name("_.disableRememberMe")).isSelected()) {
-            getDriver().findElement(By.name("_.disableRememberMe")).sendKeys(Keys.SPACE);
+        if (!disableRememberMeCheckbox.isSelected()) {
+            disableRememberMeCheckbox.sendKeys(Keys.SPACE);
         }
         return this;
     }
 
     public ManageJenkinsPage clickSave() {
-        WebElement saveButton = getDriver().findElement(By.cssSelector(".jenkins-submit-button"));
+        WebElement saveButton = securityRealmSaveButon;
         saveButton.click();
         getWait10().until(ExpectedConditions.stalenessOf(saveButton));
 
@@ -56,8 +70,7 @@ public class SecurityPage extends BasePage {
 
     public WebElement getAuthorizationCheckbox() {
         return getWait10()
-                .until(ExpectedConditions.visibilityOfElementLocated(
-                        By.cssSelector("input[name='_.allowAnonymousRead']")));
+                .until(ExpectedConditions.visibilityOf(anonymousReadAccessCheckbox));
 
     }
 
@@ -70,13 +83,13 @@ public class SecurityPage extends BasePage {
         return this;
     }
 
-    public SecurityPage uncheckAuthorizationCheckbox() {
-        WebElement authorizationCheckbox = this.getAuthorizationCheckbox();
-        if (authorizationCheckbox.isSelected()) {
-            //authorizationCheckbox.clear();
-            authorizationCheckbox.sendKeys(Keys.SPACE);
-        }
-        return this;
+    public QuestionMarkContentComponent getQuestionMarkContent() {
+        WebElement questionMarkContentText = getWait2().until(ExpectedConditions.visibilityOf(helpAreaDisplayBlock));
+        return new QuestionMarkContentComponent(getDriver(), questionMarkContentText);
     }
 
+    public SecurityPage clickQuestionMarkButton() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(keepMeSignedInQuestionMark)).click();
+        return this;
+    }
 }
