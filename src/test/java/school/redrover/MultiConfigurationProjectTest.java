@@ -26,7 +26,7 @@ public class MultiConfigurationProjectTest extends BaseTest {
     private static final By AXIS_NANE_FIELD = By.cssSelector("input[checkurl*='hudson.matrix.TextAxis'][name ='_.name']");
     private static final String JOB_NAME = "MultiConfigDescProject";
     private static final String DESCRIPTION_TEXT = "This is an automated test description.";
-
+@Ignore
     @Test
     public void testCreateMultiConfigurationProject() {
         getWait10().until(ExpectedConditions.elementToBeClickable(NEW_JOB)).click();

@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class ConfigurationMatrixTest extends BaseTest {
+public class MultiConfigurationProjectConfigurationMatrixTest extends BaseTest {
 
   private static final By BUTTON_CREATE_ITEM = By.cssSelector("#tasks a[href='/view/all/newJob']");
   private static final By ITEM_NAME_FIELD = By.cssSelector(".jenkins-form-item.add-item-name input");

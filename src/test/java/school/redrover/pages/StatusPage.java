@@ -3,6 +3,7 @@ package school.redrover.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
 
 public class StatusPage extends BasePage {
     private final By mainHeading = By.xpath("//h1");
@@ -83,9 +84,8 @@ public class StatusPage extends BasePage {
     }
 
     public StatusPage clickBuildNow() {
-        getDriver().findElement(
-                By.cssSelector("a[href$='/build?delay=0sec']")
-        ).click();
+        getWait5().until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("a[href$='/build?delay=0sec']"))).click();
 
         return this;
     }

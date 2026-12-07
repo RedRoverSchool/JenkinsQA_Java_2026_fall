@@ -12,7 +12,7 @@ import school.redrover.pages.HomePage;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SearchSettingsFieldTest extends BaseTest {
+public class ManageJenkinsSearchSettingsTest extends BaseTest {
 
     private static final By SEARCH_SETTINGS_FIELD = By.id("settings-search-bar");
     private static final By SEARCH_SUGGESTIONS = By.cssSelector(".jenkins-search__results-container .jenkins-dropdown__item");
