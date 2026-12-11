@@ -29,41 +29,21 @@ public class PipelineConfigurationPage extends BasePage {
     private WebElement displayNameInput;
     @FindBy(xpath = "//input[@name='quiet_period']/ancestor::div[contains(@class,'jenkins-form-item')]/descendant::div[@class='error']")
     private WebElement quietPeriodErrorMessage;
+    @FindBy(xpath = "//span[normalize-space()='Advanced']/ancestor::button")
+    private WebElement leftSideBarAdvanced;
+    @FindBy(xpath = "//span[normalize-space()='Pipeline']/ancestor::button")
+    private WebElement leftSideBarPipeline;
+    @FindBy(css = "a[aria-label='Help for feature: Display Name'] > span")
+    private WebElement questionMarkDisplayName;
+    @FindBy(css = "a[aria-label='Help for feature: Quiet period'] > span")
+    private WebElement questionMarkQuietPeriod;
+    @FindBy(xpath = "//a[@aria-label='Help for feature: Display Name']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help'][not(p[@class='jenkins-spinner'])]")
+    private WebElement questionMarkDisplayNameContent;
+    @FindBy(xpath = "//a[@aria-label='Help for feature: Quiet period']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help'][not(p[@class='jenkins-spinner'])]")
+    private WebElement questionMarkQuietPeriodContent;
 
     public PipelineConfigurationPage(WebDriver driver) {
         super(driver);
-    }
-
-    public enum LeftSideSection {
-        GENERAL("General"),
-        TRIGGERS("Triggers"),
-        PIPELINE("Pipeline"),
-        ADVANCED("Advanced");
-
-        private final String sectionName;
-
-        LeftSideSection(String sectionName) {
-            this.sectionName = sectionName;
-        }
-
-        public String getSectionName() {
-            return sectionName;
-        }
-    }
-
-    public enum QuestionMarkIcon {
-        DISPLAY_NAME("Display Name"),
-        QUIET_PERIOD("Quiet period");
-
-        private final String featureName;
-
-        QuestionMarkIcon(String featureName) {
-            this.featureName = featureName;
-        }
-
-        public String getFeatureName() {
-            return this.featureName;
-        }
     }
 
     public PipelineConfigurationPage addDescription(String description) {
@@ -111,8 +91,14 @@ public class PipelineConfigurationPage extends BasePage {
         return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='notification-bar']/span"))).getText();
     }
 
-    public PipelineConfigurationPage clickOnLeftSideSection(LeftSideSection section) {
-        getWait5().until(ExpectedConditions.elementToBeClickable(leftSideSectionButton(section))).click();
+    public PipelineConfigurationPage clickOnLeftSideBarAdvanced() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(leftSideBarAdvanced)).click();
+
+        return this;
+    }
+
+    public PipelineConfigurationPage clickOnLeftSideBarPipeline() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(leftSideBarPipeline)).click();
 
         return this;
     }
@@ -124,8 +110,15 @@ public class PipelineConfigurationPage extends BasePage {
         return this;
     }
 
-    public PipelineConfigurationPage clickOnQuestionMarkIcon(QuestionMarkIcon featureName) {
-        getWait2().until(ExpectedConditions.elementToBeClickable(questionMarkIcon(featureName))).click();
+    public PipelineConfigurationPage clickOnQuestionMarkIconDisplayName() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(questionMarkDisplayName)).click();
+
+        return this;
+    }
+
+    public PipelineConfigurationPage clickOnQuestionMarkIconQuietPeriod() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(questionMarkQuietPeriod)).click();
+
         return this;
     }
 
@@ -155,17 +148,17 @@ public class PipelineConfigurationPage extends BasePage {
         return getWait2().until(ExpectedConditions.visibilityOf(quietPeriodErrorMessage)).getText();
     }
 
-    // todo: refactoring
-    private By questionMarkContent(PipelineConfigurationPage.QuestionMarkIcon featureName) {
-        return By.xpath("//a[@aria-label='Help for feature: %s']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help']"
-                .formatted(featureName.getFeatureName()));
+    public QuestionMarkContentComponent getAdvancedQuestionMarkDisplayNameContent() {
+        WebElement help = getWait2().until(
+                ExpectedConditions.visibilityOf(questionMarkDisplayNameContent));
+
+        return new QuestionMarkContentComponent(help);
     }
 
-    public QuestionMarkContentComponent getQuestionMarkContent(QuestionMarkIcon featureName) {
-        WebElement help = getWait2().until(
-                ExpectedConditions.visibilityOfElementLocated(questionMarkContent(featureName)));
+    public QuestionMarkContentComponent getAdvancedQuestionMarkQuietPeriodContent() {
+        WebElement help = getWait2().until(ExpectedConditions.visibilityOf(questionMarkQuietPeriodContent));
 
-        return new QuestionMarkContentComponent(getDriver(), help);
+        return new QuestionMarkContentComponent(help);
     }
 
     public By getTriggerBlock(String triggerName) {
@@ -205,16 +198,6 @@ public class PipelineConfigurationPage extends BasePage {
                 ExpectedConditions.visibilityOfElementLocated(getTriggerBlock(triggerName)));
 
         return block.findElement(By.xpath(".//input[@type='checkbox']")).isSelected();
-    }
-
-    private static By leftSideSectionButton(LeftSideSection section) {
-        return By.xpath("//span[normalize-space()='%s']/ancestor::button"
-                .formatted(section.getSectionName()));
-    }
-
-    private static By questionMarkIcon(QuestionMarkIcon featureName) {
-        return By.cssSelector("a[aria-label='Help for feature: %s'] > span"
-                .formatted(featureName.getFeatureName()));
     }
 }
 
