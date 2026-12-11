@@ -43,7 +43,7 @@ public class ManageJenkinsSecurityTest extends BaseTest {
                 .getQuestionMarkContent()
                 .getText();
 
-        Assert.assertTrue(helpText.contains("Select this option to remove"), "Это:" +helpText );
+        Assert.assertTrue(helpText.contains("Select this option to remove"));
     }
 
     @Test
