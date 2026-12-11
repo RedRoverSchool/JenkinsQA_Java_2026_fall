@@ -26,7 +26,7 @@ public class SecurityPage extends BasePage {
     private WebElement anonymousReadAccessCheckbox;
     @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]")
     private WebElement keepMeSignedInQuestionMark;
-    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')]")
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')][not(p[@class='jenkins-spinner'])]")
     private WebElement helpAreaDisplayBlock;
 
     public SecurityPage(WebDriver driver) {
@@ -85,7 +85,7 @@ public class SecurityPage extends BasePage {
 
     public QuestionMarkContentComponent getQuestionMarkContent() {
         WebElement questionMarkContentText = getWait2().until(ExpectedConditions.visibilityOf(helpAreaDisplayBlock));
-        return new QuestionMarkContentComponent(getDriver(), questionMarkContentText);
+        return new QuestionMarkContentComponent(questionMarkContentText);
     }
 
     public SecurityPage clickQuestionMarkButton() {
