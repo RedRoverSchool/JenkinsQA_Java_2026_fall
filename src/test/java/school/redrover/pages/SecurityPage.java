@@ -1,5 +1,6 @@
 package school.redrover.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -57,13 +58,12 @@ public class SecurityPage extends BasePage {
         if (!disableRememberMeCheckbox.isSelected()) {
             disableRememberMeCheckbox.sendKeys(Keys.SPACE);
         }
-        return this;
+       return this;
     }
 
     public ManageJenkinsPage clickSave() {
         WebElement saveButton = securityRealmSaveButon;
         saveButton.click();
-        getWait10().until(ExpectedConditions.stalenessOf(saveButton));
 
         return new ManageJenkinsPage(getDriver());
     }

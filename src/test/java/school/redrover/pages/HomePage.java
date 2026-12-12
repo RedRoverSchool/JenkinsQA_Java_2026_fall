@@ -8,6 +8,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.MenuJenkinsUserComponent;
 
 public class HomePage extends BasePage {
 
@@ -76,6 +77,10 @@ public class HomePage extends BasePage {
         getWait5().until(ExpectedConditions.visibilityOf(usernameField));
 
         return new LoginPage(getDriver());
+    }
+
+    public MenuJenkinsUserComponent clickUserAvatar() {
+        return new MenuJenkinsUserComponent(getDriver(), userAvatar);
     }
 
     public HomePage openJobsDropDownMenu() {
