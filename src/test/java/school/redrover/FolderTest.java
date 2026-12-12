@@ -71,7 +71,6 @@ public class FolderTest extends BaseTest {
         Assert.assertTrue(actualDescriptionElement.isDisplayed(), "Описание не отобразилось на странице!");
     }
 
-    @Ignore
     @Test(dependsOnMethods = "createFolder")
     public void testApplyChanges() {
         FolderConfigurationPage configPage = new HomePage(getDriver())
@@ -87,6 +86,19 @@ public class FolderTest extends BaseTest {
                 "User should remain on the folder configuration page");
         Assert.assertFalse(configPage.isRecursiveCheckboxSelected(),
                 "Recursive checkbox should not be selected");
+    }
+
+    @Test(dependsOnMethods = "testApplyChanges")
+    public void testAddAnotherHealthMetric() {
+        String newHealthMetric = new HomePage(getDriver())
+                .openFolder(FOLDER_NAME)
+                .openConfigure()
+                .openHealthMetricsSection()
+                .clickAddMetricButton()
+                .selectChildItemWithGivenName()
+                .getTextChildItemWithGivenName();
+
+        Assert.assertTrue(newHealthMetric.contains("Child item with the given name"), newHealthMetric);
     }
 
     @Test
