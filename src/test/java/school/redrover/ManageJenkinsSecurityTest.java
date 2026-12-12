@@ -28,7 +28,8 @@ public class ManageJenkinsSecurityTest extends BaseTest {
                 .checkDisableRememberMe()
                 .clickSave()
                 .gotoHomePage()
-                .clickSignOut()
+                .clickUserAvatar()
+                .signOut()
                 .isRememberMeCheckboxDisplayed();
 
         Assert.assertFalse(isCheckboxDisplayed);

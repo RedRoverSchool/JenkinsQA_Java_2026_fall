@@ -1,5 +1,6 @@
 package school.redrover.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -28,6 +29,8 @@ public class SecurityPage extends BasePage {
     private WebElement keepMeSignedInQuestionMark;
     @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')][not(p[@class='jenkins-spinner'])]")
     private WebElement helpAreaDisplayBlock;
+    @FindBy(css = "a[href='configureSecurity']")
+    private WebElement securityMenuOption;
 
     public SecurityPage(WebDriver driver) {
         super(driver);
@@ -57,13 +60,13 @@ public class SecurityPage extends BasePage {
         if (!disableRememberMeCheckbox.isSelected()) {
             disableRememberMeCheckbox.sendKeys(Keys.SPACE);
         }
-        return this;
+       return this;
     }
 
     public ManageJenkinsPage clickSave() {
         WebElement saveButton = securityRealmSaveButon;
         saveButton.click();
-        getWait10().until(ExpectedConditions.stalenessOf(saveButton));
+        getWait5().until(ExpectedConditions.visibilityOf(securityMenuOption));
 
         return new ManageJenkinsPage(getDriver());
     }
