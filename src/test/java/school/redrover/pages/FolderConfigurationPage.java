@@ -4,6 +4,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import school.redrover.pages.common.BasePage;
+
+import java.util.Collections;
+import java.util.List;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
@@ -14,9 +18,12 @@ public class FolderConfigurationPage extends BasePage {
     private final By healthMetricsButton = By.cssSelector("button.advanced-button");
     private final By addMetricButton = By.cssSelector("button.jenkins-button.hetero-list-add");
     private final By childItemWithWorstHealth = By.xpath("//button[normalize-space()='Child item with worst health']");
+    private final By childItemWithGivenName = By.xpath("//button[normalize-space()='Child item with the given name']");
+    private final By textOfChildItemWithGivenName = By.xpath("//a[contains(@helpurl, 'childName')]/ancestor::div[@name='healthMetrics']");
     private final By recursiveLabel = By.cssSelector("label.attach-previous");
     private final By applyButton = By.cssSelector("button.jenkins-button.apply-button");
     private final By recursiveCheckbox = By.cssSelector("input[name='_.recursive']");
+    private final By childNameInputField = By.cssSelector("input[name='_.childName']");
 
     public FolderConfigurationPage(WebDriver driver) {
         super(driver);
@@ -50,7 +57,13 @@ public class FolderConfigurationPage extends BasePage {
 
     public FolderConfigurationPage selectChildItemWithWorstHealth() {
         getWait5().until(elementToBeClickable(childItemWithWorstHealth)).click();
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(recursiveCheckbox));
+        return this;
+    }
 
+    public FolderConfigurationPage selectChildItemWithGivenName() {
+        getWait5().until(elementToBeClickable(childItemWithGivenName)).click();
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(childNameInputField));
         return this;
     }
 
@@ -82,5 +95,9 @@ public class FolderConfigurationPage extends BasePage {
         getDriver().findElement(By.name("_.description")).sendKeys(description);
 
         return this;
+    }
+
+    public String getTextChildItemWithGivenName() {
+        return getDriver().findElement(textOfChildItemWithGivenName).getText().trim();
     }
 }

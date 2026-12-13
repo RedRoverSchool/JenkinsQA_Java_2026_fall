@@ -105,4 +105,8 @@ public class PluginsPage extends BasePage{
             return false;
         }
     }
+import school.redrover.pages.common.BasePage;
+
+public class PluginsPage extends BasePage {
+    public PluginsPage(WebDriver driver) {super(driver);}
 }

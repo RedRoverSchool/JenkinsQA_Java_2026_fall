@@ -89,7 +89,7 @@ public class PipelineProjectTest extends BaseTest {
         List<String> scriptLines = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.PIPELINE)
+                .clickOnLeftSideBarPipeline()
                 .selectHelloWorldScriptFromSample()
                 .getTextFromScript();
 

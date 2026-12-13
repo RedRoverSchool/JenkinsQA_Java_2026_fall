@@ -6,6 +6,7 @@ import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
 import school.redrover.pages.PipelineConfigurationPage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 public class PipelineConfigurationAdvancedTest extends BaseTest {
     private static final String PIPELINE_NAME = "Pipeline_testing";
@@ -28,10 +29,11 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
                 .clickNewItem()
                 .inputProjectName(PIPELINE_NAME)
                 .selectPipelineAndClickOk()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
-                .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD)
-                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.QUIET_PERIOD).text();
+                .clickOnQuestionMarkIconQuietPeriod()
+                .getAdvancedQuestionMarkQuietPeriodContent()
+                .getText();
 
         Assert.assertEquals(questionMarkContent, TEXT_UNDER_QUESTION_MARK);
     }
@@ -63,7 +65,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         String displayNameOnPage = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setDisplayName(displayName)
                 .clickSaveButton()
@@ -88,7 +90,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         String error = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(value)
                 .getQuietPeriodError();
@@ -113,7 +115,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         String input = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(invalidValue)
                 .getQuietPeriod();
@@ -123,16 +125,16 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
 
     @Test(dependsOnMethods = "testQuietPeriodLettersAndSymbolsCanNotBeEntered")
     public void testDisplayNameShowsTextUnderQuestionMark() {
-        PipelineConfigurationPage.QuestionMarkContent questionMarkContent = new HomePage(getDriver())
+        QuestionMarkContentComponent questionMarkContent = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
-                .clickOnQuestionMarkIcon(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME)
-                .getQuestionMarkContent(PipelineConfigurationPage.QuestionMarkIcon.DISPLAY_NAME);
+                .clickOnQuestionMarkIconDisplayName()
+                .getAdvancedQuestionMarkDisplayNameContent();
 
-        Assert.assertEquals(questionMarkContent.text(), TEXT_UNDER_DISPLAY_NAME);
-        Assert.assertTrue(questionMarkContent.hasLinkContaining(DISPLAY_NAME_QUESTION_MARK_LINK));
+        Assert.assertEquals(questionMarkContent.getText(), TEXT_UNDER_DISPLAY_NAME);
+        Assert.assertTrue(questionMarkContent.getLinks().stream().anyMatch(l -> l.contains(DISPLAY_NAME_QUESTION_MARK_LINK)));
     }
 
     @Test(dependsOnMethods = "testDisplayNameShowsTextUnderQuestionMark")
@@ -140,12 +142,12 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
         String getQuietPeriodSeconds = new HomePage(getDriver())
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(QP_POSITIVE)
                 .clickSaveButton()
                 .openConfigurationPage()
-                .clickOnLeftSideSection(PipelineConfigurationPage.LeftSideSection.ADVANCED)
+                .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .getQuietPeriod();
 

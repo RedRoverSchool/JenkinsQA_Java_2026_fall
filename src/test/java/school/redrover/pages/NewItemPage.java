@@ -4,6 +4,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import school.redrover.pages.common.BasePage;
 
 import java.time.Duration;
 
@@ -131,7 +132,10 @@ public class NewItemPage extends BasePage {
     }
 
     public CopiedProjectConfigurationPage selectCopyFromAndInputNameAndClickOK(String projectName){
-        duplicateExistingItem.click();
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", duplicateExistingItem);
+
+        getWait2().until(ExpectedConditions.elementToBeClickable(duplicateExistingItem)).click();
         copyNewItemFromField.sendKeys(projectName);
         okButton.click();
 

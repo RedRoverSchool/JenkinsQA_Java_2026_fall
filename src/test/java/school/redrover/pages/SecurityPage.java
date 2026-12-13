@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.QuestionMarkContentComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +25,12 @@ public class SecurityPage extends BasePage {
     private WebElement securityRealmSaveButon;
     @FindBy(css = "input[name='_.allowAnonymousRead']")
     private WebElement anonymousReadAccessCheckbox;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]")
+    private WebElement keepMeSignedInQuestionMark;
+    @FindBy(xpath = "//a[contains(@helpurl, 'disableRememberMe')]/ancestor::div[contains(@class, 'help-sibling')]/following-sibling::div[contains(@class, 'help')][not(p[@class='jenkins-spinner'])]")
+    private WebElement helpAreaDisplayBlock;
+    @FindBy(css = "a[href='configureSecurity']")
+    private WebElement securityMenuOption;
 
     public SecurityPage(WebDriver driver) {
         super(driver);
@@ -52,13 +60,13 @@ public class SecurityPage extends BasePage {
         if (!disableRememberMeCheckbox.isSelected()) {
             disableRememberMeCheckbox.sendKeys(Keys.SPACE);
         }
-        return this;
+       return this;
     }
 
     public ManageJenkinsPage clickSave() {
         WebElement saveButton = securityRealmSaveButon;
         saveButton.click();
-        getWait10().until(ExpectedConditions.stalenessOf(saveButton));
+        getWait5().until(ExpectedConditions.visibilityOf(securityMenuOption));
 
         return new ManageJenkinsPage(getDriver());
     }
@@ -78,4 +86,13 @@ public class SecurityPage extends BasePage {
         return this;
     }
 
+    public QuestionMarkContentComponent getQuestionMarkContent() {
+        WebElement questionMarkContentText = getWait2().until(ExpectedConditions.visibilityOf(helpAreaDisplayBlock));
+        return new QuestionMarkContentComponent(questionMarkContentText);
+    }
+
+    public SecurityPage clickQuestionMarkButton() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(keepMeSignedInQuestionMark)).click();
+        return this;
+    }
 }
