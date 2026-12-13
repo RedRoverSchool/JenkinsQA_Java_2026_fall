@@ -9,7 +9,7 @@ import school.redrover.pages.common.BasePage;
 
 public class OrganizationFolderConfigurationPage extends BasePage {
 
-    private final By sidePanel = By.id("side-panel");
+    private final By descriptionTextID = By.id("view-message");
 
     @FindBy(tagName = "textarea")
     private WebElement descriptionField;
@@ -43,7 +43,7 @@ public class OrganizationFolderConfigurationPage extends BasePage {
     public OrganizationFolderPage clickSaveButton() {
         submitButton.click();
 
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(sidePanel));
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(descriptionTextID));
 
         return new OrganizationFolderPage(getDriver());
     }
