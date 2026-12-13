@@ -18,6 +18,18 @@ public class PipelineConfigurationTest extends BaseTest {
     private static final By SAVE_BUTTON = By.name("Submit");
     private static final By ENABLE_BUTTON = By.id("enable-project");
 
+    public void createPipeline() {
+        getDriver().findElement(NEW_ITEM_ICON).click();
+        getDriver().findElement(ITEM_NAME_FIELD).sendKeys("my test pipeline");
+        getDriver().findElement(JOB_ITEM_PIPELINE).click();
+        getDriver().findElement(SUBMIT_BUTTON).click();
+    }
+
+    public void disableProject(){
+        getDriver().findElement(DISABLE_PROJECT_BUTTON).click();
+        getDriver().findElement(SAVE_BUTTON).click();
+    }
+
     @Ignore
     @Test
     public void testDisableProject(){
@@ -79,16 +91,6 @@ public class PipelineConfigurationTest extends BaseTest {
         );
     }
 
-    public void createPipeline() {
-        getDriver().findElement(NEW_ITEM_ICON).click();
-        getDriver().findElement(ITEM_NAME_FIELD).sendKeys("my test pipeline");
-        getDriver().findElement(JOB_ITEM_PIPELINE).click();
-        getDriver().findElement(SUBMIT_BUTTON).click();
-    }
 
-    public void disableProject(){
-        getDriver().findElement(DISABLE_PROJECT_BUTTON).click();
-        getDriver().findElement(SAVE_BUTTON).click();
-    }
 
 }
