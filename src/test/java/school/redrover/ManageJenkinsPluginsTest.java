@@ -1,72 +1,42 @@
 package school.redrover;
 
-import org.openqa.selenium.By;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.WebElement;
-import java.util.List;
+import school.redrover.pages.PluginsPage;
 
 public class ManageJenkinsPluginsTest extends BaseTest {
 
-    private void openPluginsPage() {
-        getDriver().findElement(By.id("root-action-ManageJenkinsAction")).click();
-        getWait2().until(ExpectedConditions.urlContains("/manage/"));
-        getDriver().findElement(By.cssSelector("a[href*='pluginManager']")).click();
-        getWait2().until(ExpectedConditions.urlContains("/manage/pluginManager/"));
+    private static final String PLUGIN_SEARCH_QUERY = "Git";
+    private static final String GIT_CLIENT_PLUGIN_ID = "git-client";
+    private static final String PLUGIN_DOCUMENTATION_URL = "https://plugins.jenkins.io/";
+
+    @Test
+    public void testOpenPluginsSection() {
+        PluginsPage pluginsPage = new PluginsPage(getDriver())
+                .openPluginManagerPage();
+
+        Assert.assertTrue(pluginsPage.isPluginManagerPageOpened());
+        Assert.assertEquals(pluginsPage.getPageTitle(), "Plugins");
     }
 
-    @Ignore
     @Test
-    public void OpenPluginsSection() {
-        openPluginsPage();
+    public void testOpenPluginDocumentation() {
+        PluginsPage pluginsPage = new PluginsPage(getDriver())
+                .openPluginManagerPage()
+                .clickFirstPluginDocumentationLink();
 
-        WebElement pluginsHeader = getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h1, h2")));
-
-        Assert.assertTrue(pluginsHeader.isDisplayed());
+        Assert.assertTrue(
+                pluginsPage.getCurrentUrl().startsWith(PLUGIN_DOCUMENTATION_URL));
     }
 
-    @Ignore
     @Test
-    public void OpenPluginDoc() {
-        openPluginsPage();
+    public void testSearchPlugin() {
+        PluginsPage pluginsPage = new PluginsPage(getDriver())
+                .openPluginManagerPage()
+                .searchPlugin(PLUGIN_SEARCH_QUERY);
 
-        List<WebElement> pluginDocumentationLinks = getWait2().until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(
-                        By.cssSelector("a[href*='https://plugins.jenkins.io/']")
-                )
-        );
-
-        WebElement firstPluginLink = pluginDocumentationLinks.get(0);
-        String expectedUrlPart = "plugins.jenkins.io";
-        String originalWindow = getDriver().getWindowHandle();
-        firstPluginLink.click();
-        getWait2().until(ExpectedConditions.numberOfWindowsToBe(2));
-        String documentationWindow = null;
-
-        for (String windowHandle : getDriver().getWindowHandles()) {
-            if (!windowHandle.equals(originalWindow)) {
-                documentationWindow = windowHandle;
-                break;
-            }
-        }
-
-        getDriver().switchTo().window(documentationWindow);
-        getWait2().until(ExpectedConditions.urlContains(expectedUrlPart));
-
-        Assert.assertTrue(getDriver().getCurrentUrl().contains("https://plugins.jenkins.io/"));
-    }
-
-    @Ignore
-    @Test
-    public void SearchField() {
-        openPluginsPage();
-        getDriver().findElement(By.id("filter-box")).sendKeys("Git");
-        By pluginLinkLocator = By.cssSelector("a[href='https://plugins.jenkins.io/git-client']");
-        WebElement searchField = getWait2().until(ExpectedConditions.visibilityOfElementLocated(pluginLinkLocator));
-
-        Assert.assertTrue(searchField.isDisplayed());
+        Assert.assertTrue(
+                pluginsPage.isPluginSearchResultDisplayed(GIT_CLIENT_PLUGIN_ID));
     }
 }
