@@ -32,7 +32,7 @@ public class OrganizationFolderTest extends BaseTest {
                 .addDisplayName(DISPLAY_NAME)
                 .clickSaveButton();
 
-        Assert.assertEquals(organizationFolderPage.getDisplayNameText(), DISPLAY_NAME);
         Assert.assertEquals(organizationFolderPage.getDescriptionText(), DESCRIPTION);
+        Assert.assertEquals(organizationFolderPage.getDisplayNameText(), DISPLAY_NAME);
     }
 }
