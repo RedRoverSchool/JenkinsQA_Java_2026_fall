@@ -6,18 +6,17 @@ import org.openqa.selenium.support.FindBy;
 import school.redrover.pages.common.BasePage;
 
 public class OrganizationFolderPage extends BasePage {
-    public OrganizationFolderPage(WebDriver driver) {
-        super(driver);
-    }
 
     @FindBy(xpath = "//span[text()='Configure']/ancestor::a")
     private WebElement sidePanelConfigureLink;
-
     @FindBy(xpath = "//div[@class='jenkins-app-bar']//h1")
     private WebElement displayNameText;
-
     @FindBy(id = "view-message")
     private WebElement descriptionText;
+
+    public OrganizationFolderPage(WebDriver driver) {
+        super(driver);
+    }
 
     public OrganizationFolderConfigurationPage openConfigure() {
         sidePanelConfigureLink.click();
