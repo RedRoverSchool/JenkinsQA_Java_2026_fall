@@ -3,34 +3,33 @@ package school.redrover.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.HealthMetricsComponent;
 
-import java.util.Collections;
-import java.util.List;
-
+import static org.openqa.selenium.support.ui.ExpectedConditions.attributeToBe;
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
 public class FolderConfigurationPage extends BasePage {
 
-    private final By displayNameField = By.name("_.displayNameOrNull");
-    private final By saveButton = By.name("Submit");
-    private final By healthMetricsButton = By.cssSelector("button.advanced-button");
-    private final By addMetricButton = By.cssSelector("button.jenkins-button.hetero-list-add");
-    private final By childItemWithWorstHealth = By.xpath("//button[normalize-space()='Child item with worst health']");
-    private final By childItemWithGivenName = By.xpath("//button[normalize-space()='Child item with the given name']");
-    private final By textOfChildItemWithGivenName = By.xpath("//a[contains(@helpurl, 'childName')]/ancestor::div[@name='healthMetrics']");
-    private final By recursiveLabel = By.cssSelector("label.attach-previous");
-    private final By applyButton = By.cssSelector("button.jenkins-button.apply-button");
-    private final By recursiveCheckbox = By.cssSelector("input[name='_.recursive']");
-    private final By childNameInputField = By.cssSelector("input[name='_.childName']");
+    @FindBy(name = "_.displayNameOrNull")
+    private WebElement displayNameField;
+    @FindBy(name = "Submit")
+    private WebElement saveButton;
+    @FindBy(css = "button.advanced-button")
+    private WebElement healthMetricsButton;
+    @FindBy(css = "button.jenkins-button.apply-button")
+    private WebElement applyButton;
+    @FindBy(css = "input[name='_.recursive']")
+    private WebElement recursiveCheckbox;
 
     public FolderConfigurationPage(WebDriver driver) {
         super(driver);
     }
 
     public FolderConfigurationPage setDisplayName(String displayName) {
-        getDriver().findElement(displayNameField).sendKeys(displayName);
+        displayNameField.sendKeys(displayName);
 
         return this;
     }
@@ -43,48 +42,35 @@ public class FolderConfigurationPage extends BasePage {
         return new FolderPage(getDriver());
     }
 
-    public FolderConfigurationPage openHealthMetricsSection() {
-        getWait5().until(elementToBeClickable(healthMetricsButton)).click();
+    public HealthMetricsComponent openHealthMetricsSection() {
 
-        return this;
+        if (!isHealthMetricsExpanded()) {
+            getWait5().until(elementToBeClickable(healthMetricsButton)).click();
+            getWait5().until(attributeToBe(healthMetricsButton, "data-expanded", "true"));
+        }
+
+        return new HealthMetricsComponent(healthMetricsButton, getDriver());
     }
 
-    public FolderConfigurationPage clickAddMetricButton() {
-        getWait5().until(elementToBeClickable(addMetricButton)).click();
-
-        return this;
+    private boolean isHealthMetricsExpanded() {
+        return "true".equals(healthMetricsButton.getDomAttribute("data-expanded"));
     }
-
-    public FolderConfigurationPage selectChildItemWithWorstHealth() {
-        getWait5().until(elementToBeClickable(childItemWithWorstHealth)).click();
-        getWait5().until(ExpectedConditions.visibilityOfElementLocated(recursiveCheckbox));
-        return this;
-    }
-
-    public FolderConfigurationPage selectChildItemWithGivenName() {
-        getWait5().until(elementToBeClickable(childItemWithGivenName)).click();
-        getWait5().until(ExpectedConditions.visibilityOfElementLocated(childNameInputField));
-        return this;
-    }
-
-    public FolderConfigurationPage clickRecursiveCheckbox() {
-        getDriver().findElement(recursiveLabel).click();
-
-        return this;
-    }
-
-    public FolderConfigurationPage clickApplyButton() {
-        getWait5().until(elementToBeClickable(applyButton)).click();
-
-        return this;
-    }
+//    public HealthMetricsComponent openHealthMetricsSection() {
+//        if(getDriver().findElement(By.xpath("//button[@data-expanded='true']")).isDisplayed())
+//        {
+//            return new HealthMetricsComponent(healthMetricsButton, getDriver());
+//        }
+//        getWait5().until(elementToBeClickable(healthMetricsButton)).click();
+//
+//        return new HealthMetricsComponent(healthMetricsButton, getDriver());
+//    }
 
     public boolean isConfigurationPageOpened() {
         return getWait5().until(ExpectedConditions.urlMatches(".*/configure/?$"));
     }
 
     public boolean isRecursiveCheckboxSelected() {
-        return getDriver().findElement(recursiveCheckbox).isSelected();
+        return recursiveCheckbox.isSelected();
     }
 
     public String getHealth() {
@@ -97,7 +83,9 @@ public class FolderConfigurationPage extends BasePage {
         return this;
     }
 
-    public String getTextChildItemWithGivenName() {
-        return getDriver().findElement(textOfChildItemWithGivenName).getText().trim();
+    public FolderConfigurationPage clickApplyButton() {
+        applyButton.click();
+
+        return this;
     }
 }

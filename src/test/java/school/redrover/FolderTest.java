@@ -11,6 +11,7 @@ import school.redrover.pages.FolderConfigurationPage;
 import school.redrover.pages.HomePage;
 
 import javax.swing.*;
+import java.util.List;
 
 public class FolderTest extends BaseTest {
 
@@ -96,9 +97,36 @@ public class FolderTest extends BaseTest {
                 .openHealthMetricsSection()
                 .clickAddMetricButton()
                 .selectChildItemWithGivenName()
+                .clickApplyButton()
+                .openHealthMetricsSection()
                 .getTextChildItemWithGivenName();
 
         Assert.assertTrue(newHealthMetric.contains("Child item with the given name"), newHealthMetric);
+    }
+
+    @Test(dependsOnMethods = "testAddAnotherHealthMetric")
+    public void testGetHealthMetricsOrder() {
+        List<String> originalListOfHealthMetrics = new HomePage(getDriver())
+                .openFolder(FOLDER_NAME)
+                .openConfigure()
+                .openHealthMetricsSection()
+                .getHealthMetricsNames();
+
+        Assert.assertTrue(originalListOfHealthMetrics.get(0).contains("Child item with the given name"));
+        Assert.assertTrue(originalListOfHealthMetrics.get(1).contains("Child item with worst health"));
+    }
+
+    @Test(dependsOnMethods = "testAddAnotherHealthMetric")
+    public void testReorderHealthMetricsTest() {
+        List<String> reorderedListOfHealthMetrics = new HomePage(getDriver())
+                .openFolder(FOLDER_NAME)
+                .openConfigure()
+                .openHealthMetricsSection()
+                .reorderHealthMetrics()
+                .getHealthMetricsNames();
+
+       Assert.assertTrue(reorderedListOfHealthMetrics.get(0).contains("Child item with worst health"));
+       Assert.assertTrue(reorderedListOfHealthMetrics.get(1).contains("Child item with the given name"));
     }
 
     @Test
