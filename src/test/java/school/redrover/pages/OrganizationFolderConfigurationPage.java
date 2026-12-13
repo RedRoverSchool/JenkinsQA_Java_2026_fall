@@ -9,18 +9,18 @@ import school.redrover.pages.common.BasePage;
 
 public class OrganizationFolderConfigurationPage extends BasePage {
 
-    public OrganizationFolderConfigurationPage(WebDriver driver) {
-        super(driver);
-    }
+    private final By sidePanel = By.id("side-panel");
 
     @FindBy(tagName = "textarea")
     private WebElement descriptionField;
-
     @FindBy(xpath = "//div[text()='Display Name']/following-sibling::div/input")
     private WebElement displayNameField;
-
     @FindBy(xpath = "//button[@name='Submit']")
     private WebElement submitButton;
+
+    public OrganizationFolderConfigurationPage(WebDriver driver) {
+        super(driver);
+    }
 
     public OrganizationFolderConfigurationPage addDescription(String description) {
         descriptionField.clear();
@@ -43,7 +43,7 @@ public class OrganizationFolderConfigurationPage extends BasePage {
     public OrganizationFolderPage clickSaveButton() {
         submitButton.click();
 
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(By.id("side-panel")));
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(sidePanel));
 
         return new OrganizationFolderPage(getDriver());
     }
