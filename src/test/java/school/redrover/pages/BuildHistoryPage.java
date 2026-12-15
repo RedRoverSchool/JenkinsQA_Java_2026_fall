@@ -7,9 +7,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
+import school.redrover.pages.components.BuildRowComponent;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class BuildHistoryPage extends BasePage {
 
@@ -23,12 +25,12 @@ public class BuildHistoryPage extends BasePage {
     private WebElement downloadConsoleLink;
     @FindBy(css = "#main-panel > div > div.jenkins-app-bar__controls > span > button")
     private WebElement copyConsoleButton;
-    @FindBy(css = "a.jenkins-table__link > span")
-    private List<WebElement> buildLinks;
     @FindBy(className = "jenkins-dropdown")
     private WebElement dropDownOfBuild;
     @FindBy(css = "a.jenkins-dropdown__item[href*='confirmDelete']")
     private WebElement deleteBuild;
+    @FindBy(css = "tr:has(a.jenkins-table__link > span)")
+    private List<WebElement> buildRows;
 
     public BuildHistoryPage(WebDriver driver) {
         super(driver);
@@ -56,46 +58,53 @@ public class BuildHistoryPage extends BasePage {
     }
 
     public BuildHistoryPage waitForBuildsToComplete() {
-        By completedBuildIcons = By.cssSelector(
-                "svg[aria-label='success'], svg[aria-label='failure']"
-        );
-
         getWait10()
                 .pollingEvery(Duration.ofSeconds(2))
                 .until(driver -> {
                     driver.navigate().refresh();
 
-                    int totalBuilds = buildLinks.size();
-                    int completedBuilds = driver.findElements(completedBuildIcons).size();
-
-                    return totalBuilds > 0 && totalBuilds == completedBuilds;
+                    return !buildRows.isEmpty()
+                            && buildRows.stream()
+                            .map(row -> new BuildRowComponent(driver, row))
+                            .allMatch(BuildRowComponent::isCompleted);
                 });
 
         return this;
     }
 
-    public List<WebElement> getBuildInfoByName(String projectName) {
-        By rowLocator = By.xpath(
-                "//tr[.//a[contains(@class, 'jenkins-table__link')]"
-                        + "/span[normalize-space(.)='" + projectName + "']]"
-        );
+    public BuildRowComponent getBuildByName(String projectName) {
+        return buildRows.stream()
+                .map(row -> new BuildRowComponent(getDriver(), row))
+                .filter(build -> build.getJobName().equals(projectName))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Build not found: " + projectName
+                ));
+    }
 
-        WebElement row = getWait10().until(
-                ExpectedConditions.visibilityOfElementLocated(rowLocator)
-        );
+    public List<String> getBuildNames() {
+        return buildRows.stream()
+                .map(row -> new BuildRowComponent(getDriver(), row))
+                .map(BuildRowComponent::getJobName)
+                .toList();
+    }
 
-        return List.of(
-                row.findElement(By.cssSelector("a.jenkins-table__link > span")),
-                row.findElement(By.cssSelector(
-                        "svg[aria-label='success'], svg[aria-label='failure']")),
-                row.findElement(By.cssSelector("a.jenkins-badge")),
-                row.findElement(By.cssSelector("td[data*='T']")),
-                row.findElement(By.xpath(
-                        "./td[normalize-space(.)='stable' "
-                                + "or normalize-space(.)='broken since this build']"
-                )),
-                row.findElement(By.cssSelector("a[href$='/console']"))
-        );
+    public void clickSortHeader(String columnName) {
+        getWait10().until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//th[.//a[normalize-space(text())='"
+                                + columnName + "']]//a")
+                )
+        ).click();
+    }
+
+    public String getSortArrow(String columnName) {
+        return getWait10().until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//th[.//a[normalize-space(text())='"
+                                + columnName + "']]//span[@class='sortarrow']")
+                )
+        ).getText().trim();
     }
 
     public BuildHistoryPage openConsole() {

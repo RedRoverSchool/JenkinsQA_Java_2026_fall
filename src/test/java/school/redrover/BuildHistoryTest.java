@@ -1,14 +1,12 @@
 package school.redrover;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.BuildHistoryPage;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.components.BuildRowComponent;
 
 import java.util.List;
 
@@ -108,7 +106,7 @@ public class BuildHistoryTest extends BaseTest {
     @Test
     public void testBuildHistoryInformation() {
 
-        List<WebElement> buildInfoPipelineFirst = new HomePage(getDriver())
+        BuildRowComponent firstBuild = new HomePage(getDriver())
                 .clickNewItem()
                 .inputProjectName(SUCCESS_PIPELINE)
                 .selectPipelineAndClickOk()
@@ -117,88 +115,77 @@ public class BuildHistoryTest extends BaseTest {
                 .gotoHomePage()
                 .clickBuildsHistory()
                 .waitForBuildsToComplete()
-                .getBuildInfoByName(SUCCESS_PIPELINE);
+                .getBuildByName(SUCCESS_PIPELINE);
 
-        Assert.assertEquals(buildInfoPipelineFirst.get(0).getText(), SUCCESS_PIPELINE);
-        Assert.assertEquals(buildInfoPipelineFirst.get(2).getText(), "#1");
-        Assert.assertFalse(buildInfoPipelineFirst.get(3).getText().isBlank());
-        Assert.assertEquals(buildInfoPipelineFirst.get(4).getText(), "stable");
-        Assert.assertTrue(buildInfoPipelineFirst.get(5).isDisplayed());
+        Assert.assertEquals(firstBuild.getJobName(), SUCCESS_PIPELINE);
+        Assert.assertEquals(firstBuild.getBuildNumber(), "#1");
+        Assert.assertEquals(firstBuild.getStatusIcon(), "success");
+        Assert.assertFalse(firstBuild.getBuildTime().isBlank());
+        Assert.assertEquals(firstBuild.getStatus(), "stable");
+        Assert.assertTrue(firstBuild.isConsoleOutputDisplayed());
 
-        List<WebElement> buildInfoPipelineSecond = new HomePage(getDriver())
+        BuildHistoryPage buildHistoryPage = new HomePage(getDriver())
                 .clickNewItem()
                 .inputProjectName(FAIL_PIPELINE)
                 .selectPipelineAndClickOk()
                 .gotoHomePage()
                 .clickSceduleABuild(FAIL_PIPELINE)
                 .clickBuildsHistory()
-                .waitForBuildsToComplete()
-                .getBuildInfoByName(FAIL_PIPELINE);
+                .waitForBuildsToComplete();
 
-        Assert.assertEquals(buildInfoPipelineSecond.get(0).getText(), FAIL_PIPELINE);
-        Assert.assertEquals(buildInfoPipelineSecond.get(2).getText(), "#1");
-        Assert.assertFalse(buildInfoPipelineSecond.get(3).getText().isBlank());
-        Assert.assertEquals(buildInfoPipelineSecond.get(4).getText(), "broken since this build");
-        Assert.assertTrue(buildInfoPipelineSecond.get(5).isDisplayed());
+        BuildRowComponent secondBuild = buildHistoryPage
+                .getBuildByName(FAIL_PIPELINE);
 
-        assertBuildOrder(FAIL_PIPELINE, SUCCESS_PIPELINE);
+        Assert.assertEquals(secondBuild.getJobName(), FAIL_PIPELINE);
+        Assert.assertEquals(secondBuild.getBuildNumber(), "#1");
+        Assert.assertEquals(secondBuild.getStatusIcon(), "failure");
+        Assert.assertFalse(secondBuild.getBuildTime().isBlank());
+        Assert.assertEquals(secondBuild.getStatus(), "broken since this build");
+        Assert.assertTrue(secondBuild.isConsoleOutputDisplayed());
+
+        Assert.assertEquals(
+                buildHistoryPage.getBuildNames(),
+                List.of(FAIL_PIPELINE, SUCCESS_PIPELINE)
+        );
     }
 
     @Test(dependsOnMethods = "testBuildHistoryInformation")
     public void testSortBuildHistory() {
 
-        new HomePage(getDriver()).clickBuildsHistory();
+        BuildHistoryPage buildHistoryPage = new HomePage(getDriver())
+                .clickBuildsHistory();
 
-        assertSorting("Time Since", "↓", SUCCESS_PIPELINE, FAIL_PIPELINE);
-        assertSorting("Time Since", "↑", FAIL_PIPELINE, SUCCESS_PIPELINE);
+        assertSorting(buildHistoryPage, "Time Since", "↓",
+                SUCCESS_PIPELINE, FAIL_PIPELINE);
+        assertSorting(buildHistoryPage, "Time Since", "↑",
+                FAIL_PIPELINE, SUCCESS_PIPELINE);
 
-        assertSorting("S", "↑", SUCCESS_PIPELINE, FAIL_PIPELINE);
-        assertSorting("S", "↓", FAIL_PIPELINE, SUCCESS_PIPELINE);
+        assertSorting(buildHistoryPage, "S", "↑",
+                SUCCESS_PIPELINE, FAIL_PIPELINE);
+        assertSorting(buildHistoryPage, "S", "↓",
+                FAIL_PIPELINE, SUCCESS_PIPELINE);
 
-        assertSorting("Build", "↑", SUCCESS_PIPELINE, FAIL_PIPELINE);
-        assertSorting("Build", "↓", FAIL_PIPELINE, SUCCESS_PIPELINE);
+        assertSorting(buildHistoryPage, "Build", "↑",
+                SUCCESS_PIPELINE, FAIL_PIPELINE);
+        assertSorting(buildHistoryPage, "Build", "↓",
+                FAIL_PIPELINE, SUCCESS_PIPELINE);
 
-        assertSorting("Status", "↑", SUCCESS_PIPELINE, FAIL_PIPELINE);
-        assertSorting("Status", "↓", FAIL_PIPELINE, SUCCESS_PIPELINE);
-    }
-
-    private void clickSortHeader(String columnName) {
-        getWait10().until(
-                        ExpectedConditions.visibilityOfElementLocated((
-                                By.xpath("//th[.//a[normalize-space(text())='" + columnName + "']]//a"))))
-                .click();
-    }
-
-    private void assertSortArrow(String columnName, String expectedArrow) {
-        WebElement arrow =
-                getWait10().until(
-                        ExpectedConditions.visibilityOfElementLocated((
-                                By.xpath("//th[.//a[normalize-space(text())='" + columnName + "']]//span[@class='sortarrow']"))));
-
-        Assert.assertTrue(arrow.isDisplayed());
-        Assert.assertEquals(arrow.getText().trim(), expectedArrow);
-    }
-
-    private void assertBuildOrder(String firstBuild, String secondBuild) {
-        List<WebElement> builds = getDriver().findElements(
-                By.cssSelector("a.jenkins-table__link > span")
-        );
-
-        Assert.assertEquals(builds.size(), 2);
-        Assert.assertEquals(builds.get(0).getText(), firstBuild);
-        Assert.assertEquals(builds.get(1).getText(), secondBuild);
+        assertSorting(buildHistoryPage, "Status", "↑",
+                SUCCESS_PIPELINE, FAIL_PIPELINE);
+        assertSorting(buildHistoryPage, "Status", "↓",
+                FAIL_PIPELINE, SUCCESS_PIPELINE);
     }
 
     private void assertSorting(
+            BuildHistoryPage page,
             String columnName,
             String expectedArrow,
             String firstBuild,
             String secondBuild
     ) {
-        clickSortHeader(columnName);
-        assertSortArrow(columnName, expectedArrow);
-        assertBuildOrder(firstBuild, secondBuild);
+        page.clickSortHeader(columnName);
+
+        Assert.assertEquals(page.getSortArrow(columnName), expectedArrow);
+        Assert.assertEquals(page.getBuildNames(), List.of(firstBuild, secondBuild));
     }
-
-
 }
