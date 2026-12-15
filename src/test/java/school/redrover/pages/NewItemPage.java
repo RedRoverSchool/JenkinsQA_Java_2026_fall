@@ -3,10 +3,7 @@ package school.redrover.pages;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import school.redrover.pages.common.BasePage;
-
-import java.time.Duration;
 
 public class NewItemPage extends BasePage {
 
@@ -48,9 +45,8 @@ public class NewItemPage extends BasePage {
     }
 
     public NewItemPage inputProjectName(String projectName) {
-        new WebDriverWait(getDriver(), Duration.ofSeconds(10))
-                .until(ExpectedConditions.elementToBeClickable(nameField));
-
+        getWait10().until(ExpectedConditions.elementToBeClickable(nameField));
+        nameField.clear();
         nameField.sendKeys(projectName);
 
         return this;
@@ -113,7 +109,7 @@ public class NewItemPage extends BasePage {
     }
 
     public String getErrorMessageText() {
-        return getWait2().until(ExpectedConditions.visibilityOf(errorMessageText)).getText();
+        return getWait2().until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(errorMessageText))).getText();
     }
 
     public NewItemPage inputFolderName(String folderName) {
