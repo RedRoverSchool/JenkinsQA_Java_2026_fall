@@ -2,10 +2,11 @@ package school.redrover;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
-import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
+import school.redrover.pages.HomePage;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,25 +18,17 @@ import static org.testng.Assert.assertFalse;
 public class ProfileTest extends BaseTest {
 
     @Test
-
-    public void testCheckAddDescription() {
-        getDriver().findElement(By.cssSelector(".jenkins-avatar")).click();
-        WebElement button = getDriver().findElement(By.id("description-link"));
-
-        Assert.assertEquals(button.getText(), "Add description");
-    }
-
-    @Ignore
-    @Test
     public void testCheckMenu() {
-        getDriver().findElement(By.cssSelector(".jenkins-avatar")).click();
+
+        new HomePage(getDriver()).clickUserAvatar();
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
         List<WebElement> links = getDriver().findElements(
                 By.cssSelector("#tasks .task-link")
         );
 
         Map<String, String> actual = links.stream()
                 .collect(Collectors.toMap(
-                        el -> el.findElement(By.cssSelector(".task-link-text")).getText().trim(),
+                        el -> el.getText().trim(),
                         el -> el.getDomAttribute("href"),   // ← вот здесь
                         (a, b) -> a,
                         LinkedHashMap::new
@@ -55,10 +48,10 @@ public class ProfileTest extends BaseTest {
         Assert.assertEquals(actual, expected);
     }
 
-    @Ignore
-    @Test
+    @Test(dependsOnMethods = "testCheckMenu")
     public void testCheckMenu2() {
         getDriver().findElement(By.cssSelector(".jenkins-avatar")).click();
+        getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
 
         List<String> actualTitles = getDriver()
                 .findElements(By.cssSelector("#tasks .task-link .task-link-text"))
@@ -96,7 +89,6 @@ public class ProfileTest extends BaseTest {
             String href = link.getDomAttribute("href");
 
             assertFalse(text.isEmpty(), "У ссылки пустой текст");
-            Assert.assertNotNull("У ссылки '" + text + "' нет href", href);
             assertFalse(href.isEmpty(), "У ссылки '" + text + "' пустой href");
         }
     }

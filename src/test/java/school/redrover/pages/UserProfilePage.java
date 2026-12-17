@@ -22,6 +22,8 @@ public class UserProfilePage extends BasePage {
     private WebElement confirmationDialog;
     @FindBy(css = "button[data-id='ok']")
     private WebElement okButton;
+    @FindBy(xpath = "//div[contains(text(), 'Username:')]")
+    private WebElement usernameDescription;
 
     public String getUserIdText() {
         return userId.getText();
