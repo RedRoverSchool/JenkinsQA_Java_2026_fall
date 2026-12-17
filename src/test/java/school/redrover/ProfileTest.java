@@ -19,7 +19,7 @@ public class ProfileTest extends BaseTest {
     @Test
     public void testCheckMenu() {
 
-        getWait2().until(ExpectedConditions.elementToBeClickable(By.cssSelector(".jenkins-avatar"))).click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))).click();
         getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
         List<WebElement> links = getDriver().findElements(
                 By.cssSelector("#tasks .task-link")
