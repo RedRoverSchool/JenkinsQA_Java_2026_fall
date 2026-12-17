@@ -6,7 +6,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
-import school.redrover.pages.HomePage;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,7 +19,7 @@ public class ProfileTest extends BaseTest {
     @Test
     public void testCheckMenu() {
 
-        new HomePage(getDriver()).clickUserAvatar();
+        getDriver().findElement(By.cssSelector(".jenkins-avatar")).click();
         getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
         List<WebElement> links = getDriver().findElements(
                 By.cssSelector("#tasks .task-link")

@@ -82,7 +82,6 @@ public class HomePage extends BasePage {
     }
 
     public MenuJenkinsUserComponent clickUserAvatar() {
-        userAvatar.click();
         return new MenuJenkinsUserComponent(getDriver(), userAvatar);
     }
 
