@@ -21,7 +21,7 @@ public class ProfileTest extends BaseTest {
     public void testCheckMenu() {
 
         WebElement userAction = getWait2().until(
-                ExpectedConditions.elementToBeClickable(By.cssSelector(".jenkins-avatar"))
+                ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", userAction);
 
@@ -55,7 +55,7 @@ public class ProfileTest extends BaseTest {
     @Test(dependsOnMethods = "testCheckMenu")
     public void testCheckMenu2() {
         WebElement userAction = getWait2().until(
-                ExpectedConditions.elementToBeClickable(By.cssSelector(".jenkins-avatar"))
+                ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", userAction);
 
@@ -80,7 +80,7 @@ public class ProfileTest extends BaseTest {
     public void testTasksMenuExists() {
 
         WebElement userAction = getWait2().until(
-                ExpectedConditions.elementToBeClickable(By.cssSelector(".jenkins-avatar"))
+                ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))
         );
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", userAction);
 
