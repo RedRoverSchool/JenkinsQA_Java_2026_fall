@@ -1,7 +1,6 @@
 package school.redrover;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -22,13 +21,11 @@ public class ProfileTest extends BaseTest {
     public void testCheckMenu() {
 
         getWait10().until(ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction")));
-
         Actions actions = new Actions(getDriver());
         actions.moveToElement(getDriver().findElement(By.id("root-action-UserAction"))).perform();
-
         getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/user/admin']"))).click();
+        getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
 
-        getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
         List<WebElement> links = getDriver().findElements(
                 By.cssSelector("#tasks .task-link")
         );
@@ -57,12 +54,11 @@ public class ProfileTest extends BaseTest {
 
     @Test(dependsOnMethods = "testCheckMenu")
     public void testCheckMenu2() {
-        WebElement userAction = getWait2().until(
-                ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))
-        );
-        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", userAction);
-
-        getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
+        getWait10().until(ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction")));
+        Actions actions = new Actions(getDriver());
+        actions.moveToElement(getDriver().findElement(By.id("root-action-UserAction"))).perform();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/user/admin']"))).click();
+        getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
 
         List<String> actualTitles = getDriver()
                 .findElements(By.cssSelector("#tasks .task-link .task-link-text"))
@@ -82,10 +78,11 @@ public class ProfileTest extends BaseTest {
     @Test
     public void testTasksMenuExists() {
 
-        WebElement userAction = getWait2().until(
-                ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction"))
-        );
-        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", userAction);
+        getWait10().until(ExpectedConditions.elementToBeClickable(By.id("root-action-UserAction")));
+        Actions actions = new Actions(getDriver());
+        actions.moveToElement(getDriver().findElement(By.id("root-action-UserAction"))).perform();
+        getWait2().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@href='/user/admin']"))).click();
+        getWait2().until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(), 'Username:')]")));
 
         List<WebElement> menu = getDriver().findElements(By.id("tasks"));
         assertFalse(menu.isEmpty(), "Блок #tasks не найден на странице");
