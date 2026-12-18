@@ -56,6 +56,8 @@ public class HomePage extends BasePage {
     private WebElement manageButton;
     @FindBy(css = "a[href='configureSecurity']")
     private WebElement securityMenuOption;
+    @FindBy(css = "a[href^='/user/']")
+    private WebElement profileMenuItem;
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -210,5 +212,14 @@ public class HomePage extends BasePage {
         manageButton.click();
         getWait5().until(ExpectedConditions.visibilityOf(securityMenuOption));
         return new ManageJenkinsPage(getDriver());
+    }
+
+    public UserProfilePage openUserProfile() {
+        getWait10().until(ExpectedConditions.visibilityOf(userAvatar));
+
+        new Actions(getDriver()).moveToElement(userAvatar).perform();
+        getWait5().until(ExpectedConditions.elementToBeClickable(profileMenuItem)).click();
+
+        return new UserProfilePage(getDriver());
     }
 }
