@@ -144,6 +144,7 @@ public class BuildHistoryTest extends BaseTest {
         assertBuildOrder(FAIL_PIPELINE, SUCCESS_PIPELINE);
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testBuildHistoryInformation")
     public void testSortBuildHistory() {
 

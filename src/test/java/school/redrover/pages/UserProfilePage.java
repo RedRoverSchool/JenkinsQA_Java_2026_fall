@@ -7,6 +7,11 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 public class UserProfilePage extends BasePage {
     public UserProfilePage(WebDriver driver) {
         super(driver);
@@ -22,6 +27,10 @@ public class UserProfilePage extends BasePage {
     private WebElement confirmationDialog;
     @FindBy(css = "button[data-id='ok']")
     private WebElement okButton;
+    @FindBy(css = "#tasks .task-link .task-link-text")
+    private List<WebElement> menuLinkTexts;
+    @FindBy(xpath = "//div[contains(text(), 'Username:')]")
+    private WebElement usernameBlock;
 
     public String getUserIdText() {
         return userId.getText();
@@ -65,5 +74,15 @@ public class UserProfilePage extends BasePage {
         okButton.click();
         getWait5().until(ExpectedConditions.invisibilityOf(confirmationDialog));
         return new HomePage(getDriver());
+    }
+
+    public List<String> getMenuTitles() {
+        getWait2().until(ExpectedConditions.visibilityOf(usernameBlock));
+
+        return getWait5().until(ExpectedConditions.visibilityOfAllElements(
+                       menuLinkTexts))
+                .stream()
+                .map(el -> el.getText().trim())
+                .toList();
     }
 }
