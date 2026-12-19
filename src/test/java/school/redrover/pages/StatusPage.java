@@ -2,6 +2,8 @@ package school.redrover.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
 
@@ -13,6 +15,11 @@ public class StatusPage extends BasePage {
     private final By editDescriptionLink = By.id("description-link");
     private final By descriptionTextarea = By.id("description-textarea");
     private final By descriptionSaveButton = By.cssSelector("#bottom-sticker button.jenkins-button--primary");
+
+    @FindBy(xpath = "//a[@data-build-success='Build scheduled']")
+    private WebElement buildNowButton;
+    @FindBy(xpath = "//div[@id='jenkins-build-history']//a[@tooltip='Success']")
+    private WebElement circleLogoSuccessBuild;
 
     public StatusPage(WebDriver driver) {
         super(driver);
@@ -115,5 +122,10 @@ public class StatusPage extends BasePage {
         } catch (Exception e) {
             return true;
         }
+    }
+
+    public ConsoleOutputPage clickCircleLogoSuccessBuild() {
+        getWait10().until(ExpectedConditions.elementToBeClickable(circleLogoSuccessBuild)).click();
+        return new ConsoleOutputPage(getDriver()).waitForPageToLoad();
     }
 }
