@@ -1,7 +1,6 @@
 package school.redrover;
 
 import org.openqa.selenium.JavascriptExecutor;
-import org.testng.annotations.Ignore;
 import school.redrover.common.BaseTest;
 import org.openqa.selenium.By;
 import org.testng.Assert;
@@ -33,6 +32,19 @@ public class FreestyleProjectTest extends BaseTest {
                 .getFirstProjectName();
 
         Assert.assertEquals(projectName, ITEM_NAME);
+    }
+
+    @Test(dependsOnMethods = "testCreate")
+    public void testCreateBuild() {
+        String consoleOutputText = new HomePage(getDriver())
+                .goToProject(ITEM_NAME)
+                .openFreestyleConfigurationPage()
+                .clickSaveButton()
+                .clickBuildNow()
+                .clickCircleLogoSuccessBuild()
+                .getConsoleOutputText();
+
+        Assert.assertTrue(consoleOutputText.contains("Finished: SUCCESS"));
     }
 
     @Test
@@ -251,4 +263,5 @@ public class FreestyleProjectTest extends BaseTest {
 
         Assert.assertTrue(page.isScmTypeSelected("Git"));
     }
+
 }
