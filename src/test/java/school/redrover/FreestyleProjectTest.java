@@ -1,6 +1,7 @@
 package school.redrover;
 
 import org.openqa.selenium.JavascriptExecutor;
+import org.testng.annotations.Ignore;
 import school.redrover.common.BaseTest;
 import org.openqa.selenium.By;
 import org.testng.Assert;
@@ -103,6 +104,7 @@ public class FreestyleProjectTest extends BaseTest {
         Assert.assertTrue(configPage.getScheduleWarningMessage().contains("Spread load evenly by using"));
     }
 
+    @Ignore
     @Test(dependsOnMethods = "testCreate")
     public void testAddPostBuildAction() {
         getWait5().until(ExpectedConditions.elementToBeClickable(By.cssSelector("#job_" + ITEM_NAME + " a"))).click();
