@@ -10,6 +10,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
 import school.redrover.pages.components.MenuJenkinsUserComponent;
 
+import java.util.List;
+
 public class HomePage extends BasePage {
 
     @FindBy(className = "jenkins_ver")
@@ -24,6 +26,8 @@ public class HomePage extends BasePage {
     private WebElement newItemButton;
     @FindBy(css = ".jenkins-table__link > span:first-child")
     private WebElement firstProjectInJobTable;
+    @FindBy(css = ".jenkins-table__link > span")
+    private List<WebElement> projectInJobTable;
     @FindBy(className = "jenkins-avatar")
     private WebElement userAvatar;
     @FindBy(css = "a[href='/logout']")
@@ -69,6 +73,10 @@ public class HomePage extends BasePage {
 
     public String getFirstProjectName() {
         return firstProjectInJobTable.getText();
+    }
+
+    public List<String> getProjectList() {
+        return projectInJobTable.stream().map(WebElement::getText).toList();
     }
 
     public LoginPage clickSignOut() {
