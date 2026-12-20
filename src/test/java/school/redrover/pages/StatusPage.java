@@ -116,4 +116,22 @@ public class StatusPage extends BasePage {
             return true;
         }
     }
+
+    public boolean isEnableButtonDisplayed() {
+        return getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.id("enable-project"))).isDisplayed();
+    }
+
+    public String getDisabledMessageText() {
+        return getDriver().findElement(By.cssSelector("form[method='post']")).getText();
+    }
+
+    public StatusPage clickEnableButton() {
+        getDriver().findElement(By.name("Submit")).click();
+
+        return this;
+    }
+
+    public boolean isTaskBuildNowDisplayed() {
+        return getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.linkText("Build Now"))).isDisplayed();
+    }
 }

@@ -211,4 +211,8 @@ public class HomePage extends BasePage {
         getWait5().until(ExpectedConditions.visibilityOf(securityMenuOption));
         return new ManageJenkinsPage(getDriver());
     }
+
+    public boolean isItemDisabled() {
+        return getDriver().findElement(By.className("disabledJob")).isDisplayed();
+    }
 }
