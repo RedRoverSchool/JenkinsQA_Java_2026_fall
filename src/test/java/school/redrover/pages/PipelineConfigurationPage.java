@@ -41,6 +41,8 @@ public class PipelineConfigurationPage extends BasePage {
     private WebElement questionMarkDisplayNameContent;
     @FindBy(xpath = "//a[@aria-label='Help for feature: Quiet period']/ancestor::div[contains(@class, 'jenkins-form-item')]//div[@class='help'][not(p[@class='jenkins-spinner'])]")
     private WebElement questionMarkQuietPeriodContent;
+    @FindBy (css = "label[data-title='Disabled']")
+    private WebElement disableProjectButton;
 
     public PipelineConfigurationPage(WebDriver driver) {
         super(driver);
@@ -198,6 +200,13 @@ public class PipelineConfigurationPage extends BasePage {
                 ExpectedConditions.visibilityOfElementLocated(getTriggerBlock(triggerName)));
 
         return block.findElement(By.xpath(".//input[@type='checkbox']")).isSelected();
+    }
+
+    public PipelineConfigurationPage clickDisableButton() {
+        getWait2().until(ExpectedConditions.elementToBeClickable(disableProjectButton))
+                .click();
+
+        return this;
     }
 }
 
