@@ -64,7 +64,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     public void testDisplayNameSetUp(String displayName, String expectedDisplayName) {
         String displayNameOnPage = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setDisplayName(displayName)
@@ -89,7 +89,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     public void testQuietPeriodRejectsNegativeAndNonIntegerValues(String value, String expectedError) {
         String error = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(value)
@@ -114,7 +114,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     public void testQuietPeriodLettersAndSymbolsCanNotBeEntered(String invalidValue, String inputExpected) {
         String input = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(invalidValue)
@@ -127,7 +127,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     public void testDisplayNameShowsTextUnderQuestionMark() {
         QuestionMarkContentComponent questionMarkContent = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .clickOnQuestionMarkIconDisplayName()
@@ -141,7 +141,7 @@ public class PipelineConfigurationAdvancedTest extends BaseTest {
     public void testQuietPeriodAcceptsPositiveValue() {
         String getQuietPeriodSeconds = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarAdvanced()
                 .openAdvancedDropdown()
                 .setQuietPeriod(QP_POSITIVE)
