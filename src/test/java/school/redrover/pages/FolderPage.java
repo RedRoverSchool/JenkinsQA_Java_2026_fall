@@ -3,10 +3,14 @@ package school.redrover.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import school.redrover.pages.common.BasePage;
 
 public class FolderPage extends BasePage {
+
+    @FindBy(xpath = "//a[contains(@href, '/confirm-rename')]")
+    private WebElement renameButton;
 
     public FolderPage(WebDriver driver) {
         super(driver);
@@ -45,5 +49,11 @@ public class FolderPage extends BasePage {
 
     public String getDescription() {
         return getDriver().findElement(By.id("view-message")).getText();
+    }
+
+    public RenamePage clickRenameInSidePanel() {
+        getWait5().until(ExpectedConditions.elementToBeClickable(renameButton)).click();
+
+        return new RenamePage(getDriver());
     }
 }

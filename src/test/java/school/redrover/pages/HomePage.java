@@ -11,6 +11,7 @@ import school.redrover.pages.common.BasePage;
 import school.redrover.pages.components.MenuJenkinsUserComponent;
 
 import java.util.List;
+import java.util.function.Function;
 
 public class HomePage extends BasePage {
 
@@ -107,10 +108,10 @@ public class HomePage extends BasePage {
         return new RenamePage(getDriver());
     }
 
-    public PipelineConfigurationPage clickConfigureInDropDownMenu() {
+    public <T extends BasePage> T clickConfigureInDropDownMenu(Function<WebDriver, T> pageFunction) {
         getWait2().until(ExpectedConditions.elementToBeClickable(configureJobButton)).click();
 
-        return new PipelineConfigurationPage(getDriver());
+        return pageFunction.apply(getDriver());
     }
 
     public HomePage deleteJobFromDropDownMenu() {
