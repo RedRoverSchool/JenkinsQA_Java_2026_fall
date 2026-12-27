@@ -6,6 +6,7 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.PipelineConfigurationPage;
 
 import java.util.Arrays;
 import java.util.List;
@@ -61,7 +62,7 @@ public class PipelineProjectTest extends BaseTest {
 
         String notificationText = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .addDescription(DESCRIPTION)
                 .clickApplyButton()
                 .getNotificationText();
@@ -74,7 +75,7 @@ public class PipelineProjectTest extends BaseTest {
 
         String newTestDescription = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickSaveButton()
                 .getDescription();
 
@@ -86,7 +87,7 @@ public class PipelineProjectTest extends BaseTest {
 
         List<String> scriptLines = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
                 .clickOnLeftSideBarPipeline()
                 .selectHelloWorldScriptFromSample()
                 .getTextFromScript();

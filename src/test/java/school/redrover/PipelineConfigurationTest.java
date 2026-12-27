@@ -3,6 +3,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
+import school.redrover.pages.PipelineConfigurationPage;
 import school.redrover.pages.StatusPage;
 
 public class PipelineConfigurationTest extends BaseTest {
@@ -57,8 +58,9 @@ public class PipelineConfigurationTest extends BaseTest {
                 .clickSaveButton()
                 .goToHomePage()
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu()
-                .clickDisableButton().clickSaveButton();
+                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
+                .clickDisableButton()
+                .clickSaveButton();
 
         Assert.assertTrue(statusPage.isTaskBuildNowDisplayed(),"Ссылка 'Build Now' не отображается на странице!");
     }

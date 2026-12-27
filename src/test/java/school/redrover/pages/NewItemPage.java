@@ -101,7 +101,7 @@ public class NewItemPage extends BasePage {
 
     public FolderConfigurationPage selectFolderAndOpenConfiguration() {
         folderItem.click();
-        okButton.click();
+        getWait2().until(ExpectedConditions.elementToBeClickable(okButton)).click();
 
         getWait5().until(ExpectedConditions.urlContains("/configure"));
 
