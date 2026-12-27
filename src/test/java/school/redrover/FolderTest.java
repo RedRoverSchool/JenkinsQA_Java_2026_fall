@@ -37,8 +37,7 @@ public class FolderTest extends BaseTest {
                 .clickNewItem()
                 .selectPipeline();
 
-        Assert.assertFalse(
-                getDriver().findElement(By.cssSelector("#ok-button")).isEnabled());
+        Assert.assertFalse(getDriver().findElement(By.cssSelector("#ok-button")).isEnabled());
     }
 
     @Test
