@@ -49,7 +49,7 @@ public class FolderConfigurationPage extends BasePage {
             getWait5().until(attributeToBe(healthMetricsButton, "data-expanded", "true"));
         }
 
-        return new HealthMetricsComponent(healthMetricsButton, getDriver());
+        return new HealthMetricsComponent(getDriver());
     }
 
     private boolean isHealthMetricsExpanded() {

@@ -5,7 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import school.redrover.pages.FolderConfigurationPage;
 import school.redrover.pages.common.BaseComponent;
 import javax.swing.*;
@@ -15,20 +14,9 @@ import java.util.List;
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
 public class HealthMetricsComponent extends BaseComponent {
-    private WebDriverWait wait5;
-    private final WebDriver driver;
 
-    protected WebDriverWait getWait5() {
-        if (wait5 == null) {
-            wait5 = new WebDriverWait(driver, Duration.ofSeconds(5));
-        }
-
-        return wait5;
-    }
-
-    public HealthMetricsComponent(WebElement element, WebDriver driver) {
-        super(element);
-        this.driver = driver;
+    public HealthMetricsComponent(WebDriver driver) {
+        super(driver);
     }
 
     public HealthMetricsComponent clickAddMetricButton() {
@@ -46,13 +34,13 @@ public class HealthMetricsComponent extends BaseComponent {
     public FolderConfigurationPage selectChildItemWithGivenName() {
         getWait5().until(elementToBeClickable(By.xpath("//button[normalize-space()='Child item with the given name']"))).click();
         getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("input[name='_.childName']")));
-        return new FolderConfigurationPage(driver);
+        return new FolderConfigurationPage(getDriver());
     }
 
     public FolderConfigurationPage clickRecursiveCheckbox() {
         getWait5().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("label.attach-previous"))).click();
 
-        return new FolderConfigurationPage(driver);
+        return new FolderConfigurationPage(getDriver());
     }
 
     public String getTextChildItemWithGivenName() {
@@ -69,7 +57,7 @@ public class HealthMetricsComponent extends BaseComponent {
                 getWait5().until(ExpectedConditions.elementToBeClickable(
                         By.xpath("//a[contains(@helpurl, 'recursive')]/ancestor::div[@name='healthMetrics']//div[@class='dd-handle']")));
 
-        new Actions(driver)
+        new Actions(getDriver())
                 .scrollToElement(childItemWithWorstHealthHandle)
                 .moveToElement(childItemWithWorstHealthHandle)
                 .clickAndHold()
@@ -86,7 +74,7 @@ public class HealthMetricsComponent extends BaseComponent {
     }
 
     public List<String> getHealthMetricsNames() {
-        return driver.findElements(By.xpath("//div[@name='healthMetrics']"))
+        return getDriver().findElements(By.xpath("//div[@name='healthMetrics']"))
                 .stream()
                 .map(WebElement::getText)
                 .filter(text -> !text.isBlank())

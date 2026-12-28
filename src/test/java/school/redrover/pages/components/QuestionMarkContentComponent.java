@@ -1,16 +1,18 @@
 package school.redrover.pages.components;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import school.redrover.pages.common.BaseComponent;
+import school.redrover.pages.common.BaseElementComponent;
 
 import java.util.List;
 import java.util.Objects;
 
-public class QuestionMarkContentComponent extends BaseComponent {
+public class QuestionMarkContentComponent extends BaseElementComponent {
 
-    public QuestionMarkContentComponent(WebElement element) {
-        super(element);
+    public QuestionMarkContentComponent(WebDriver driver, WebElement element) {
+        super(driver, element);
     }
 
     public String getText() {

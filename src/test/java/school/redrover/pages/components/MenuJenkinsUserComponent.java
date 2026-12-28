@@ -5,22 +5,19 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import school.redrover.pages.LoginPage;
-import school.redrover.pages.common.BaseComponent;
+import school.redrover.pages.common.BaseElementComponent;
 
-public class MenuJenkinsUserComponent extends BaseComponent {
+public class MenuJenkinsUserComponent extends BaseElementComponent {
 
-    private final WebDriver driver;
-
-    public MenuJenkinsUserComponent(WebDriver driver, WebElement userMenu) {
-        super(userMenu);
-        this.driver = driver;
+    public MenuJenkinsUserComponent(WebDriver driver, WebElement element) {
+        super(driver, element);
     }
 
     public LoginPage signOut() {
-        Actions actions = new Actions(driver);
+        Actions actions = new Actions(getDriver());
         actions.moveToElement(getElement()).perform();
-        driver.findElement(By.cssSelector("a[href='/logout']")).click();
-        return new LoginPage(driver);
+        getDriver().findElement(By.cssSelector("a[href='/logout']")).click();
+        return new LoginPage(getDriver());
     }
 
 }
