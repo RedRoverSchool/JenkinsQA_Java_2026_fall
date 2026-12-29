@@ -50,7 +50,7 @@ public class FolderTest extends BaseTest {
                 .selectFolderAndClickOk()
                 .gotoHomePage()
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(FolderConfigurationPage::new)
+                .clickConfigureInDropDownMenu(new FolderConfigurationPage(getDriver()))
                 .setDisplayName(RENAMED_FOLDER_NAME)
                 .addDescription(descriptionText)
                 .clickSaveButton()

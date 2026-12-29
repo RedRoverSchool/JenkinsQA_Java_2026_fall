@@ -1,11 +1,14 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import school.redrover.pages.common.BasePage;
+import school.redrover.pages.common.BaseConfigurationPage;
 
-public class FreestyleConfigurationPage extends BasePage {
+public class FreestyleConfigurationPage extends BaseConfigurationPage {
     private final By descriptionField = By.name("description");
     private final By applyButton = By.name("Apply");
     private final By saveButton = By.name("Submit");

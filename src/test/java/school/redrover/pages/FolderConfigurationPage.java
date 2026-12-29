@@ -5,13 +5,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import school.redrover.pages.common.BasePage;
+import school.redrover.pages.common.BaseConfigurationPage;
 import school.redrover.pages.components.HealthMetricsComponent;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.attributeToBe;
 import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
-public class FolderConfigurationPage extends BasePage {
+public class FolderConfigurationPage extends BaseConfigurationPage {
 
     @FindBy(name = "_.displayNameOrNull")
     private WebElement displayNameField;

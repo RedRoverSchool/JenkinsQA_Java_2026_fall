@@ -62,7 +62,7 @@ public class PipelineProjectTest extends BaseTest {
 
         String notificationText = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
+                .clickConfigureInDropDownMenu(new PipelineConfigurationPage(getDriver()))
                 .addDescription(DESCRIPTION)
                 .clickApplyButton()
                 .getNotificationText();
@@ -75,7 +75,7 @@ public class PipelineProjectTest extends BaseTest {
 
         String newTestDescription = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
+                .clickConfigureInDropDownMenu(new PipelineConfigurationPage(getDriver()))
                 .clickSaveButton()
                 .getDescription();
 
@@ -87,7 +87,7 @@ public class PipelineProjectTest extends BaseTest {
 
         List<String> scriptLines = new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
+                .clickConfigureInDropDownMenu(new PipelineConfigurationPage(getDriver()))
                 .clickOnLeftSideBarPipeline()
                 .selectHelloWorldScriptFromSample()
                 .getTextFromScript();
