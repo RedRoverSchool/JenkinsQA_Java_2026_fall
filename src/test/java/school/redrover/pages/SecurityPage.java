@@ -88,7 +88,7 @@ public class SecurityPage extends BasePage {
 
     public QuestionMarkContentComponent getQuestionMarkContent() {
         WebElement questionMarkContentText = getWait2().until(ExpectedConditions.visibilityOf(helpAreaDisplayBlock));
-        return new QuestionMarkContentComponent(questionMarkContentText);
+        return new QuestionMarkContentComponent(getDriver(), questionMarkContentText);
     }
 
     public SecurityPage clickQuestionMarkButton() {

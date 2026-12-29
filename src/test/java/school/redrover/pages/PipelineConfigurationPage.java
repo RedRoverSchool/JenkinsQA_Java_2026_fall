@@ -154,13 +154,13 @@ public class PipelineConfigurationPage extends BasePage {
         WebElement help = getWait2().until(
                 ExpectedConditions.visibilityOf(questionMarkDisplayNameContent));
 
-        return new QuestionMarkContentComponent(help);
+        return new QuestionMarkContentComponent(getDriver(), help);
     }
 
     public QuestionMarkContentComponent getAdvancedQuestionMarkQuietPeriodContent() {
         WebElement help = getWait2().until(ExpectedConditions.visibilityOf(questionMarkQuietPeriodContent));
 
-        return new QuestionMarkContentComponent(help);
+        return new QuestionMarkContentComponent(getDriver(), help);
     }
 
     public By getTriggerBlock(String triggerName) {
