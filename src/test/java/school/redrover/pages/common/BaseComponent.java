@@ -1,16 +1,10 @@
 package school.redrover.pages.common;
 
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WebDriver;
 
-public abstract class BaseComponent {
+public abstract class BaseComponent extends BaseModel {
 
-    private final WebElement element;
-
-    protected WebElement getElement() {
-        return element;
-    }
-
-    public BaseComponent(WebElement element) {
-        this.element = element;
+    public BaseComponent(WebDriver driver) {
+        super(driver);
     }
 }

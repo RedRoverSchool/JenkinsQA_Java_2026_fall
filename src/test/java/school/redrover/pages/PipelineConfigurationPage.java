@@ -1,16 +1,20 @@
 package school.redrover.pages;
 
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import school.redrover.pages.common.BasePage;
+import school.redrover.pages.common.BaseConfigurationPage;
 import school.redrover.pages.components.QuestionMarkContentComponent;
 
 import java.util.List;
 
-public class PipelineConfigurationPage extends BasePage {
+public class PipelineConfigurationPage extends BaseConfigurationPage {
+
     private final By descriptionField = By.name("description");
     private final By saveButton = By.xpath("//button[@value='Save']");
     private final By applyButton = By.name("Apply");
@@ -154,13 +158,13 @@ public class PipelineConfigurationPage extends BasePage {
         WebElement help = getWait2().until(
                 ExpectedConditions.visibilityOf(questionMarkDisplayNameContent));
 
-        return new QuestionMarkContentComponent(help);
+        return new QuestionMarkContentComponent(getDriver(), help);
     }
 
     public QuestionMarkContentComponent getAdvancedQuestionMarkQuietPeriodContent() {
         WebElement help = getWait2().until(ExpectedConditions.visibilityOf(questionMarkQuietPeriodContent));
 
-        return new QuestionMarkContentComponent(help);
+        return new QuestionMarkContentComponent(getDriver(), help);
     }
 
     public By getTriggerBlock(String triggerName) {

@@ -58,7 +58,7 @@ public class PipelineConfigurationTest extends BaseTest {
                 .clickSaveButton()
                 .goToHomePage()
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(PipelineConfigurationPage::new)
+                .clickConfigureInDropDownMenu(new PipelineConfigurationPage(getDriver()))
                 .clickDisableButton()
                 .clickSaveButton();
 
