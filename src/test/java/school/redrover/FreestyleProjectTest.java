@@ -168,7 +168,7 @@ public class FreestyleProjectTest extends BaseTest {
     public void testEnvironmentAvailable() {
         new HomePage(getDriver())
                 .openJobsDropDownMenu()
-                .clickConfigureInDropDownMenu(FreestyleConfigurationPage::new);
+                .clickConfigureInDropDownMenu(new FreestyleConfigurationPage(getDriver()));
 
         String actualName = new FreestyleConfigurationPage(getDriver())
                 .environmentSectionGetText();
