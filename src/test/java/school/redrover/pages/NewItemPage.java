@@ -40,6 +40,9 @@ public class NewItemPage extends BasePage {
     @FindBy(id = "side-panel")
     private WebElement sidePanel;
 
+    @FindBy(xpath = "//label[input[@value='hudson.matrix.MatrixProject']]")
+    private WebElement multiConfigurationProject;
+
     public NewItemPage(WebDriver driver) {
         super(driver);
     }
@@ -157,5 +160,15 @@ public class NewItemPage extends BasePage {
 
     public boolean isOkButtonEnabled() {
         return okButton.isEnabled();
+    }
+
+    public MultiConfigurationPage selectMultiConfigurationProjectAndClickOk() {
+        multiConfigurationProject.click();
+        okButton.click();
+
+        // waiting for the new page
+        getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("side-panel")));
+
+        return new MultiConfigurationPage(getDriver());
     }
 }
