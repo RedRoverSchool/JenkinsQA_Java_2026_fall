@@ -8,6 +8,9 @@ import org.testng.Assert;
 import org.testng.annotations.Ignore;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
+import school.redrover.pages.HomePage;
+import school.redrover.pages.MultiConfigurationPage;
+import school.redrover.pages.StatusPage;
 
 import java.util.List;
 
@@ -18,7 +21,6 @@ public class MultiConfigurationProjectTest extends BaseTest {
     private static final By PROJECT_NAME = By.cssSelector("#name");
     private static final By PROJECT_TYPE = By.xpath("//label[input[@value='hudson.matrix.MatrixProject']]");
     private static final By OK_BUTTON = By.cssSelector("#ok-button");
-    private static final By JENKINS_LOGO = By.cssSelector("a.app-jenkins-logo");
     private static final By SUBMIT_BUTTON = By.cssSelector("button[name='Submit']");
     private static final By ADD_AXIS = By.cssSelector("button[suffix='axis']");
     private static final By USER_DEFINED_AXIS = By.xpath("//button[contains(.,'User-defined Axis')]");
@@ -26,17 +28,18 @@ public class MultiConfigurationProjectTest extends BaseTest {
     private static final By AXIS_NANE_FIELD = By.cssSelector("input[checkurl*='hudson.matrix.TextAxis'][name ='_.name']");
     private static final String JOB_NAME = "MultiConfigDescProject";
     private static final String DESCRIPTION_TEXT = "This is an automated test description.";
-@Ignore
+
     @Test
     public void testCreateMultiConfigurationProject() {
-        getWait10().until(ExpectedConditions.elementToBeClickable(NEW_JOB)).click();
-        getWait10().until(ExpectedConditions.visibilityOfElementLocated(PROJECT_NAME)).sendKeys("MultiConfigurationProject");
-        getWait10().until(ExpectedConditions.presenceOfElementLocated(PROJECT_TYPE)).click();
-        getWait10().until(ExpectedConditions.elementToBeClickable(OK_BUTTON)).click();
-        getWait10().until(ExpectedConditions.elementToBeClickable(JENKINS_LOGO)).click();
-        WebElement itemLink = getWait10().until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("a.jenkins-table__link[href^='job/']")));
 
-        Assert.assertTrue(itemLink.getText().contains("MultiConfigurationProject"));
+    String multiConfigurationProjectName =  new HomePage(getDriver())
+            .clickNewItem()
+            .inputProjectName("MultiConfigurationProject")
+            .selectMultiConfigurationProjectAndClickOk()
+            .gotoHomePage()
+            .getFirstProjectName();
+
+        Assert.assertTrue(multiConfigurationProjectName.contains("MultiConfigurationProject"));
     }
 
     @Test
