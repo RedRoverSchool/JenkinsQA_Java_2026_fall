@@ -6,7 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.FolderConfigurationPage;
-import school.redrover.pages.FolderPage;
+import school.redrover.pages.FolderProjectPage;
 import school.redrover.pages.HomePage;
 
 import java.util.List;
@@ -17,7 +17,7 @@ public class FolderTest extends BaseTest {
     private static final String RENAMED_FOLDER_NAME = "RenamedFolder";
 
     @Test
-    public void createFolder() {
+    public void testCreateFolder() {
         String folderName = new HomePage(getDriver())
                 .clickNewItem()
                 .inputProjectName(FOLDER_NAME)
@@ -30,7 +30,7 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(folderName, FOLDER_NAME);
     }
 
-    @Test
+    @Test(dependsOnMethods = "testModifyFolderDisplayNameAndDescription")
     public void testOkButtonDisabledWithEmptyNameField() {
 
         new HomePage(getDriver())
@@ -40,15 +40,11 @@ public class FolderTest extends BaseTest {
         Assert.assertFalse(getDriver().findElement(By.cssSelector("#ok-button")).isEnabled());
     }
 
-    @Test
+    @Test(dependsOnMethods = "testErrorMessageAfterClearingNameField")
     public void testModifyFolderDisplayNameAndDescription() {
         final String descriptionText = "This is a new description for the folder.";
 
         String actualDescription = new HomePage(getDriver())
-                .clickNewItem()
-                .inputProjectName(FOLDER_NAME)
-                .selectFolderAndClickOk()
-                .gotoHomePage()
                 .openJobsDropDownMenu()
                 .clickConfigureInDropDownMenu(new FolderConfigurationPage(getDriver()))
                 .setDisplayName(RENAMED_FOLDER_NAME)
@@ -59,7 +55,7 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(actualDescription, descriptionText);
     }
 
-    @Test(dependsOnMethods = "createFolder")
+    @Test(dependsOnMethods = "testCreateFolder")
     public void testApplyChanges() {
         FolderConfigurationPage configPage = new HomePage(getDriver())
                 .openFolder(FOLDER_NAME)
@@ -103,7 +99,7 @@ public class FolderTest extends BaseTest {
         Assert.assertTrue(originalListOfHealthMetrics.get(1).contains("Child item with worst health"));
     }
 
-    @Test(dependsOnMethods = "testAddAnotherHealthMetric")
+    @Test(dependsOnMethods = "testGetHealthMetricsOrder")
     public void testReorderHealthMetricsTest() {
         List<String> reorderedListOfHealthMetrics = new HomePage(getDriver())
                 .openFolder(FOLDER_NAME)
@@ -116,7 +112,7 @@ public class FolderTest extends BaseTest {
         Assert.assertTrue(reorderedListOfHealthMetrics.get(1).contains("Child item with the given name"));
     }
 
-    @Test
+    @Test(dependsOnMethods = "testCreateFolderWithoutOptionalFields")
     public void testCreateNestedFolder() {
         final String childFolder = "childFolder";
         boolean isChildFolderDisplayed = new HomePage(getDriver())
@@ -134,7 +130,7 @@ public class FolderTest extends BaseTest {
         Assert.assertTrue(isChildFolderDisplayed, "childFolder should be listed inside " + FOLDER_NAME);
     }
 
-    @Test
+    @Test(dependsOnMethods = "testCreateNestedFolder")
     public void testErrorMessageAfterClearingNameField() {
         String errorMessage = new HomePage(getDriver())
                 .clickNewItem()
@@ -146,7 +142,7 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(errorMessage, "This field cannot be empty, please enter a valid name");
     }
 
-    @Test
+    @Test(dependsOnMethods = "testAddDescriptionToFolder")
     public void testCreateFolderWithoutOptionalFields() {
         String folderHeading = new HomePage(getDriver())
                 .clickNewItem()
@@ -158,7 +154,7 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(folderHeading, "PlainFolder");
     }
 
-    @Test
+    @Test(dependsOnMethods = "testRenameFolder")
     public void testAddDescriptionToFolder() {
         final String folderName = "MyFolder";
         final String description = "My folder description";
@@ -174,13 +170,13 @@ public class FolderTest extends BaseTest {
         Assert.assertEquals(actualDescription, description);
     }
 
-    @Test(dependsOnMethods = {"createFolder", "testApplyChanges"})
+    @Test(dependsOnMethods = {"testReorderHealthMetricsTest"})
     public void testRenameFolder() {
         getDriver().findElement(By.id("root-action-SearchAction")).click();
         getDriver().findElement(By.id("command-bar")).sendKeys(FOLDER_NAME);
         getWait5().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@href, '/job/" + FOLDER_NAME + "/')]"))).click();
 
-        String actualFolderName = new FolderPage(getDriver())
+        String actualFolderName = new FolderProjectPage(getDriver())
                 .clickRenameInSidePanel()
                 .renameWithCorrectName(RENAMED_FOLDER_NAME)
                 .goToHomePage()

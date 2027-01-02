@@ -23,6 +23,8 @@ public class FolderConfigurationPage extends BaseConfigurationPage {
     private WebElement applyButton;
     @FindBy(css = "input[name='_.recursive']")
     private WebElement recursiveCheckbox;
+    @FindBy(xpath = "//textarea[contains(@name, 'description')]")
+    private WebElement descriptionField;
 
     public FolderConfigurationPage(WebDriver driver) {
         super(driver);
@@ -34,12 +36,12 @@ public class FolderConfigurationPage extends BaseConfigurationPage {
         return this;
     }
 
-    public FolderPage clickSaveButton() {
+    public FolderProjectPage clickSaveButton() {
         WebElement saveBtn = getWait5().until(elementToBeClickable(saveButton));
         saveBtn.click();
         getWait5().until(ExpectedConditions.stalenessOf(saveBtn));
 
-        return new FolderPage(getDriver());
+        return new FolderProjectPage(getDriver());
     }
 
     public HealthMetricsComponent openHealthMetricsSection() {
@@ -78,7 +80,8 @@ public class FolderConfigurationPage extends BaseConfigurationPage {
     }
 
     public FolderConfigurationPage addDescription(String description) {
-        getDriver().findElement(By.name("_.description")).sendKeys(description);
+        descriptionField.clear();
+        descriptionField.sendKeys(description);
 
         return this;
     }

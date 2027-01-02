@@ -5,7 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import school.redrover.pages.common.BasePage;
 
-public class OrganizationFolderPage extends BasePage {
+public class OrganizationFolderProjectPage extends BasePage {
 
     @FindBy(xpath = "//span[text()='Configure']/ancestor::a")
     private WebElement sidePanelConfigureLink;
@@ -14,7 +14,7 @@ public class OrganizationFolderPage extends BasePage {
     @FindBy(id = "view-message")
     private WebElement descriptionText;
 
-    public OrganizationFolderPage(WebDriver driver) {
+    public OrganizationFolderProjectPage(WebDriver driver) {
         super(driver);
     }
 
