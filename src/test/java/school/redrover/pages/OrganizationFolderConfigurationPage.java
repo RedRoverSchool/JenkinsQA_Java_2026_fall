@@ -38,11 +38,11 @@ public class OrganizationFolderConfigurationPage extends BasePage {
         return this;
     }
 
-    public OrganizationFolderPage clickSaveButton() {
+    public OrganizationFolderProjectPage clickSaveButton() {
         submitButton.click();
 
         getWait10().until(ExpectedConditions.visibilityOfElementLocated(By.id("view-message")));
 
-        return new OrganizationFolderPage(getDriver());
+        return new OrganizationFolderProjectPage(getDriver());
     }
 }

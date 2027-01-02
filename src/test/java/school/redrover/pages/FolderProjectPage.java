@@ -5,14 +5,14 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import school.redrover.pages.common.BasePage;
+import school.redrover.pages.common.BaseProjectPage;
 
-public class FolderPage extends BasePage {
+public class FolderProjectPage extends BaseProjectPage {
 
     @FindBy(xpath = "//a[contains(@href, '/confirm-rename')]")
     private WebElement renameButton;
 
-    public FolderPage(WebDriver driver) {
+    public FolderProjectPage(WebDriver driver) {
         super(driver);
     }
 
@@ -35,12 +35,12 @@ public class FolderPage extends BasePage {
         return new NewItemPage(getDriver());
     }
 
-    public FolderPage goToParentFolder(String folderName) {
+    public FolderProjectPage goToParentFolder(String folderName) {
         WebElement parentLink = getDriver().findElement(By.cssSelector("a[href$='/job/" + folderName + "/']"));
         parentLink.click();
         getWait2().until(ExpectedConditions.stalenessOf(parentLink));
 
-        return new FolderPage(getDriver());
+        return new FolderProjectPage(getDriver());
     }
 
     public boolean isItemDisplayed(String itemName) {

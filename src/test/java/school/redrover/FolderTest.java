@@ -6,7 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.FolderConfigurationPage;
-import school.redrover.pages.FolderPage;
+import school.redrover.pages.FolderProjectPage;
 import school.redrover.pages.HomePage;
 
 import java.util.List;
@@ -180,7 +180,7 @@ public class FolderTest extends BaseTest {
         getDriver().findElement(By.id("command-bar")).sendKeys(FOLDER_NAME);
         getWait5().until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(@href, '/job/" + FOLDER_NAME + "/')]"))).click();
 
-        String actualFolderName = new FolderPage(getDriver())
+        String actualFolderName = new FolderProjectPage(getDriver())
                 .clickRenameInSidePanel()
                 .renameWithCorrectName(RENAMED_FOLDER_NAME)
                 .goToHomePage()

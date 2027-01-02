@@ -194,11 +194,11 @@ public class HomePage extends BasePage {
         return new StatusPage(getDriver());
     }
 
-    public FolderPage openFolder(String folderName) {
+    public FolderProjectPage openFolder(String folderName) {
         WebElement folderLink = getDriver().findElement(By.cssSelector("a[href='job/" + folderName + "/']"));
         folderLink.click();
         getWait10().until(ExpectedConditions.stalenessOf(folderLink));
-        return new FolderPage(getDriver());
+        return new FolderProjectPage(getDriver());
     }
 
     public String getCopiedProjectName() {
@@ -212,9 +212,9 @@ public class HomePage extends BasePage {
         return new NewItemPage(getDriver());
     }
 
-    public OrganizationFolderPage openFirstOrganizationFolder() {
+    public OrganizationFolderProjectPage openFirstOrganizationFolder() {
         firstProjectInJobTable.click();
-        return new OrganizationFolderPage(getDriver());
+        return new OrganizationFolderProjectPage(getDriver());
     }
 
     public ManageJenkinsPage openManage() {

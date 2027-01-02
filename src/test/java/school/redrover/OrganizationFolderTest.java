@@ -3,7 +3,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import school.redrover.common.BaseTest;
 import school.redrover.pages.HomePage;
-import school.redrover.pages.OrganizationFolderPage;
+import school.redrover.pages.OrganizationFolderProjectPage;
 
 public class OrganizationFolderTest extends BaseTest {
 
@@ -25,7 +25,7 @@ public class OrganizationFolderTest extends BaseTest {
 
     @Test(dependsOnMethods = "testCreateOrganizationFolder")
     public void testEditOrganizationFolder() {
-        OrganizationFolderPage organizationFolderPage = new HomePage(getDriver())
+        OrganizationFolderProjectPage organizationFolderPage = new HomePage(getDriver())
                 .openFirstOrganizationFolder()
                 .openConfigure()
                 .addDescription(DESCRIPTION)

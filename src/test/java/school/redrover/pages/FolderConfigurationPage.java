@@ -34,12 +34,12 @@ public class FolderConfigurationPage extends BaseConfigurationPage {
         return this;
     }
 
-    public FolderPage clickSaveButton() {
+    public FolderProjectPage clickSaveButton() {
         WebElement saveBtn = getWait5().until(elementToBeClickable(saveButton));
         saveBtn.click();
         getWait5().until(ExpectedConditions.stalenessOf(saveBtn));
 
-        return new FolderPage(getDriver());
+        return new FolderProjectPage(getDriver());
     }
 
     public HealthMetricsComponent openHealthMetricsSection() {
