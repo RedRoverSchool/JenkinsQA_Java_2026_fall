@@ -7,6 +7,8 @@ import school.redrover.pages.common.BasePage;
 
 public class NewItemPage extends BasePage {
 
+    private static final By ERROR_MESSAGE_TEXT = By.xpath("//div[@class='error']");
+
     @FindBy(id = "name")
     private WebElement nameField;
 
@@ -27,9 +29,6 @@ public class NewItemPage extends BasePage {
 
     @FindBy(className = "jenkins_branch_OrganizationFolder")
     private WebElement organizationFolderItem;
-
-    @FindBy(xpath = "//div[@class='error']")
-    private WebElement errorMessageText;
 
     @FindBy(xpath = "//*[@id='duplicate-job']/div[2]")
     private WebElement duplicateExistingItem;
@@ -109,7 +108,7 @@ public class NewItemPage extends BasePage {
     }
 
     public String getErrorMessageText() {
-        return getWait2().until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(errorMessageText))).getText();
+        return getWait2().until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOfElementLocated(ERROR_MESSAGE_TEXT))).getText();
     }
 
     public NewItemPage inputFolderName(String folderName) {
